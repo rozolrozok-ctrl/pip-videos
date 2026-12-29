@@ -1,0 +1,5 @@
+node_modules/
+audio/
+out/
+timeline.json
+package-lock.json

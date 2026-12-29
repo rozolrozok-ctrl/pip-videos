@@ -1,0 +1,67 @@
+[
+ {"id":"t1","sc":"title","who":"N","text":"Na Slovensku!"},
+ {"id":"t2","sc":"title","who":"N","text":"Čo sa stane, keď sa zobudíš v Nitrianskom Rudne?"},
+
+ {"id":"o1","sc":"obyvacka","who":"N","text":"Vec číslo jedna."},
+ {"id":"o2","sc":"obyvacka","who":"N","text":"Hneď ako sa zobudíš v obývačke, na starom červenom gauči,"},
+ {"id":"o3","sc":"obyvacka","who":"N","text":"tak tam vzadu... niekto čaká."},
+ {"id":"o4","sc":"obyvacka","who":"N","text":"Nehýb sa. Ona vidí iba pohyb."},
+ {"id":"o5","sc":"obyvacka","who":"B","text":"Poď sem, chudáčik! Si vychudnutý!"},
+ {"id":"o6","sc":"obyvacka","who":"N","text":"Ale radšej pôjdeme preč!"},
+
+ {"id":"k1","sc":"kuchyna","who":"N","text":"A potom vojdeš do inej dimenzie."},
+ {"id":"k2","sc":"kuchyna","who":"N","text":"KUCHYŇA!"},
+ {"id":"k3","sc":"kuchyna","who":"N","text":"A radšej sa nepýtajte, čo tam vzadu v tom hrnci je."},
+ {"id":"k4","sc":"kuchyna","who":"N","text":"Povedal som, nepýtajte sa!"},
+ {"id":"k5","sc":"kuchyna","who":"N","text":"Chceš si dať raňajky? Ale pozor!"},
+ {"id":"k6","sc":"kuchyna","who":"N","text":"Rýchlo si daj polievku, za chvíľu sa ide do Prievidze!"},
+
+ {"id":"p1","sc":"polievka","who":"N","text":"Ty sa pozeráš na polievku. Polievka sa pozerá na teba."},
+ {"id":"p2","sc":"polievka","who":"N","text":"Aha! Gratulujem! Zjedol si polievku!"},
+ {"id":"p3","sc":"polievka","who":"N","text":"Všetky kliatby sa prelomili! A ty si to..."},
+ {"id":"p4","sc":"polievka","who":"N","text":"Ale pozor, pozor! Ešte čaká druhé!"},
+
+ {"id":"r1","sc":"ryza","who":"N","text":"Mäso: tri gramy. Ryža: tri tony."},
+ {"id":"r2","sc":"ryza","who":"N","text":"Ješ. Ješ. Stále ješ. A ryže je stále viac."},
+ {"id":"r3","sc":"ryza","who":"N","text":"A teraz to najlepšie nakoniec. Najväčší a najhnusnejší kus ryže!"},
+ {"id":"r4","sc":"ryza","who":"N","text":"Gratulujem! Prežil si obed!"},
+
+ {"id":"g1","sc":"gauc","who":"N","text":"Teraz si ideš do obývačky oddýchnuť. Scrollovať. Užívať si život."},
+ {"id":"g2","sc":"gauc","who":"N","text":"Konečne pokoj."},
+ {"id":"g3","sc":"gauc","who":"N","text":"IDEME DO PRIEVIDZE!!!"},
+
+ {"id":"a1","sc":"auto","who":"N","text":"Ale teraz začína ten reálny súboj!"},
+ {"id":"a7","sc":"auto","who":"N","text":"Chceš ísť na predné miesto? Ale... tam už niekto je."},
+ {"id":"a8","sc":"auto","who":"F","text":"Čo čumíš?! Obsadené!"},
+ {"id":"a9","sc":"auto","who":"N","text":"Tak ideš dozadu. Zase."},
+
+ {"id":"c1","sc":"cesta","who":"N","text":"Cesta trvá dvadsať minút. Ale pocitovo..."},
+ {"id":"c2","sc":"cesta","who":"N","text":"šesťdesiatpäť miliónov rokov."},
+ {"id":"c3","sc":"cesta","who":"T","text":"Už tam budeme?"},
+ {"id":"c4","sc":"cesta","who":"F","text":"Kúrenie nefunguje! Sedadlo tlačí!"},
+ {"id":"c5","sc":"cesta","who":"N","text":"Asi sme mali odbočiť doľava."},
+ {"id":"c6","sc":"cesta","who":"F","text":"A ešte aj parkovné sa platí!"},
+
+ {"id":"z1","sc":"korzo","who":"N","text":"Prišiel si do Prievidze! KORZO!"},
+ {"id":"z2","sc":"korzo","who":"N","text":"Ješkoviansky New York!"},
+
+ {"id":"s1","sc":"obchody","who":"N","text":"Obchodov je tu pol milióna. Vecí, čo dostaneš?"},
+ {"id":"s2","sc":"obchody","who":"N","text":"Radšej sa nepýtaj."},
+ {"id":"s3","sc":"obchody","who":"O","text":"Drž hubu, takýchto máš až-až!"},
+ {"id":"s4","sc":"obchody","who":"F","text":"Drž hubu, takýchto máš až-až!"},
+ {"id":"s5","sc":"obchody","who":"T","text":"Prosím, aspoň nohavice."},
+ {"id":"s6","sc":"obchody","who":"OF","text":"Drž hubu, takýchto máš až-až!"},
+
+ {"id":"h1","sc":"hlad","who":"N","text":"Ale teraz si hladný. Čo sa ide jesť?"},
+ {"id":"h2","sc":"hlad","who":"N","text":"McDonald's?"},
+ {"id":"h3","sc":"hlad","who":"N","text":"KFC?"},
+ {"id":"h4","sc":"hlad","who":"N","text":"Burger King?"},
+ {"id":"h5","sc":"hlad","who":"N","text":"HOVNO!!!"},
+ {"id":"h6","sc":"hlad","who":"N","text":"Ide sa žrať chrumkavé stehienko!"},
+ {"id":"h7","sc":"hlad","who":"N","text":"A to máš ešte šťastie, že MERE zatvorili!"},
+
+ {"id":"d1","sc":"domov","who":"N","text":"A ide sa domov. Do starej hnedej bytovky."},
+ {"id":"d2","sc":"domov","who":"N","text":"Toto bol tvoj deň v Nitrianskom Rudne. Páčil sa ti?"},
+ {"id":"d3","sc":"domov","who":"N","text":"Ale počkaj..."},
+ {"id":"d4","sc":"domov","who":"N","text":"Tá paštéka sa sama nezje."}
+]
