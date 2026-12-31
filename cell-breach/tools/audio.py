@@ -239,7 +239,7 @@ def main():
     mix = np.tanh(mix * 1.15) / 1.15; f = int(.12 * SR); mix[-f:] *= np.linspace(1, 0, f)[:, None]; sf.write(build / "premix.wav", mix.astype(np.float32), SR, subtype="FLOAT")
     # ---- TikTok level: -14 LUFS, two passes so nothing pumps
     lu = e["video"].get("lufs", -14); base = f"loudnorm=I={lu}:TP=-1.5:LRA=11"; r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(build / "premix.wav"), "-af", base + ":print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr; j = json.loads(r[r.rindex("{"):r.rindex("}") + 1])
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(build / "premix.wav"), "-af", f"{base}:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,alimiter=limit=0.84:level=false", "-ar", str(SR), str(build / "mix.wav")], check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(build / "premix.wav"), "-af", f"{base}:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,aresample=192000,alimiter=limit=0.74:level=false:attack=2:release=60", "-ar", str(SR), str(build / "mix.wav")], check=True)
     print(f"mix: {total:.2f}s, was {j['input_i']} LUFS, now {lu}")
 
 
