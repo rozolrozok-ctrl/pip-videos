@@ -8,15 +8,17 @@ const grad = (g, x0, y0, x1, y1, ...s) => { const q = g.createLinearGradient(x0,
 
 // ------------------------------------------------------------ roulette
 const RED = '#e6202a';
+/** monsters that can be the winner of the roulette */
+export const MON = { 'NALE BA': { scale: .82, eyeY: -1096, still: q => nale(q, { eyes: 1, mouth: 0, part: .35 }, 1), reveal: (g, t) => { const r = sm(.05, .4, t); g.scale(.84, .84); nale(g, { eyes: 1.25, mouth: sm(.1, .5, t) * .9 + Math.sin(t * 9) * .04, part: .9, L: [lerp(12, 82, r), lerp(2, 158, r)], R: [lerp(12, 82, r), lerp(2, 158, r)], tilt: Math.sin(t * 1.4) * 5 }, t); } } };
 export function hall(ctx) {
   const { opts, clock, dur } = ctx, names = opts.cells, n = opts.turns || 14, tg = opts.target || 0, GAP = 640, stop = opts.stop != null ? clock.at(opts.stop) : 0, Kq = 1.0;
   const tube = (i, shown, on = 1, empty = 0) => paint(640, 1500, Kq, g => {
-    const nm = names[i]; g.translate(320, 0); // sign
+    const nm = names[i], M = MON[nm]; g.translate(320, 0); // sign
     part(g, rr(-200, 40, 400, 96, 8), '#0b0a0c', { t: null, sh: 0, lw: 5, line: on ? '#5b1016' : '#200609' }); g.font = `54px ${FONT}`; g.textAlign = 'center'; g.fillStyle = on ? '#e9e4e4' : '#3a2a2c'; const tx = shown ? nm : '? ? ?', w = g.measureText(tx).width; g.save(); g.translate(0, 107); g.scale(Math.min(1, 360 / w), 1); g.fillText(tx, 0, 0); g.restore();
     const glass = rr(-215, 190, 430, 1130, 30); g.fillStyle = grad(g, 0, 190, 0, 1320, [0, '#2a3040'], [.5, '#12141d'], [1, '#262d3c']); g.fill(glass); g.save(); g.clip(glass);
     if (on) { g.fillStyle = grad(g, 0, 200, 0, 1200, [0, 'rgba(200,215,255,.55)'], [.7, 'rgba(160,180,230,.12)'], [1, 'rgba(160,180,230,0)']); g.fill(poly([[-60, 200], [60, 200], [215, 1310], [-215, 1310]])); }
     for (const x of [-120, 120]) line(g, [[x, 190], [x, 1320]], 3, 'rgba(180,30,40,.55)');
-    g.save(); g.translate(0, 1285); g.scale(nm === 'NALE BA' ? .82 : .92, nm === 'NALE BA' ? .82 : .92); const c = cv(900, 1400, q => { q.translate(450, 1330); if (empty) return; if (nm === 'NALE BA') nale(q, { eyes: 1, mouth: 0, part: .35 }, 1); else fiend(q, nm, i); if (!shown) { q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-atop'; q.fillStyle = 'rgba(3,2,4,.985)'; q.fillRect(0, 0, 900, 1400); } else if (!on) { q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-atop'; q.fillStyle = 'rgba(6,2,5,.86)'; q.fillRect(0, 0, 900, 1400); } }); g.drawImage(c, -450, -1330); if (!shown) for (const s of [-1, 1]) { g.fillStyle = '#fff8e0'; g.fill(ell(s * 40, -1096, 8, 9)); glow(g, s * 40, -1096, 50, '255,240,190', .5); } g.restore();
+    g.save(); g.translate(0, 1285); g.scale(M ? M.scale : .92, M ? M.scale : .92); const c = cv(900, 1400, q => { q.translate(450, 1330); if (empty) return; if (M) M.still(q); else fiend(q, nm, i); if (!shown) { q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-atop'; q.fillStyle = 'rgba(3,2,4,.985)'; q.fillRect(0, 0, 900, 1400); } else if (!on) { q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-atop'; q.fillStyle = 'rgba(6,2,5,.86)'; q.fillRect(0, 0, 900, 1400); } }); g.drawImage(c, -450, -1330); if (!shown) for (const s of [-1, 1]) { g.fillStyle = '#fff8e0'; const y = M?.eyeY ?? -900; g.fill(ell(s * 40, y, 8, 9)); glow(g, s * 40, y, 50, '255,240,190', .5); } g.restore();
     g.fillStyle = grad(g, -215, 0, 215, 0, [0, 'rgba(190,210,255,.5)'], [.1, 'rgba(190,210,255,.12)'], [.2, 'rgba(255,255,255,.2)'], [.24, 'rgba(255,255,255,0)'], [.85, 'rgba(255,255,255,0)'], [1, 'rgba(190,210,255,.42)']); g.globalAlpha = on ? 1 : .3; g.fillRect(-215, 190, 430, 1130); g.globalAlpha = 1; g.restore(); g.strokeStyle = on ? '#8f9bb5' : '#2b2f3a'; g.lineWidth = 5; g.stroke(glass);
     part(g, rr(-240, 160, 480, 60, 10), '#17161b', { box: [-240, 160, 480, 60], sh: .5 }); if (on) { g.fillStyle = '#fff'; g.fillRect(-60, 212, 120, 12); glow(g, 0, 218, 150, '210,225,255', .7); } part(g, rr(-250, 1290, 500, 84, 12), '#1b1a20', { box: [-250, 1290, 500, 84], sh: .5 }); if (on) { g.fillStyle = '#cfdcff'; g.fillRect(-215, 1300, 430, 6); }
   });
@@ -31,7 +33,7 @@ export function hall(ctx) {
     if (opts.reveal) {
       const k = sm(0, .5, t), z = lerp(1.55, 1.12, k) + t * .012, sh = Math.exp(-t * 5) * 26; g.drawImage(back, -160, 0); g.save(); g.translate(540 + Math.sin(t * 80) * sh, 860 + Math.cos(t * 67) * sh); g.scale(z, z);
       g.drawImage(show, -320, -800); g.restore(); // the live monster on top of the tube
-      g.save(); g.translate(540 + Math.sin(t * 80) * sh, 1520); g.scale(z * .84, z * .84); const r = sm(.05, .4, t); nale(g, { eyes: 1.25, mouth: sm(.1, .5, t) * .9 + Math.sin(t * 9) * .04, part: .9, L: [lerp(12, 82, r), lerp(2, 158, r)], R: [lerp(12, 82, r), lerp(2, 158, r)], tilt: Math.sin(t * 1.4) * 5 }, t); g.restore();
+      g.save(); g.translate(540 + Math.sin(t * 80) * sh, 1520); g.scale(z, z); MON[names[tg]].reveal(g, t); g.restore();
       g.save(); g.globalCompositeOperation = 'lighter'; const f = Math.floor(t * 12), R = rng(f + 3); for (let i = 0; i < 34; i++) { const a = R() * 6.283, r0 = 640 + R() * 330, r1 = r0 + 300 + R() * 700, w = .004 + R() * .013, c = R() < .2 ? '255,190,190' : '235,20,34', p = (r, a) => [540 + Math.cos(a) * r * .8, 900 + Math.sin(a) * r * 1.15]; g.fillStyle = `rgba(${c},${.4 + R() * .5})`; g.fill(poly([p(r0, a), p(r1, a - w), p(r1, a + w)])); } g.restore();
       const q = g.createLinearGradient(0, 1200, 0, 1920); q.addColorStop(0, 'rgba(5,0,3,0)'); q.addColorStop(.3, 'rgba(5,0,3,.75)'); q.addColorStop(1, 'rgba(5,0,3,1)'); g.fillStyle = q; g.fillRect(0, 1200, 1080, 720); return;
     }

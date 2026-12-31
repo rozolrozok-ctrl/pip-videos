@@ -4,7 +4,7 @@ const blink = (t, s) => { let c = hash(s) * 2, k = 0; for (let i = 0; i < 12; i+
 export const MOUTH = { flat: [30, 0, 0], smile: [44, 18, 0], happy: [56, 16, 42], o: [16, 0, 24], gasp: [26, -4, 46], sad: [36, -14, 0], talk: [30, 3, 18] };
 /** big round cartoon head, drawn from the neck up */
 export function head(g, S, o = {}, t = 0) {
-  const { mouth = 'flat', look = [0, 0], brow = 0, eyes = 1, back = false, sweat = 0 } = o, W = S.hw || 150, H = S.hh || 150, sk = S.skin, B = { t: 'skin', box: [-W, -2 * H, 2 * W, 2 * H] }; g.save(); g.translate(0, -H + 14);
+  const { mouth = 'flat', look = [0, 0], brow = 0, eyes = 1, back = false, sweat = 0 } = o, W = S.hw || 150, H = S.hh || 150, sk = S.skin, B = { t: 'skin', box: [-W, -H, 2 * W, 2.3 * H], sh: S.shade ?? .3 }; g.save(); g.translate(0, -H + 14);
   if (S.hairBack) S.hairBack(g, W, H, t);
   for (const s of [-1, 1]) { part(g, ell(s * (W - 4), 12, 24, 34), sk, { ...B, sh: .3 }); if (!back) curve(g, [s * (W + 4), -6], [s * (W + 16), 10], [s * W, 24], 3, 'rgba(60,20,10,.6)'); }
   part(g, blob([[-W * .92, -H * .75], [0, -H * 1.12], [W * .92, -H * .75], [W * 1.1, 0], [W * .95, H * .78], [0, H * 1.16], [-W * .95, H * .78], [-W * 1.1, 0]]), sk, B); if (back) { S.hair(g, W, H, t, true); g.restore(); return; }

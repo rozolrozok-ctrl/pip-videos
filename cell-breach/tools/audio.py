@@ -191,6 +191,27 @@ def scream():
 def creak():
     d = 1.5; t = T(d); u = t / d; r = 26 + 60 * slow(len(t), 5) + 25 * u; ph = np.cumsum(r) / SR; p = np.exp(-(ph % 1) * 9); src = p * (np.sin(2 * np.pi * (520 + 260 * slow(len(t), 4)) * t) + .6 * np.sin(2 * np.pi * (1130 + 300 * u) * t) + .3 * noise(len(t))); return norm(verb(filt(src, 250, 4200) * np.sin(np.pi * np.minimum(1, u * 1.02)) ** .5, 1.3, .3))
 
+def cicadas(d):
+    """evening cicadas: rough buzz that swells and falls"""
+    t = T(d); L = []
+    for f, r, o in ((3300, .37, 0), (4700, .29, 2)): L.append(filt(noise(len(t)), f - 500, f + 500) * (.6 + .4 * np.sin(2 * np.pi * 88 * t)) * (.35 + .65 * (.5 + .5 * np.sin(2 * np.pi * r * t + o)) ** 2))
+    return norm(np.stack([L[0] + .5 * L[1], .5 * L[0] + L[1]], 1)) * .3
+def heels(d):
+    x = np.zeros((int(d * SR) + SR, 2)); t0 = .15; i = 0
+    while t0 < d: t = T(.09); add(x, verb((np.sin(2 * np.pi * 1150 * t) * .5 + np.sin(2 * np.pi * 420 * t) + filt(noise(len(t)), 900, 5000) * .5) * np.exp(-t * 75), .8, .3), t0); t0 += .604; i += 1
+    return norm(x)[:int(d * SR)]
+def chop(d):
+    x = np.zeros((int(d * SR) + SR, 2)); t0 = .1
+    while t0 < d: t = T(.1); add(x, pan((np.sin(2 * np.pi * 310 * t) + filt(noise(len(t)), 700, 4000) * .6) * np.exp(-t * 60), -.1) * rng.uniform(.7, 1), t0); t0 += .27
+    return norm(x)[:int(d * SR)]
+def snip():
+    """scissors: long metal scrape, then the blades shut"""
+    t = T(.2); s = filt(noise(len(t)), 3200, 10000) * (t / .2) ** 1.5 + .25 * np.sin(2 * np.pi * (4200 + 2500 * t / .2) * t) * (t / .2) ** 2; y = np.zeros((int(.9 * SR), 2)); add(y, pan(s * .8, .1), 0); c = T(.4); add(y, pan(sum(a * np.sin(2 * np.pi * f * c) * np.exp(-c * q) for f, a, q in ((3650, 1, 22), (5480, .7, 30), (2210, .5, 26))) + filt(noise(len(c)), 2000, 9000) * np.exp(-c * 160), 0), .19); return norm(verb(y.mean(1), .9, .25))
+def cloth():
+    t = T(.35); return norm(pan(filt(noise(len(t)), 500, 3500) * np.sin(np.pi * t / .35) ** 2 * (.5 + .5 * slow(len(t), 30)), 0))
+def latch():
+    y = np.zeros((int(.9 * SR), 2)); add(y, clink() * .8, 0); add(y, lock() * .25, .12); add(y, doorknock() * .7, .02); return norm(y)
+
 
 def add(buf, x, t):
     a = int(t * SR); s = max(0, -a); a = max(0, a); n = min(len(x) - s, len(buf) - a)
@@ -213,8 +234,8 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--episode", default=str(ROOT / "episode.json")); a = ap.parse_args(); ep = pathlib.Path(a.episode); build = ep.parent / "build"
     e = json.loads(ep.read_text("utf-8")); tm = json.loads((build / "timing.json").read_text("utf-8")); total = tm["duration"] + e["video"].get("end_hold", 0); N = int(round(total * SR))
     voice, sr = sf.read(build / "voice.wav"); assert sr == SR; voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
-    beds, fx = np.zeros((N, 2)), np.zeros((N, 2)); BED = {"drone": drone, "alarm": alarm, "hum": hum, "birds": birds, "water": water, "under": under, "heartbeat": heartbeat, "drips": drips, "shimmer": shimmer, "footsteps": footsteps, "cave": cave, "wind": wind, "running": running, "wheelbed": wheelbed, "rain": rain, "rainin": rainin, "crickets": crickets}
-    ONE = {"hit": hit, "boom": boom, "splash": splash, "knocks": knock, "clink": clink, "whoosh": whoosh, "riser": riser, "drip": drip, "tick": tick, "lock": lock, "swell": swell, "powerdown": powerdown, "slam": slam, "groan": groan, "tune": tune, "tuneback": tuneback, "snuff": snuff, "strike": strike, "thud": thud, "shout": shout, "doorknock": doorknock, "thunder": thunder, "boltslide": boltslide, "scream": scream, "creak": creak}
+    beds, fx = np.zeros((N, 2)), np.zeros((N, 2)); BED = {"drone": drone, "alarm": alarm, "hum": hum, "birds": birds, "water": water, "under": under, "heartbeat": heartbeat, "drips": drips, "shimmer": shimmer, "footsteps": footsteps, "cave": cave, "wind": wind, "running": running, "wheelbed": wheelbed, "rain": rain, "rainin": rainin, "crickets": crickets, "cicadas": cicadas, "heels": heels, "chop": chop}
+    ONE = {"hit": hit, "boom": boom, "splash": splash, "knocks": knock, "clink": clink, "whoosh": whoosh, "riser": riser, "drip": drip, "tick": tick, "lock": lock, "swell": swell, "powerdown": powerdown, "slam": slam, "groan": groan, "tune": tune, "tuneback": tuneback, "snuff": snuff, "strike": strike, "thud": thud, "shout": shout, "doorknock": doorknock, "thunder": thunder, "boltslide": boltslide, "scream": scream, "creak": creak, "snip": snip, "cloth": cloth, "latch": latch}
     for sc, s in zip(tm["scenes"], e["scenes"]):
         at = clock(sc)
         for q in s.get("sound", []):

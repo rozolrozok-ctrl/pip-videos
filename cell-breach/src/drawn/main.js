@@ -2,7 +2,9 @@
 import { Clock } from '../timeline.js';
 import { clamp, lerp, sm, hash, rng, wob, cv, D } from './ink.js';
 import { person } from './people.js';
-import { SETS, CAST } from './sets.js';
+import { SETS as S0, CAST as C0 } from './sets.js';
+import { SETS_JP, CAST_JP } from './japan.js';
+const SETS = { ...S0, ...SETS_JP }, CAST = { ...C0, ...CAST_JP };
 let ep, timing, W, H, out, g, fps, shot, grain, light;
 const clockOf = id => new Clock(timing.scenes.find(s => s.id === id));
 window.boot = async ({ w, h }) => {
@@ -22,7 +24,7 @@ window.setup = id => {
     let [x, y, z] = view(t), roll = wob(t * .7, 3) * .004; x += wob(t * .8, 1) * 7; y += wob(t * .7, 2) * 6; for (const s of shakes) { const k = t - s.t; if (k >= 0) { const a = s.amount * Math.exp(-k * (s.decay ?? 6)); x += Math.sin(k * 83 + 1) * a; y += Math.sin(k * 97) * a; roll += Math.sin(k * 71) * a * .0006; } }
     const S = W / 1080; g.setTransform(S, 0, 0, S, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
     const lay = (d, f) => { const q = 1 + (z - 1) * d; g.save(); g.translate(540, 960); g.rotate(roll); g.scale(q, q); g.translate(-540 - (x - 540) * d, -960 - (y - 960) * d); f(); g.restore(); };
-    const cast = () => { for (const a of cfg.actors || []) { const o = state(a, clock, t); lay(o.depth ?? 1, () => { const s = o.s ?? 1; g.save(); g.translate(o.x, o.y ?? 1500); g.fillStyle = 'rgba(12,4,14,.45)'; g.beginPath(); g.ellipse(0, 4, 150 * s, 24 * s, 0, 0, 7); g.fill(); if (o.tremble) g.translate(Math.sin(t * 47) * 2.4 * o.tremble, 0); g.scale(s * (o.flip ? -1 : 1), s); person(g, CAST[a.who], o, t); g.restore(); }); } };
+    const cast = () => { for (const a of cfg.actors || []) { const o = state(a, clock, t); lay(o.depth ?? 1, () => { const s = o.s ?? 1; g.save(); g.translate(o.x, o.y ?? 1500); g.fillStyle = 'rgba(12,4,14,.45)'; g.beginPath(); g.ellipse(0, 4, 150 * s, 24 * s, 0, 0, 7); g.fill(); if (o.tremble) g.translate(Math.sin(t * 47) * 2.4 * o.tremble, 0); g.scale(s * (o.flip ? -1 : 1), s); const C = CAST[a.who]; C.draw ? C.draw(g, o, t) : person(g, C, o, t); g.restore(); }); } };
     if (set.raw) set.draw(g, t); else {
       set.draw(g, t, lay, cast); if (cfg.set !== 'room') cast();
       const L = cfg.light; if (L) { const q = light.getContext('2d'); q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; q.fillStyle = L.amb; q.fillRect(0, 0, 270, 480); q.globalCompositeOperation = 'lighter'; for (const [lx, ly, r, c, a, fl = 1] of L.pts || []) { const px = (540 + (lx - x) * z) / 4, py = (960 + (ly - y) * z) / 4, rr = r * z / 4 * (1 + wob(t * 7, lx) * .05 * fl), h = q.createRadialGradient(px, py, 0, px, py, rr), aa = a * (1 + wob(t * 9, ly) * .1 * fl); h.addColorStop(0, `rgba(${c},${Math.min(1, aa)})`); h.addColorStop(.5, `rgba(${c},${Math.min(1, aa) * .45})`); h.addColorStop(1, `rgba(${c},0)`); q.fillStyle = h; q.fillRect(0, 0, 270, 480); } g.globalCompositeOperation = 'multiply'; g.imageSmoothingQuality = 'high'; g.drawImage(light, 0, 0, 1080, 1920); g.globalCompositeOperation = 'source-over'; }

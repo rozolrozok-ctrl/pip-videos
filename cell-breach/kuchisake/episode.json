@@ -1,0 +1,2039 @@
+{
+ "channel": "CELL BREACH",
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "samples": 4,
+  "crf": 19,
+  "end_hold": 0.35,
+  "lufs": -14,
+  "maxrate": "9M"
+ },
+ "voice": {
+  "engine": "elevenlabs",
+  "voice": "am_onyx",
+  "speed": 1,
+  "pitch": 0.93,
+  "sentence_pause": 0.38,
+  "clause_pause": 0.14,
+  "say": {
+   "Vodník": "/vˈɔdnjiːk/",
+   "Tomáš": "/tˈɔmɑːʃ/"
+  },
+  "say_elevenlabs": {},
+  "elevenlabs_voice_id": "nPczCjzI2devNBz1zQrb",
+  "elevenlabs_model": "eleven_multilingual_v2",
+  "elevenlabs_voice_name": "Brian",
+  "elevenlabs_pitch": 0.95,
+  "elevenlabs_settings": {
+   "stability": 0.35,
+   "similarity_boost": 0.8,
+   "style": 0.45,
+   "speed": 1.02
+  }
+ },
+ "captions": {
+  "font": "Montserrat ExtraBold",
+  "size": 88,
+  "outline": 10,
+  "y": 0.7,
+  "max_words": 3,
+  "max_chars": 18,
+  "margin": 80
+ },
+ "mix": {
+  "beds": -17,
+  "duck": -8,
+  "effects": -7,
+  "duck_effects": -5
+ },
+ "style": "drawn",
+ "title": "Kuchisake-onna",
+ "output": "kuchisake.mp4",
+ "scenes": [
+  {
+   "id": "spin",
+   "voice": "One of these monsters has escaped. Who is coming for you tonight?",
+   "set": "hall",
+   "options": {
+    "cells": [
+     "BANSHEE",
+     "KUCHISAKE",
+     "ONI",
+     "GOLEM",
+     "NALE BA",
+     "BASILISK",
+     "GHOUL"
+    ],
+    "target": 1,
+    "turns": 15,
+    "stop": "end-0.62"
+   },
+   "camera": [],
+   "actors": [],
+   "sound": [
+    {
+     "type": "drone",
+     "gain": 1
+    },
+    {
+     "type": "wheelbed",
+     "to": "end-0.62",
+     "gain": 1.9,
+     "fade": [
+      0.03,
+      0.02
+     ],
+     "from": 0
+    },
+    {
+     "type": "wheel",
+     "gain": 1.7
+    },
+    {
+     "type": "powerdown",
+     "at": [
+      "end-0.6"
+     ],
+     "gain": 0.7
+    },
+    {
+     "type": "tick",
+     "at": [
+      "end-0.19"
+     ],
+     "gain": 0.6
+    }
+   ],
+   "light": null,
+   "lead": 0.2,
+   "tail": 0.7,
+   "red": [
+    "escaped",
+    "tonight"
+   ],
+   "brand": true,
+   "caption_end": -0.5
+  },
+  {
+   "id": "name",
+   "voice": "Kuchisake Onna.",
+   "set": "hall",
+   "options": {
+    "cells": [
+     "BANSHEE",
+     "KUCHISAKE",
+     "ONI",
+     "GOLEM",
+     "NALE BA",
+     "BASILISK",
+     "GHOUL"
+    ],
+    "target": 1,
+    "turns": 15,
+    "reveal": true
+   },
+   "camera": [],
+   "actors": [],
+   "sound": [
+    {
+     "type": "drone",
+     "gain": 1
+    },
+    {
+     "type": "slam",
+     "at": [
+      0
+     ],
+     "gain": 1.25
+    },
+    {
+     "type": "snip",
+     "at": [
+      "35%"
+     ],
+     "gain": 0.8
+    },
+    {
+     "type": "groan",
+     "at": [
+      "@Onna:end-0.1"
+     ],
+     "gain": 1.25
+    }
+   ],
+   "light": null,
+   "lead": 0.35,
+   "tail": 1.5,
+   "brand": true,
+   "title": {
+    "white": "KUCHISAKE",
+    "red": "-ONNA",
+    "sub": "NEVER SAY YES"
+   },
+   "monster": true
+  },
+  {
+   "id": "place",
+   "voice": "Japan. 1979.",
+   "set": "lane",
+   "options": {},
+   "camera": [
+    {
+     "t": 0,
+     "x": 620,
+     "y": 820,
+     "z": 1.25
+    },
+    {
+     "t": "end",
+     "x": 560,
+     "y": 900,
+     "z": 1.05
+    }
+   ],
+   "actors": [],
+   "sound": [
+    {
+     "type": "whoosh",
+     "at": [
+      0
+     ],
+     "gain": 0.25
+    },
+    {
+     "type": "cicadas",
+     "gain": 1
+    }
+   ],
+   "light": {
+    "amb": "#a08cae",
+    "pts": [
+     [
+      540,
+      860,
+      900,
+      "255,170,110",
+      0.5,
+      0
+     ]
+    ]
+   },
+   "lead": 0.4,
+   "tail": 0.28
+  },
+  {
+   "id": "kids",
+   "voice": "Schools are so scared... children must walk home in groups.",
+   "set": "lane",
+   "options": {},
+   "camera": [
+    {
+     "t": 0,
+     "x": 500,
+     "y": 960,
+     "z": 1.05
+    },
+    {
+     "t": "end",
+     "x": 540,
+     "y": 950,
+     "z": 1.22
+    }
+   ],
+   "actors": [
+    {
+     "who": "kidA",
+     "x": 250,
+     "y": 1560,
+     "s": 0.92,
+     "walk": 1,
+     "mouth": "sad",
+     "look": [
+      -0.6,
+      0
+     ]
+    },
+    {
+     "who": "girl",
+     "x": 820,
+     "y": 1570,
+     "s": 0.94,
+     "walk": 1,
+     "mouth": "sad",
+     "look": [
+      0.7,
+      0
+     ]
+    },
+    {
+     "who": "boy",
+     "x": 540,
+     "y": 1660,
+     "s": 1.0,
+     "walk": 1,
+     "mouth": "flat",
+     "look": [
+      0.5,
+      -0.1
+     ],
+     "brow": -8
+    }
+   ],
+   "sound": [
+    {
+     "type": "cicadas",
+     "gain": 0.8
+    },
+    {
+     "type": "footsteps",
+     "gain": 0.5
+    }
+   ],
+   "light": {
+    "amb": "#a08cae",
+    "pts": [
+     [
+      540,
+      860,
+      900,
+      "255,170,110",
+      0.5,
+      0
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.28,
+   "red": [
+    "scared"
+   ]
+  },
+  {
+   "id": "alone",
+   "voice": "But today, you walk alone.",
+   "set": "lane",
+   "options": {
+    "dark": true
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 540,
+     "y": 930,
+     "z": 1.1
+    },
+    {
+     "t": "end",
+     "x": 540,
+     "y": 900,
+     "z": 1.3
+    }
+   ],
+   "actors": [
+    {
+     "who": "boy",
+     "x": 470,
+     "y": 1640,
+     "s": 0.95,
+     "back": true,
+     "walk": 1
+    }
+   ],
+   "sound": [
+    {
+     "type": "footsteps",
+     "gain": 0.6
+    },
+    {
+     "type": "cicadas",
+     "gain": 0.5
+    }
+   ],
+   "light": {
+    "amb": "#5c5a94",
+    "pts": [
+     [
+      620,
+      805,
+      780,
+      "255,220,150",
+      0.9
+     ],
+     [
+      430,
+      900,
+      720,
+      "255,215,180",
+      0.6,
+      0
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.28,
+   "red": [
+    "alone"
+   ]
+  },
+  {
+   "id": "lamp",
+   "voice": "Under the last lamp... a woman is waiting.",
+   "set": "lane",
+   "options": {
+    "dark": true,
+    "flicker": true,
+    "figure": {
+     "x0": 0.42,
+     "z0": 4.6,
+     "eyes": 1.1,
+     "look": [
+      0,
+      0
+     ],
+     "hold": false
+    }
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 560,
+     "y": 840,
+     "z": 1.25
+    },
+    {
+     "t": "end",
+     "x": 620,
+     "y": 800,
+     "z": 2.0
+    }
+   ],
+   "actors": [],
+   "sound": [
+    {
+     "type": "drone",
+     "gain": 0.9
+    }
+   ],
+   "light": {
+    "amb": "#5c5a94",
+    "pts": [
+     [
+      620,
+      805,
+      780,
+      "255,220,150",
+      1
+     ],
+     [
+      430,
+      900,
+      720,
+      "255,215,180",
+      0.2,
+      0
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.6,
+   "red": [
+    "woman"
+   ]
+  },
+  {
+   "id": "mask",
+   "voice": "She wears a mask. Like she has a cold.",
+   "set": "lane",
+   "options": {
+    "dark": true
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 540,
+     "y": 900,
+     "z": 1.35
+    },
+    {
+     "t": "end",
+     "x": 540,
+     "y": 720,
+     "z": 2.1
+    }
+   ],
+   "actors": [
+    {
+     "who": "woman",
+     "x": 540,
+     "y": 1740,
+     "eyes": 1,
+     "look": [
+      0,
+      0.2
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "drone",
+     "gain": 0.7
+    },
+    {
+     "type": "cicadas",
+     "gain": 0.3
+    }
+   ],
+   "light": {
+    "amb": "#5c5a94",
+    "pts": [
+     [
+      620,
+      805,
+      780,
+      "255,220,150",
+      0.8
+     ],
+     [
+      540,
+      720,
+      720,
+      "255,215,180",
+      0.6,
+      0
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.28,
+   "red": [
+    "mask"
+   ]
+  },
+  {
+   "id": "ask",
+   "voice": "She leans down. “Am I pretty?”",
+   "set": "lane",
+   "options": {
+    "dark": true
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 520,
+     "y": 930,
+     "z": 1.1
+    },
+    {
+     "t": "end",
+     "x": 540,
+     "y": 860,
+     "z": 1.38
+    }
+   ],
+   "actors": [
+    {
+     "who": "boy",
+     "x": 290,
+     "y": 1650,
+     "s": 0.8,
+     "look": [
+      0.9,
+      -0.6
+     ],
+     "mouth": "o",
+     "brow": -10,
+     "keys": [
+      {
+       "t": "@Am",
+       "eyes": 1.15
+      }
+     ]
+    },
+    {
+     "who": "woman",
+     "x": 790,
+     "y": 1700,
+     "s": 0.98,
+     "look": [
+      -0.8,
+      0.4
+     ],
+     "keys": [
+      {
+       "t": "@leans",
+       "dur": 0.7,
+       "lean": -9,
+       "tilt": -12
+      }
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "drone",
+     "gain": 0.8
+    },
+    {
+     "type": "cloth",
+     "at": [
+      "@leans"
+     ],
+     "gain": 0.4
+    }
+   ],
+   "light": {
+    "amb": "#5c5a94",
+    "pts": [
+     [
+      620,
+      805,
+      780,
+      "255,220,150",
+      0.9
+     ],
+     [
+      480,
+      760,
+      720,
+      "255,215,180",
+      0.6,
+      0
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.55,
+   "red": [
+    "pretty"
+   ]
+  },
+  {
+   "id": "no",
+   "voice": "Say no... and she kills you.",
+   "set": "lane",
+   "options": {
+    "dark": true
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 630,
+     "y": 1240,
+     "z": 1.9
+    },
+    {
+     "t": "end",
+     "x": 660,
+     "y": 1300,
+     "z": 2.7
+    }
+   ],
+   "actors": [
+    {
+     "who": "woman",
+     "x": 540,
+     "y": 1740,
+     "hold": true,
+     "snip": 0.1,
+     "R": [
+      14,
+      8
+     ],
+     "keys": [
+      {
+       "t": "@no",
+       "dur": 0.2,
+       "snip": 0.95
+      },
+      {
+       "t": "@no:end+0.1",
+       "dur": 0.07,
+       "snip": 0.06
+      },
+      {
+       "t": "@she",
+       "dur": 0.2,
+       "snip": 1.0
+      },
+      {
+       "t": "@kills",
+       "dur": 0.07,
+       "snip": 0.05
+      }
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "drone",
+     "gain": 1
+    },
+    {
+     "type": "snip",
+     "at": [
+      "@no:end-0.1",
+      "@kills-0.18"
+     ],
+     "gain": 1.1
+    },
+    {
+     "type": "hit",
+     "at": [
+      "@kills"
+     ],
+     "gain": 0.5
+    }
+   ],
+   "light": {
+    "amb": "#4a3050",
+    "pts": [
+     [
+      640,
+      1230,
+      900,
+      "255,150,130",
+      1,
+      0
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.45,
+   "red": [
+    "kills"
+   ]
+  },
+  {
+   "id": "yes",
+   "voice": "So you say... “yes.”",
+   "set": "lane",
+   "options": {
+    "dark": true
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 430,
+     "y": 960,
+     "z": 1.55
+    },
+    {
+     "t": "end",
+     "x": 430,
+     "y": 930,
+     "z": 1.85
+    }
+   ],
+   "actors": [
+    {
+     "who": "boy",
+     "x": 430,
+     "y": 1660,
+     "s": 1.1,
+     "mouth": "flat",
+     "look": [
+      0.6,
+      -0.6
+     ],
+     "brow": -12,
+     "sweat": 1,
+     "tremble": 0.4,
+     "keys": [
+      {
+       "t": "@yes",
+       "dur": 0.1,
+       "mouth": "smile"
+      }
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "drone",
+     "gain": 0.6
+    }
+   ],
+   "light": {
+    "amb": "#5c5a94",
+    "pts": [
+     [
+      620,
+      805,
+      780,
+      "255,220,150",
+      0.7
+     ],
+     [
+      430,
+      900,
+      720,
+      "255,215,180",
+      0.85,
+      0
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.45,
+   "red": [
+    "yes"
+   ]
+  },
+  {
+   "id": "smile",
+   "voice": "She smiles.",
+   "set": "lane",
+   "options": {
+    "dark": true
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 540,
+     "y": 720,
+     "z": 2.3
+    },
+    {
+     "t": "end",
+     "x": 540,
+     "y": 712,
+     "z": 2.7
+    }
+   ],
+   "actors": [
+    {
+     "who": "woman",
+     "x": 540,
+     "y": 1740,
+     "keys": [
+      {
+       "t": "@smiles",
+       "dur": 0.01,
+       "squint": 1
+      }
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "drone",
+     "gain": 0.7
+    }
+   ],
+   "light": {
+    "amb": "#5c5a94",
+    "pts": [
+     [
+      620,
+      805,
+      780,
+      "255,220,150",
+      0.7
+     ],
+     [
+      540,
+      720,
+      720,
+      "255,215,180",
+      0.7,
+      0
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.5
+  },
+  {
+   "id": "off",
+   "voice": "Then she takes off the mask.",
+   "set": "lane",
+   "options": {
+    "dark": true
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 540,
+     "y": 740,
+     "z": 2.0
+    },
+    {
+     "t": "@mask",
+     "x": 540,
+     "y": 720,
+     "z": 2.2
+    },
+    {
+     "t": "end",
+     "x": 540,
+     "y": 720,
+     "z": 3.1
+    }
+   ],
+   "actors": [
+    {
+     "who": "woman",
+     "x": 540,
+     "y": 1740,
+     "eyes": 1,
+     "keys": [
+      {
+       "t": "@takes",
+       "dur": 0.35,
+       "R": [
+        98,
+        252
+       ],
+       "tilt": 5
+      },
+      {
+       "t": "@mask",
+       "dur": 0.38,
+       "mask": 0
+      },
+      {
+       "t": "@mask:end+0.1",
+       "dur": 0.3,
+       "R": [
+        9,
+        3
+       ],
+       "eyes": 1.4,
+       "tilt": -4,
+       "grin": 0.35
+      }
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "drone",
+     "gain": 1
+    },
+    {
+     "type": "cloth",
+     "at": [
+      "@mask"
+     ],
+     "gain": 0.8
+    },
+    {
+     "type": "slam",
+     "at": [
+      "@mask:end+0.06"
+     ],
+     "gain": 0.75
+    }
+   ],
+   "light": {
+    "amb": "#5c5a94",
+    "pts": [
+     [
+      620,
+      805,
+      780,
+      "255,220,150",
+      0.7
+     ],
+     [
+      540,
+      720,
+      720,
+      "255,215,180",
+      0.85,
+      0
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 1.0,
+   "flash": [
+    "@mask:end+0.06"
+   ],
+   "red": [
+    "mask"
+   ]
+  },
+  {
+   "id": "even",
+   "voice": "“Even... now?”",
+   "set": "lane",
+   "options": {
+    "dark": true
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 540,
+     "y": 735,
+     "z": 3.0
+    },
+    {
+     "t": "end",
+     "x": 540,
+     "y": 740,
+     "z": 4.2
+    }
+   ],
+   "actors": [
+    {
+     "who": "woman",
+     "x": 540,
+     "y": 1740,
+     "mask": 0,
+     "eyes": 1.4,
+     "grin": 0.1,
+     "tilt": -6,
+     "keys": [
+      {
+       "t": "@Even",
+       "dur": 0.15,
+       "grin": 0.45
+      },
+      {
+       "t": "@Even:end",
+       "dur": 0.15,
+       "grin": 0.15
+      },
+      {
+       "t": "@now",
+       "dur": 0.3,
+       "grin": 0.8,
+       "tilt": 9
+      }
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "drone",
+     "gain": 1
+    },
+    {
+     "type": "groan",
+     "at": [
+      "@now:end-0.1"
+     ],
+     "gain": 0.8
+    }
+   ],
+   "light": {
+    "amb": "#4a3050",
+    "pts": [
+     [
+      540,
+      1300,
+      1000,
+      "255,90,60",
+      0.9
+     ],
+     [
+      540,
+      800,
+      700,
+      "255,190,170",
+      0.5,
+      0
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.7,
+   "red": [
+    "*"
+   ]
+  },
+  {
+   "id": "trick",
+   "voice": "But your friend told you a trick.",
+   "set": "lane",
+   "options": {},
+   "camera": [
+    {
+     "t": 0,
+     "x": 540,
+     "y": 940,
+     "z": 1.35
+    },
+    {
+     "t": "end",
+     "x": 560,
+     "y": 920,
+     "z": 1.5
+    }
+   ],
+   "actors": [
+    {
+     "who": "boy",
+     "x": 300,
+     "y": 1640,
+     "s": 0.95,
+     "mouth": "o",
+     "look": [
+      0.9,
+      0
+     ]
+    },
+    {
+     "who": "girl",
+     "x": 770,
+     "y": 1640,
+     "s": 0.98,
+     "flip": false,
+     "look": [
+      -0.8,
+      0
+     ],
+     "mouth": "talk",
+     "L": [
+      42,
+      150
+     ],
+     "keys": [
+      {
+       "t": "@trick",
+       "mouth": "smile",
+       "L": [
+        52,
+        170
+       ]
+      }
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "cicadas",
+     "gain": 1
+    },
+    {
+     "type": "whoosh",
+     "at": [
+      0
+     ],
+     "gain": 0.35
+    }
+   ],
+   "light": {
+    "amb": "#a08cae",
+    "pts": [
+     [
+      540,
+      860,
+      900,
+      "255,170,110",
+      0.5,
+      0
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.28,
+   "red": [
+    "trick"
+   ]
+  },
+  {
+   "id": "soso",
+   "voice": "Don't say yes. Don't say no. Say... “so-so.”",
+   "set": "lane",
+   "options": {},
+   "camera": [
+    {
+     "t": 0,
+     "x": 720,
+     "y": 900,
+     "z": 1.7
+    },
+    {
+     "t": "end",
+     "x": 740,
+     "y": 890,
+     "z": 2.1
+    }
+   ],
+   "actors": [
+    {
+     "who": "girl",
+     "x": 740,
+     "y": 1640,
+     "s": 1.02,
+     "look": [
+      -0.3,
+      0
+     ],
+     "mouth": "talk",
+     "brow": 6,
+     "keys": [
+      {
+       "t": "@yes",
+       "dur": 0.1,
+       "mouth": "flat",
+       "tilt": -9
+      },
+      {
+       "t": "@Don't#2",
+       "dur": 0.1,
+       "mouth": "talk"
+      },
+      {
+       "t": "@no",
+       "dur": 0.1,
+       "mouth": "flat",
+       "tilt": 9
+      },
+      {
+       "t": "@Say#2",
+       "dur": 0.12,
+       "tilt": 0,
+       "mouth": "o",
+       "brow": -6
+      },
+      {
+       "t": "@so-so",
+       "dur": 0.12,
+       "mouth": "smile",
+       "look": [
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "cicadas",
+     "gain": 0.8
+    }
+   ],
+   "light": {
+    "amb": "#a08cae",
+    "pts": [
+     [
+      740,
+      900,
+      900,
+      "255,190,130",
+      0.6,
+      0
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.4,
+   "red": [
+    "so-so",
+    "yes",
+    "no"
+   ]
+  },
+  {
+   "id": "say",
+   "voice": "“So-so,” you whisper.",
+   "set": "lane",
+   "options": {
+    "dark": true
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 430,
+     "y": 950,
+     "z": 1.75
+    },
+    {
+     "t": "end",
+     "x": 430,
+     "y": 920,
+     "z": 2.0
+    }
+   ],
+   "actors": [
+    {
+     "who": "boy",
+     "x": 430,
+     "y": 1660,
+     "s": 1.1,
+     "mouth": "flat",
+     "look": [
+      0.6,
+      -0.6
+     ],
+     "eyes": 1.15,
+     "brow": -14,
+     "sweat": 1,
+     "tremble": 0.9,
+     "keys": [
+      {
+       "t": "@So-so",
+       "dur": 0.08,
+       "mouth": "o"
+      },
+      {
+       "t": "@you",
+       "dur": 0.1,
+       "mouth": "sad"
+      }
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "drone",
+     "gain": 0.5
+    }
+   ],
+   "light": {
+    "amb": "#5c5a94",
+    "pts": [
+     [
+      620,
+      805,
+      780,
+      "255,220,150",
+      0.6
+     ],
+     [
+      430,
+      900,
+      720,
+      "255,215,180",
+      0.8,
+      0
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.45,
+   "red": [
+    "so-so"
+   ]
+  },
+  {
+   "id": "think",
+   "voice": "She stops. She has to think.",
+   "set": "lane",
+   "options": {
+    "dark": true
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 540,
+     "y": 760,
+     "z": 1.75
+    },
+    {
+     "t": "end",
+     "x": 540,
+     "y": 740,
+     "z": 2.1
+    }
+   ],
+   "actors": [
+    {
+     "who": "woman",
+     "x": 540,
+     "y": 1740,
+     "mask": 0,
+     "eyes": 1.35,
+     "grin": 0.5,
+     "hold": true,
+     "keys": [
+      {
+       "t": "@stops",
+       "dur": 0.2,
+       "grin": 0,
+       "eyes": 1
+      },
+      {
+       "t": "@think",
+       "dur": 0.6,
+       "tilt": 17,
+       "look": [
+        0.8,
+        -0.8
+       ]
+      }
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "hit",
+     "at": [
+      "@stops"
+     ],
+     "gain": 0.3
+    }
+   ],
+   "light": {
+    "amb": "#5c5a94",
+    "pts": [
+     [
+      620,
+      805,
+      780,
+      "255,220,150",
+      0.7
+     ],
+     [
+      540,
+      760,
+      720,
+      "255,215,180",
+      0.6,
+      0
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.5,
+   "red": [
+    "stops"
+   ]
+  },
+  {
+   "id": "run",
+   "voice": "And you run!",
+   "set": "lane",
+   "options": {
+    "dark": true,
+    "figure": {
+     "x0": 0.35,
+     "z0": 4.6,
+     "mask": 0,
+     "eyes": 1.3,
+     "tilt": 17,
+     "hold": true
+    }
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 540,
+     "y": 930,
+     "z": 1.05
+    },
+    {
+     "t": "end",
+     "x": 540,
+     "y": 920,
+     "z": 1.25
+    }
+   ],
+   "actors": [
+    {
+     "who": "boy",
+     "x": 500,
+     "y": 1500,
+     "s": 0.75,
+     "walk": 1,
+     "mouth": "gasp",
+     "eyes": 1.2,
+     "brow": -16,
+     "sweat": 1,
+     "L": [
+      40,
+      100
+     ],
+     "R": [
+      40,
+      100
+     ],
+     "keys": [
+      {
+       "t": 0,
+       "dur": 1.6,
+       "s": 1.15,
+       "y": 1760
+      }
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "running",
+     "gain": 1
+    },
+    {
+     "type": "drone",
+     "gain": 0.8
+    }
+   ],
+   "light": {
+    "amb": "#5c5a94",
+    "pts": [
+     [
+      620,
+      805,
+      780,
+      "255,220,150",
+      0.9
+     ],
+     [
+      430,
+      900,
+      720,
+      "255,215,180",
+      0.6,
+      0
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.75,
+   "shake": [
+    {
+     "t": 0.2,
+     "amount": 9
+    },
+    {
+     "t": 0.5,
+     "amount": 9
+    },
+    {
+     "t": 0.8,
+     "amount": 9
+    },
+    {
+     "t": 1.1,
+     "amount": 9
+    }
+   ],
+   "red": [
+    "run"
+   ]
+  },
+  {
+   "id": "home",
+   "voice": "Home. You lock the door.",
+   "set": "genkan",
+   "options": {
+    "lock": "@lock"
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 540,
+     "y": 980,
+     "z": 1.1
+    },
+    {
+     "t": "end",
+     "x": 580,
+     "y": 930,
+     "z": 1.45
+    }
+   ],
+   "actors": [
+    {
+     "who": "boy",
+     "x": 300,
+     "y": 1640,
+     "s": 0.98,
+     "back": true,
+     "tremble": 1,
+     "R": [
+      30,
+      60
+     ],
+     "keys": [
+      {
+       "t": "@lock",
+       "dur": 0.3,
+       "R": [
+        72,
+        130
+       ]
+      }
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "latch",
+     "at": [
+      "@lock+0.15"
+     ],
+     "gain": 1.2
+    },
+    {
+     "type": "heartbeat",
+     "gain": 0.5
+    }
+   ],
+   "light": {
+    "amb": "#7d7494",
+    "pts": [
+     [
+      540,
+      700,
+      1000,
+      "255,215,160",
+      0.75
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.55,
+   "red": [
+    "lock"
+   ]
+  },
+  {
+   "id": "mom",
+   "voice": "Your mother is in the kitchen.",
+   "set": "kitchen",
+   "options": {},
+   "camera": [
+    {
+     "t": 0,
+     "x": 560,
+     "y": 930,
+     "z": 1.05
+    },
+    {
+     "t": "end",
+     "x": 540,
+     "y": 900,
+     "z": 1.25
+    }
+   ],
+   "actors": [
+    {
+     "who": "woman",
+     "x": 540,
+     "y": 1500,
+     "s": 0.92,
+     "mom": true,
+     "back": true,
+     "L": [
+      24,
+      -30
+     ],
+     "R": [
+      24,
+      -30
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "chop",
+     "gain": 0.8
+    }
+   ],
+   "light": {
+    "amb": "#77708c",
+    "pts": [
+     [
+      540,
+      480,
+      1150,
+      "255,215,150",
+      0.9
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.35
+  },
+  {
+   "id": "saw",
+   "voice": "“Mom! I saw her!”",
+   "set": "genkan",
+   "options": {},
+   "camera": [
+    {
+     "t": 0,
+     "x": 540,
+     "y": 930,
+     "z": 1.6
+    },
+    {
+     "t": "end",
+     "x": 540,
+     "y": 900,
+     "z": 1.85
+    }
+   ],
+   "actors": [
+    {
+     "who": "boy",
+     "x": 540,
+     "y": 1600,
+     "s": 1.1,
+     "mouth": "gasp",
+     "brow": -16,
+     "sweat": 1,
+     "eyes": 1.1,
+     "look": [
+      0.2,
+      -0.3
+     ],
+     "keys": [
+      {
+       "t": "@I",
+       "mouth": "talk"
+      },
+      {
+       "t": "@her",
+       "mouth": "gasp"
+      }
+     ]
+    }
+   ],
+   "sound": [],
+   "light": {
+    "amb": "#7d7494",
+    "pts": [
+     [
+      540,
+      800,
+      1000,
+      "255,215,170",
+      0.9
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.35
+  },
+  {
+   "id": "stopchop",
+   "voice": "She doesn't turn around.",
+   "set": "kitchen",
+   "options": {},
+   "camera": [
+    {
+     "t": 0,
+     "x": 540,
+     "y": 860,
+     "z": 1.6
+    },
+    {
+     "t": "end",
+     "x": 540,
+     "y": 700,
+     "z": 2.3
+    }
+   ],
+   "actors": [
+    {
+     "who": "woman",
+     "x": 540,
+     "y": 1500,
+     "s": 0.92,
+     "mom": true,
+     "back": true,
+     "L": [
+      24,
+      -30
+     ],
+     "R": [
+      24,
+      -30
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "chop",
+     "gain": 0.9,
+     "to": "@turn"
+    },
+    {
+     "type": "drone",
+     "gain": 0.6
+    }
+   ],
+   "light": {
+    "amb": "#5c5678",
+    "pts": [
+     [
+      540,
+      480,
+      1150,
+      "255,215,150",
+      0.9
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.6
+  },
+  {
+   "id": "wears",
+   "voice": "She is wearing... a mask.",
+   "set": "kitchen",
+   "options": {},
+   "camera": [
+    {
+     "t": 0,
+     "x": 560,
+     "y": 610,
+     "z": 2.4
+    },
+    {
+     "t": "end",
+     "x": 620,
+     "y": 600,
+     "z": 3.3
+    }
+   ],
+   "actors": [
+    {
+     "who": "woman",
+     "x": 540,
+     "y": 1500,
+     "s": 0.92,
+     "mom": true,
+     "back": true,
+     "keys": [
+      {
+       "t": 0,
+       "dur": 0,
+       "peek": 0
+      },
+      {
+       "t": "@wearing",
+       "dur": 1.0,
+       "peek": 1,
+       "tilt": 7
+      }
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "drone",
+     "gain": 1
+    },
+    {
+     "type": "hit",
+     "at": [
+      "@mask"
+     ],
+     "gain": 0.6
+    }
+   ],
+   "light": {
+    "amb": "#4c4668",
+    "pts": [
+     [
+      540,
+      520,
+      900,
+      "255,215,160",
+      0.9
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.6,
+   "red": [
+    "mask"
+   ]
+  },
+  {
+   "id": "cut",
+   "voice": "And cutting... with scissors.",
+   "set": "kitchen",
+   "options": {
+    "scissors": true
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 420,
+     "y": 960,
+     "z": 2.3
+    },
+    {
+     "t": "end",
+     "x": 380,
+     "y": 980,
+     "z": 2.9
+    }
+   ],
+   "actors": [],
+   "sound": [
+    {
+     "type": "drone",
+     "gain": 1
+    },
+    {
+     "type": "snip",
+     "at": [
+      "@cutting",
+      "@scissors",
+      "@scissors+0.45"
+     ],
+     "gain": 1.2
+    }
+   ],
+   "light": {
+    "amb": "#5c5678",
+    "pts": [
+     [
+      380,
+      940,
+      700,
+      "255,190,160",
+      1,
+      0
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.55,
+   "red": [
+    "scissors"
+   ]
+  },
+  {
+   "id": "last",
+   "voice": "“Tell me... am I pretty?”",
+   "set": "kitchen",
+   "options": {
+    "lamp": false
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 540,
+     "y": 760,
+     "z": 1.6
+    },
+    {
+     "t": "@pretty:end",
+     "x": 540,
+     "y": 640,
+     "z": 2.3
+    },
+    {
+     "t": "end-0.62",
+     "x": 540,
+     "y": 625,
+     "z": 2.5
+    },
+    {
+     "t": "end-0.2",
+     "x": 540,
+     "y": 580,
+     "z": 5.6
+    },
+    {
+     "t": "end",
+     "x": 540,
+     "y": 580,
+     "z": 6.0
+    }
+   ],
+   "actors": [
+    {
+     "who": "woman",
+     "x": 540,
+     "y": 1500,
+     "s": 0.92,
+     "mom": true,
+     "back": true,
+     "hold": true,
+     "keys": [
+      {
+       "t": "@am",
+       "dur": 0,
+       "back": false,
+       "look": [
+        0,
+        0.1
+       ]
+      },
+      {
+       "t": "@pretty:end+0.1",
+       "dur": 0.3,
+       "mask": 0,
+       "eyes": 1.45
+      },
+      {
+       "t": "@pretty:end+0.3",
+       "dur": 0.5,
+       "grin": 1,
+       "tilt": -7
+      },
+      {
+       "t": "end-0.6",
+       "dur": 0.2,
+       "tilt": 0
+      }
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "drone",
+     "gain": 1
+    },
+    {
+     "type": "hit",
+     "at": [
+      "@am"
+     ],
+     "gain": 0.5
+    },
+    {
+     "type": "cloth",
+     "at": [
+      "@pretty:end+0.1"
+     ],
+     "gain": 0.7
+    },
+    {
+     "type": "groan",
+     "at": [
+      "@pretty:end+0.15"
+     ],
+     "gain": 0.9
+    },
+    {
+     "type": "snip",
+     "at": [
+      "end-0.75"
+     ],
+     "gain": 1
+    },
+    {
+     "type": "slam",
+     "at": [
+      "end-0.32"
+     ],
+     "gain": 0.75
+    }
+   ],
+   "light": {
+    "amb": "#5a4468",
+    "pts": [
+     [
+      540,
+      700,
+      900,
+      "255,190,170",
+      0.85
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 1.9,
+   "flash": [
+    "end-0.3"
+   ],
+   "red": [
+    "pretty"
+   ]
+  }
+ ]
+}
