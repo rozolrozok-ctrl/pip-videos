@@ -3,7 +3,7 @@
 //   node tools/render.mjs --stills [scene ...]      one test picture per scene (with captions) -> build/stills
 //   node tools/render.mjs --still lab@@Vodník       one picture at an exact time
 //   node tools/render.mjs --scenes [scene ...] --workers 3    full scenes -> build/scenes/*.mp4
-import http from 'http'; import fs from 'fs'; import path from 'path'; import { spawn, spawnSync } from 'child_process'; import { fileURLToPath } from 'url'; import { createRequire } from 'module';
+import http from 'http'; import crypto from 'crypto'; import fs from 'fs'; import path from 'path'; import { spawn, spawnSync } from 'child_process'; import { fileURLToPath } from 'url'; import { createRequire } from 'module';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), args = process.argv.slice(2), opt = (n, d) => { const i = args.indexOf('--' + n); return i < 0 ? d : args[i + 1]; }, has = n => args.includes('--' + n);
 const req = createRequire(import.meta.url); let pw; for (const p of ['playwright', '/opt/node-tools/node_modules/playwright']) { try { pw = req(p); break; } catch { } } if (!pw) throw new Error('Run: npm install');
 const three = path.dirname(req.resolve('three')).replace(/build$/, ''), EP = path.resolve(opt('episode', path.join(ROOT, 'episode.json'))), BUILD = path.join(path.dirname(EP), 'build'), ep = JSON.parse(fs.readFileSync(EP, 'utf8')), timing = JSON.parse(fs.readFileSync(path.join(BUILD, 'timing.json'), 'utf8'));
@@ -36,6 +36,12 @@ if (has('stills') || has('still')) {
   const ids = pick('scenes').length ? pick('scenes') : ep.scenes.map(s => s.id), workers = +opt('workers', 3), CH = +opt('chunk', 45), jobs = [];
   // long scenes are cut into chunks so several browsers can share the work and an interrupted run can resume
   for (const id of ids) { const tm = timing.scenes.find(s => s.id === id); for (let a = 0; a < tm.frames; a += CH) jobs.push({ id, a, b: Math.min(tm.frames, a + CH) }); }
+  // a finished chunk is only reused while everything that shaped it is unchanged: scene settings, characters, timing, size, code
+  const code = fs.readdirSync(path.join(ROOT, 'src')).sort().map(f => fs.readFileSync(path.join(ROOT, 'src', f), 'utf8')).join('\n'), { voice, captions, mix, output, scenes, video, ...look } = ep;
+  for (const id of ids) {
+    const { sound, caption_end, still, ...sc } = scenes.find(s => s.id === id), key = crypto.createHash('sha1').update(JSON.stringify([w, h, FPS, samples, CH, look, sc, timing.scenes.find(s => s.id === id), code])).digest('hex'), kf = path.join(BUILD, 'scenes', id + '.key');
+    if (!fs.existsSync(kf) || fs.readFileSync(kf, 'utf8') !== key) { for (const f of fs.readdirSync(path.join(BUILD, 'scenes'))) if (f.startsWith(id + '_') && /^\d{5}\.mkv/.test(f.slice(id.length + 1))) fs.unlinkSync(path.join(BUILD, 'scenes', f)); fs.writeFileSync(kf, key); }
+  }
   const part = j => path.join(BUILD, 'scenes', `${j.id}_${String(j.a).padStart(5, '0')}.mkv`), todo = jobs.filter(j => !fs.existsSync(part(j))); let left = todo.reduce((n, j) => n + j.b - j.a, 0), done = 0; const T0 = Date.now(); console.log(`${left} frames to draw, ${workers} workers, ${samples} samples`);
   const run = async () => { const { b, p } = await open(); let cur = null; for (let j; (j = todo.shift());) { if (cur !== j.id) { await p.evaluate(i => window.setup(i), j.id); cur = j.id; } const tmp = part(j) + '.part.mkv', s = sink(tmp, ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '10', '-pix_fmt', 'yuv444p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-vf', 'scale=out_color_matrix=bt709:out_range=tv']); for (let f = j.a; f < j.b; f++) { await p.evaluate(([f, u]) => window.shoot(f, u), [f, s.url]); done++; } await s.done(); fs.renameSync(tmp, part(j)); const el = (Date.now() - T0) / 1000; console.log(`${j.id} ${j.a}-${j.b - 1}  ${done}/${left}  ${(el / done).toFixed(2)}s/frame  ETA ${((left - done) * el / done / 60).toFixed(1)}min`); } await b.close(); };
   const rs = await Promise.allSettled(Array.from({ length: workers }, run)); const bad = rs.find(r => r.status === 'rejected'); if (bad) { console.error(bad.reason); process.exit(1); }

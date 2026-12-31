@@ -7,9 +7,10 @@
   "height": 1920,
   "fps": 30,
   "samples": 4,
-  "crf": 17,
+  "crf": 19,
   "end_hold": 0.7,
-  "lufs": -14
+  "lufs": -14,
+  "maxrate": "9M"
  },
  "voice": {
   "engine": "elevenlabs",

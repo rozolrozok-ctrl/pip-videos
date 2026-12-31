@@ -3,3 +3,4 @@ models/
 build/
 .venv/
 __pycache__/
+*.mp4
