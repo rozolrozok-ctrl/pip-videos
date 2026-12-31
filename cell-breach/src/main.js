@@ -13,19 +13,19 @@ let ep, timing, engine, shot, fps;
 window.boot = async ({ w, h, samples }) => {
   ep = await (await fetch('/episode.json')).json(); timing = await (await fetch('/timing.json')).json(); fps = ep.video.fps;
   const f = new FontFace(FONT.replaceAll('"', ''), 'url(/fonts/Montserrat_800ExtraBold.ttf)'); await f.load(); document.fonts.add(f);
-  engine = new Engine(w, h, samples); document.body.append(engine.r.domElement); return true;
+  engine = new Engine(w, h, samples); engine.base = samples; document.body.append(engine.r.domElement); return true;
 };
 window.setup = id => {
   const cfg = ep.scenes.find(s => s.id === id), tm = timing.scenes.find(s => s.id === id); if (!cfg || !tm) throw new Error('No scene ' + id);
   const clock = new Clock(tm), scene = new T.Scene(), camera = new T.PerspectiveCamera(40, engine.w / engine.h, .05, 220), actors = {}, props = {};
-  U.uCaustic.value = 0; U.uRim.value.setRGB(0, 0, 0);
+  engine.samples = Math.max(engine.base, cfg.samples && engine.base >= 4 ? cfg.samples : 0); U.uCaustic.value = 0; U.uRim.value.setRGB(0, 0, 0);
   const point = (p, t) => {
     if (Array.isArray(p)) return p.length === 2 ? V(p[0], 0, p[1]) : V(...p); if (p === 'camera') return camera.position.clone();
     const [k, n, part] = p.split(':'); if (k === 'prop') { if (!props[n]) throw new Error('No prop ' + n); return props[n](t); }
     if (k === 'actor') { const a = actors[n]; if (part === 'wristR') return a.wrist('R'); if (part === 'wristL') return a.wrist('L'); return a.hc.getWorldPosition(V(0, 0, 0)); } throw new Error('Cannot point at ' + p);
   };
-  const ctx = { scene, camera, clock, engine, opts: cfg.options || {}, brand: ep.channel, characters: ep.characters, actors, props, point, events: {}, ev: (n, d = null) => cfg.events?.[n] !== undefined ? clock.at(cfg.events[n]) : d, dur: tm.duration, U };
-  const set = SETS[cfg.set](ctx), world = { ground: set.ground, point };
+  const ctx = { cfg, scene, camera, clock, engine, opts: cfg.options || {}, brand: ep.channel, characters: ep.characters, actors, props, point, events: {}, ev: (n, d = null) => cfg.events?.[n] !== undefined ? clock.at(cfg.events[n]) : d, dur: tm.duration, U };
+  const set = SETS[cfg.set](ctx), world = { ground: set.ground, point, seed: cfg.blinkSeed ?? ep.scenes.indexOf(cfg) * 3.37 };
   for (const a of cfg.actors || []) { const c = new Character(ep.characters[a.character], a.name || a.character); c.animate(a, clock, world); actors[a.name || a.character] = c; scene.add(c.root); if (c.fx) scene.add(c.fx); }
   if (set.ready) set.ready();
   const cam = cameraTrack(cfg.camera, clock), shakes = (cfg.shake || []).map(s => ({ ...s, t: clock.at(s.t) })), black = track(cfg.black || [], 'v', clock, 0), post = { ...set.post, ...(cfg.post || {}) }, drift = cfg.drift ?? 1;

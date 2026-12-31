@@ -10,7 +10,7 @@ Engines (episode.json -> voice.engine):
   "elevenlabs"  reads the key from the ELEVENLABS_API_KEY environment variable only
 A voice.mp3 in the episode folder always wins over both.
 """
-import argparse, json, math, os, pathlib, re, subprocess, sys, urllib.request
+import argparse, base64, hashlib, json, math, os, pathlib, re, subprocess, sys, urllib.error, urllib.request
 import numpy as np
 import soundfile as sf
 from scipy.signal import resample_poly
@@ -112,36 +112,48 @@ class KokoroVoice:
 
 # ---------------------------------------------------------------- elevenlabs
 class ElevenVoice:
-    def __init__(self, cfg):
-        self.cfg = cfg
-        # Behind a proxy that signs requests itself the variable may be unset; a placeholder is enough there.
-        self.key = os.environ.get("ELEVENLABS_API_KEY", "injected-by-proxy")
+    """Every take is stored in voice_cache/, so running this again costs no credits unless the text or voice changes."""
+    def __init__(self, cfg, cache):
+        self.cfg = cfg; self.cache = cache; cache.mkdir(exist_ok=True)
+        # Behind a proxy that signs requests itself the variable is unset; a placeholder is enough there.
+        self.key = os.environ.get("ELEVENLABS_API_KEY", "proxy-injected")
 
-    def line(self, text):
-        say = self.cfg.get("say_elevenlabs", {})
-        words = text.split(); spoken = []
-        for w in words:
-            core = re.sub(r"^\W+|[^\w']+$", "", w)
-            spoken.append(w.replace(core, say.get(core, core)))
-        body = {"text": " ".join(spoken), "model_id": self.cfg.get("elevenlabs_model", "eleven_multilingual_v2"),
-                "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.35}}
-        req = urllib.request.Request(
-            f"https://api.elevenlabs.io/v1/text-to-speech/{self.cfg['elevenlabs_voice_id']}/with-timestamps?output_format=mp3_44100_128",
-            data=json.dumps(body).encode(), headers={"xi-api-key": self.key, "Content-Type": "application/json"})
-        r = json.load(urllib.request.urlopen(req, timeout=120))
-        import base64, tempfile
-        with tempfile.NamedTemporaryFile(suffix=".mp3") as f:
-            f.write(base64.b64decode(r["audio_base64"])); f.flush()
-            audio = load_any(f.name)
-        al = r["alignment"]; spans = []; cur = None
-        for c, a, b in zip(al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]):
-            if c.isspace():
-                if cur: spans.append(cur); cur = None
-            elif c.isalnum() or c == "'":
+    def spoken(self, text):
+        say, out = self.cfg.get("say_elevenlabs", {}), []
+        for w in text.split():
+            core = re.sub(r"^\W+|[^\w']+$", "", w); out.append(w.replace(core, say.get(core, core)))
+        return " ".join(out)
+
+    def line(self, text, before="", after=""):
+        c = self.cfg; words = text.split()
+        body = {"text": self.spoken(text), "model_id": c.get("elevenlabs_model", "eleven_multilingual_v2"),
+                "voice_settings": c.get("elevenlabs_settings", {"stability": 0.4, "similarity_boost": 0.8, "style": 0.3, "speed": 0.95})}
+        if before: body["previous_text"] = self.spoken(before)
+        if after: body["next_text"] = self.spoken(after)
+        vid = c["elevenlabs_voice_id"]; name = hashlib.sha256((vid + json.dumps(body, sort_keys=True)).encode()).hexdigest()[:16]
+        mp3, tim = self.cache / f"{name}.mp3", self.cache / f"{name}.json"
+        if not (mp3.exists() and tim.exists()):
+            req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}/with-timestamps?output_format=mp3_44100_128",
+                                         data=json.dumps(body).encode(), headers={"xi-api-key": self.key, "Content-Type": "application/json"})
+            try:
+                r = json.load(urllib.request.urlopen(req, timeout=120))
+            except urllib.error.HTTPError as e:
+                sys.exit(f"ElevenLabs refused the request ({e.code}): {e.read().decode(errors='replace')[:400]}")
+            mp3.write_bytes(base64.b64decode(r["audio_base64"])); tim.write_text(json.dumps({"text": body["text"], "alignment": r["alignment"]}, ensure_ascii=False), "utf-8")
+            print(f"  new ElevenLabs take, {len(body['text'])} characters")
+        audio = load_any(mp3); al = json.loads(tim.read_text("utf-8"))["alignment"]; spans, cur = [], None
+        for ch, a, b in zip(al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]):
+            if ch.isspace():
+                if cur: spans.append(cur)
+                cur = None
+            elif ch.isalnum() or ch == "'":
                 cur = [a, b] if cur is None else [cur[0], b]
         if cur: spans.append(cur)
-        assert len(spans) == len(words)
-        return audio, spans
+        assert len(spans) == len(words), (len(spans), len(words))
+        # trim silence at both ends (keep a little air) and optionally deepen the voice
+        loud = np.flatnonzero(np.abs(audio) > .012); lo = max(0, loud[0] - int(.03 * SR)); hi = min(len(audio), loud[-1] + int(.12 * SR)); audio = audio[lo:hi]; p = c.get("elevenlabs_pitch", 1.0)
+        spans = [[max(0, a - lo / SR) / p, min(b - lo / SR, len(audio) / SR) / p] for a, b in spans]
+        return (resample(audio, SR * p, SR) if p != 1 else audio), spans
 
 
 # ---------------------------------------------------------------- your own voice.mp3
@@ -221,8 +233,12 @@ def main():
     if own.exists():
         source = "voice.mp3"; lines = from_file(own, ep["scenes"], cfg)
     else:
-        source = cfg.get("engine", "kokoro"); eng = {"kokoro": KokoroVoice, "elevenlabs": ElevenVoice}[source](cfg)
-        lines = [eng.line(s["voice"]) for s in ep["scenes"]]
+        source = cfg.get("engine", "kokoro"); S = ep["scenes"]
+        if source == "elevenlabs":
+            eng = ElevenVoice(cfg, epath.parent / "voice_cache"); tx = [s["voice"] for s in S]
+            lines = [eng.line(t, tx[i - 1] if i else "", tx[i + 1] if i + 1 < len(tx) else "") for i, t in enumerate(tx)]
+        else:
+            eng = KokoroVoice(cfg); lines = [eng.line(s["voice"]) for s in S]
     # same loudness for every line
     lines = [(x * (0.1 / (np.sqrt(np.mean(x[np.abs(x) > .01] ** 2)) + 1e-9)), sp) for x, sp in lines]
 

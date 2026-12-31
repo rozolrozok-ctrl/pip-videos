@@ -10,7 +10,7 @@
   "crf": 17
  },
  "voice": {
-  "engine": "kokoro",
+  "engine": "elevenlabs",
   "voice": "am_onyx",
   "speed": 0.94,
   "pitch": 0.93,
@@ -20,21 +20,26 @@
    "Vodník": "/vˈɔdnjiːk/",
    "Tomáš": "/tˈɔmɑːʃ/"
   },
-  "say_elevenlabs": {
-   "Vodník": "Vodnyeek",
-   "Tomáš": "Tomahsh"
-  },
-  "elevenlabs_voice_id": "",
-  "elevenlabs_model": "eleven_multilingual_v2"
+  "say_elevenlabs": {},
+  "elevenlabs_voice_id": "nPczCjzI2devNBz1zQrb",
+  "elevenlabs_model": "eleven_multilingual_v2",
+  "elevenlabs_voice_name": "Brian",
+  "elevenlabs_pitch": 0.97,
+  "elevenlabs_settings": {
+   "stability": 0.4,
+   "similarity_boost": 0.8,
+   "style": 0.3,
+   "speed": 0.93
+  }
  },
  "captions": {
   "font": "Montserrat ExtraBold",
-  "size": 104,
+  "size": 110,
   "outline": 11,
   "y": 0.65,
   "max_words": 3,
   "max_chars": 15,
-  "margin": 90
+  "margin": 95
  },
  "characters": {
   "tomas": {
@@ -207,8 +212,8 @@
   {
    "id": "lab",
    "set": "lab",
-   "lead": 0.55,
-   "tail": 0.75,
+   "lead": 0.6,
+   "tail": 1.05,
    "still": "@Vodník+0.35",
    "voice": "A monster just broke out of its cell. Tonight... it's the Vodník.",
    "options": {
@@ -333,8 +338,8 @@
   {
    "id": "lake",
    "set": "lake",
-   "lead": 0.35,
-   "tail": 0.55,
+   "lead": 0.6,
+   "tail": 0.85,
    "still": "@coat",
    "voice": "He lives in a Slovak lake, and looks almost human. But his coat never stops dripping.",
    "options": {
@@ -363,9 +368,9 @@
     {
      "t": 0,
      "pos": [
-      1.3,
+      1.2,
       1.35,
-      6.4
+      5.9
      ],
      "look": [
       -0.1,
@@ -379,8 +384,8 @@
      "t": "@But",
      "pos": [
       0.3,
-      1.1,
-      4.6
+      1.12,
+      4.15
      ],
      "look": [
       0,
@@ -395,7 +400,7 @@
      "pos": [
       -0.2,
       0.95,
-      3.7
+      3.35
      ],
      "look": [
       0,
@@ -445,8 +450,8 @@
   {
    "id": "shore",
    "set": "lake",
-   "lead": 0.35,
-   "tail": 0.7,
+   "lead": 0.9,
+   "tail": 1.0,
    "still": "@reaches+0.75",
    "voice": "Tomáš finds a red ribbon, floating by the shore. He reaches for it.",
    "events": {
@@ -461,14 +466,14 @@
     ],
     "shadowRadius": 7,
     "ribbon": [
-     0.12,
-     0.95,
-     0.5,
-     1.0
+     -0.1,
+     0.9,
+     -0.4,
+     0.85
     ],
     "eyes": [
-     0.2,
-     1.62
+     -0.4,
+     1.12
     ],
     "houses": [
      [
@@ -512,14 +517,14 @@
     {
      "t": 0,
      "pos": [
-      1.7,
-      1.75,
-      4.3
+      -1.9,
+      1.05,
+      3.6
      ],
      "look": [
-      -0.1,
-      0.75,
-      -0.6
+      0.2,
+      0.7,
+      -0.7
      ],
      "fov": 42,
      "focus": "actor:tomas"
@@ -527,31 +532,31 @@
     {
      "t": "@He",
      "pos": [
-      1.25,
-      1.5,
-      3.5
+      -1.55,
+      0.95,
+      2.75
      ],
      "look": [
-      0,
-      0.5,
-      0.1
+      0.1,
+      0.46,
+      0.2
      ],
-     "fov": 40,
-     "focus": "prop:ribbon"
+     "fov": 42,
+     "focus": "actor:tomas"
     },
     {
      "t": "end",
      "pos": [
-      0.95,
-      1.35,
-      3.05
+      -1.35,
+      0.92,
+      2.4
      ],
      "look": [
-      0.04,
-      0.4,
-      0.35
+      0.1,
+      0.33,
+      0.5
      ],
-     "fov": 40,
+     "fov": 42,
      "focus": "prop:ribbon"
     }
    ],
@@ -559,10 +564,10 @@
     {
      "character": "tomas",
      "pos": [
-      -0.95,
+      0.95,
       -3.2
      ],
-     "rot": 18,
+     "rot": -18,
      "pose": "stand",
      "face": "calm",
      "look": [
@@ -573,11 +578,11 @@
      "keys": [
       {
        "t": 0,
-       "dur": 2.9,
+       "dur": 3.1,
        "ease": "linear",
        "pos": [
-        -0.02,
-        0.1
+        0,
+        0.06
        ]
       },
       {
@@ -594,7 +599,8 @@
       {
        "t": "@reaches-0.5",
        "dur": 0.9,
-       "pose": "crouch"
+       "pose": "crouch",
+       "rot": -22
       },
       {
        "t": "@reaches",
@@ -602,16 +608,17 @@
        "reachR": "prop:ribbon",
        "curlR": 0.25
       }
-     ]
+     ],
+     "maxNod": -0.5
     }
    ]
   },
   {
    "id": "grab",
    "set": "lake",
-   "lead": 0.45,
-   "tail": 0.75,
-   "still": "@grabs+0.32",
+   "lead": 0.7,
+   "tail": 0.95,
+   "still": "@grabs+0.42",
    "voice": "A cold hand grabs his wrist.",
    "events": {
     "grab": "@grabs-0.05"
@@ -625,38 +632,38 @@
     ],
     "shadowRadius": 2.6,
     "ribbon": [
-     0.2,
-     1.05,
-     0.5,
-     0.9
+     0.02,
+     1.04,
+     -0.4,
+     0.85
     ],
     "splash": [
-     0.12,
-     1.02
+     -0.12,
+     0.86
     ],
     "point": {
      "deep": [
-      0.3,
-      -0.5,
-      1.2
+      -0.25,
+      -0.35,
+      0.95
      ],
      "reach": [
-      0.16,
-      0.13,
-      0.86
+      -0.1,
+      0.3,
+      0.72
      ],
      "pull": [
-      0.17,
-      0.05,
-      0.92
+      -0.1,
+      0.24,
+      0.75
      ]
     }
    },
    "shake": [
     {
      "t": "@grabs",
-     "amount": 0.16,
-     "decay": 4.2
+     "amount": 0.07,
+     "decay": 5.5
     }
    ],
    "black": [
@@ -670,31 +677,31 @@
     {
      "t": 0,
      "pos": [
-      1.55,
-      0.75,
-      1.75
+      -1.62,
+      0.72,
+      1.8
      ],
      "look": [
-      0.05,
-      0.28,
-      0.6
+      0.02,
+      0.4,
+      0.48
      ],
-     "fov": 34,
+     "fov": 42,
      "focus": "actor:tomas:wristR"
     },
     {
      "t": "end",
      "pos": [
-      1.2,
+      -1.42,
       0.62,
-      1.6
+      1.66
      ],
      "look": [
-      0.08,
-      0.24,
-      0.7
+      -0.02,
+      0.35,
+      0.52
      ],
-     "fov": 32,
+     "fov": 40,
      "focus": "actor:tomas:wristR"
     }
    ],
@@ -702,10 +709,10 @@
     {
      "character": "tomas",
      "pos": [
-      -0.02,
-      0.1
+      0,
+      0.06
      ],
-     "rot": 14,
+     "rot": -16,
      "pose": "crouch",
      "face": "smile",
      "look": "prop:ribbon",
@@ -725,16 +732,17 @@
        "dur": 0.35,
        "reachR": "prop:pull"
       }
-     ]
+     ],
+     "maxNod": -0.5
     },
     {
      "character": "vodnik",
      "pos": [
-      0.75,
-      -1.5,
-      1.75
+      -0.43,
+      -1.52,
+      1.16
      ],
-     "rot": 215,
+     "rot": 195,
      "pose": "calm",
      "face": "wide",
      "drip": 0,
@@ -751,9 +759,438 @@
        "dur": 0.14,
        "curlR": 0.85
       }
+     ],
+     "only": "shR",
+     "poleR": [
+      0.3,
+      -1,
+      0.2
+     ]
+    }
+   ],
+   "samples": 8,
+   "post": {
+    "shutter": 0.2
+   }
+  },
+  {
+   "id": "house",
+   "set": "house",
+   "lead": 1.1,
+   "tail": 0.95,
+   "still": "@cups:end-0.1",
+   "voice": "He wakes up underwater... in a house full of upside-down cups. Something is knocking inside each one.",
+   "knocks": [
+    "@cups+0.1",
+    "@Something-0.35",
+    "@Something+0.2",
+    "@knocking",
+    "@knocking+0.3",
+    "@inside",
+    "@inside+0.35",
+    "@each",
+    "@one+0.1",
+    "@one+0.45"
+   ],
+   "options": {
+    "table": false
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      0.6,
+      1.7,
+      2.2
+     ],
+     "look": [
+      -0.1,
+      0.42,
+      -1.1
+     ],
+     "fov": 46,
+     "focus": "actor:tomas"
+    },
+    {
+     "t": "@Something",
+     "pos": [
+      0.45,
+      1.5,
+      1.55
+     ],
+     "look": [
+      0,
+      0.95,
+      -1.9
+     ],
+     "fov": 48,
+     "focus": "actor:tomas"
+    },
+    {
+     "t": "end",
+     "pos": [
+      0.28,
+      1.62,
+      0.1
+     ],
+     "look": [
+      0.1,
+      1.62,
+      -2.3
+     ],
+     "fov": 46,
+     "focus": 2.4
+    }
+   ],
+   "actors": [
+    {
+     "character": "tomas",
+     "pos": [
+      -0.05,
+      -1.25
+     ],
+     "rot": 70,
+     "pose": "lie",
+     "face": "sleepy",
+     "eyes": 0,
+     "keys": [
+      {
+       "t": "@wakes",
+       "dur": 0.35,
+       "eyes": 1.05,
+       "face": "curious"
+      },
+      {
+       "t": "@up",
+       "dur": 1.1,
+       "pose": "sit",
+       "rot": 22
+      },
+      {
+       "t": "@underwater",
+       "dur": 0.6,
+       "look": [
+        0.4,
+        1.5,
+        1.2
+       ],
+       "face": "gasp"
+      },
+      {
+       "t": "@house",
+       "dur": 0.8,
+       "look": [
+        -1.2,
+        1.9,
+        -1.6
+       ]
+      },
+      {
+       "t": "@cups",
+       "dur": 0.7,
+       "look": [
+        1.0,
+        1.6,
+        -1.5
+       ],
+       "face": "scared"
+      }
      ]
     }
    ]
+  },
+  {
+   "id": "cup",
+   "set": "house",
+   "lead": 0.8,
+   "tail": 1.5,
+   "still": "@whispers",
+   "voice": "He lifts one. A voice whispers: thank you.",
+   "whisper": [
+    6,
+    7
+   ],
+   "events": {
+    "lift": "@lifts"
+   },
+   "options": {
+    "table": [
+     0,
+     0.2
+    ],
+    "heroCup": {
+     "pos": [
+      0.17,
+      0.44
+     ],
+     "upside": true,
+     "color": "#e9efe2"
+    },
+    "tableCups": [
+     [
+      -0.38,
+      0.3
+     ],
+     [
+      -0.52,
+      0.02
+     ],
+     [
+      0.52,
+      0.16
+     ]
+    ]
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      0.34,
+      1.1,
+      -1.3
+     ],
+     "look": [
+      0.03,
+      0.8,
+      0.6
+     ],
+     "fov": 42,
+     "focus": "prop:cup"
+    },
+    {
+     "t": "end",
+     "pos": [
+      0.16,
+      1.14,
+      -1.1
+     ],
+     "look": [
+      0.03,
+      0.89,
+      0.6
+     ],
+     "fov": 42,
+     "focus": "actor:tomas"
+    }
+   ],
+   "actors": [
+    {
+     "character": "tomas",
+     "pos": [
+      0,
+      0.86
+     ],
+     "rot": 180,
+     "pose": "stand",
+     "face": "curious",
+     "look": "prop:cup",
+     "reachR": "prop:cup",
+     "curlR": 0.62,
+     "keys": [
+      {
+       "t": "@lifts+0.35",
+       "dur": 0.5,
+       "look": "prop:soul",
+       "face": "gasp"
+      },
+      {
+       "t": "@voice",
+       "dur": 0.8,
+       "face": "smile"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "door",
+   "set": "house",
+   "lead": 0.7,
+   "tail": 1.55,
+   "still": "@needs",
+   "voice": "But now, the Vodník needs a new one.",
+   "options": {
+    "table": false,
+    "doorGlow": 0.6,
+    "key": {
+     "pos": [
+      0.9,
+      0.7,
+      0.4
+     ],
+     "at": [
+      0.24,
+      1.7,
+      2.35
+     ],
+     "power": 2.6,
+     "angle": 0.4,
+     "color": "#b9ffd0"
+    }
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      0.08,
+      1.35,
+      -1.35
+     ],
+     "look": [
+      0.02,
+      0.95,
+      2.4
+     ],
+     "fov": 46,
+     "focus": "actor:tomas"
+    },
+    {
+     "t": "@Vodník",
+     "pos": [
+      0.07,
+      1.4,
+      -1.1
+     ],
+     "look": [
+      0.04,
+      1.12,
+      2.4
+     ],
+     "fov": 42,
+     "focus": "actor:vodnik"
+    },
+    {
+     "t": "end",
+     "pos": [
+      0.06,
+      1.5,
+      -0.75
+     ],
+     "look": [
+      0.12,
+      1.42,
+      2.4
+     ],
+     "fov": 35,
+     "focus": "actor:vodnik"
+    }
+   ],
+   "actors": [
+    {
+     "character": "tomas",
+     "pos": [
+      -0.12,
+      1.2
+     ],
+     "rot": 180,
+     "pose": "scared",
+     "face": "scared",
+     "look": "camera",
+     "keys": [
+      {
+       "t": "@Vodník",
+       "dur": 0.6,
+       "gaze": [
+        0.5,
+        0
+       ],
+       "tremble": 0.8,
+       "eyes": 1.15
+      }
+     ]
+    },
+    {
+     "character": "vodnik",
+     "pos": [
+      0.24,
+      2.35
+     ],
+     "rot": 182,
+     "pose": "loom",
+     "face": "wide",
+     "look": "camera",
+     "glow": 0.2,
+     "keys": [
+      {
+       "t": "@now",
+       "dur": 0.9,
+       "glow": 1.5
+      },
+      {
+       "t": "@needs",
+       "dur": 1.0,
+       "tilt": 10,
+       "face": "grin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last",
+   "set": "house",
+   "lead": 0.7,
+   "tail": 2.3,
+   "still": "@name+0.2",
+   "voice": "One empty cup is left. It has your name on it. Would you have taken the ribbon?",
+   "events": {
+    "drop": "end-1.5"
+   },
+   "options": {
+    "table": [
+     0,
+     0.2
+    ],
+    "heroCup": {
+     "pos": [
+      0,
+      0.25
+     ],
+     "label": "YOU",
+     "scale": 1.35,
+     "color": "#e6e9dc"
+    }
+   },
+   "black": [
+    {
+     "t": "end-0.77",
+     "dur": 0.13,
+     "v": 1
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      0.5,
+      1.25,
+      2.0
+     ],
+     "look": [
+      0,
+      0.68,
+      0.2
+     ],
+     "fov": 40,
+     "focus": "prop:cup"
+    },
+    {
+     "t": "end",
+     "pos": [
+      0.06,
+      0.98,
+      1.12
+     ],
+     "look": [
+      0,
+      0.72,
+      0.2
+     ],
+     "fov": 38,
+     "focus": "prop:cup"
+    }
+   ],
+   "actors": []
   }
  ]
 }
