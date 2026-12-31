@@ -7,7 +7,9 @@
   "height": 1920,
   "fps": 30,
   "samples": 4,
-  "crf": 17
+  "crf": 17,
+  "end_hold": 0.7,
+  "lufs": -14
  },
  "voice": {
   "engine": "elevenlabs",
@@ -333,7 +335,40 @@
      "focus": 3.9
     }
    ],
-   "actors": []
+   "actors": [],
+   "sound": [
+    {
+     "type": "drone",
+     "gain": 1
+    },
+    {
+     "type": "alarm",
+     "gain": 0.62
+    },
+    {
+     "type": "hum",
+     "gain": 0.28
+    },
+    {
+     "type": "selector",
+     "gain": 0.75
+    },
+    {
+     "type": "clink",
+     "at": [
+      "@Vodník+0.6"
+     ],
+     "gain": 0.25
+    },
+    {
+     "type": "drip",
+     "at": [
+      "@Tonight:end+0.4",
+      "end-0.5"
+     ],
+     "gain": 0.35
+    }
+   ]
   },
   {
    "id": "lake",
@@ -443,6 +478,36 @@
        "dur": 0.9,
        "pose": "welcome"
       }
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "birds",
+     "gain": 0.97
+    },
+    {
+     "type": "water",
+     "gain": 1.38
+    },
+    {
+     "type": "drips",
+     "from": "@human:end",
+     "to": "end",
+     "gain": 1.15,
+     "fade": [
+      0.4,
+      0.2
+     ]
+    },
+    {
+     "type": "drone",
+     "from": "@almost",
+     "to": "end",
+     "gain": 0.68,
+     "fade": [
+      1.5,
+      0.3
      ]
     }
    ]
@@ -611,6 +676,39 @@
      ],
      "maxNod": -0.5
     }
+   ],
+   "sound": [
+    {
+     "type": "birds",
+     "gain": 0.92
+    },
+    {
+     "type": "water",
+     "gain": 1.61
+    },
+    {
+     "type": "footsteps",
+     "from": 0,
+     "to": 3.1,
+     "gain": 1.26
+    },
+    {
+     "type": "drone",
+     "from": "@He",
+     "to": "end",
+     "gain": 1.05,
+     "fade": [
+      1.2,
+      0.2
+     ]
+    },
+    {
+     "type": "riser",
+     "at": [
+      "end-0.45"
+     ],
+     "gain": 0.16
+    }
    ]
   },
   {
@@ -771,7 +869,52 @@
    "samples": 8,
    "post": {
     "shutter": 0.2
-   }
+   },
+   "sound": [
+    {
+     "type": "water",
+     "from": 0,
+     "to": "end",
+     "gain": 0.7
+    },
+    {
+     "type": "birds",
+     "from": 0,
+     "to": "@grabs-0.05",
+     "gain": 0.3,
+     "fade": [
+      0.1,
+      0.03
+     ]
+    },
+    {
+     "type": "drone",
+     "from": 0,
+     "to": "end",
+     "gain": 0.9
+    },
+    {
+     "type": "riser",
+     "at": [
+      "@grabs-0.92"
+     ],
+     "gain": 0.4
+    },
+    {
+     "type": "hit",
+     "at": [
+      "@grabs-0.07"
+     ],
+     "gain": 1.5
+    },
+    {
+     "type": "splash",
+     "at": [
+      "@grabs-0.06"
+     ],
+     "gain": 0.8
+    }
+   ]
   },
   {
    "id": "house",
@@ -897,6 +1040,36 @@
       }
      ]
     }
+   ],
+   "sound": [
+    {
+     "type": "under",
+     "gain": 1.25,
+     "fade": [
+      0.7,
+      0.2
+     ]
+    },
+    {
+     "type": "drone",
+     "gain": 0.6
+    },
+    {
+     "type": "knocks",
+     "at": [
+      "@cups+0.1",
+      "@Something-0.35",
+      "@Something+0.2",
+      "@knocking",
+      "@knocking+0.3",
+      "@inside",
+      "@inside+0.35",
+      "@each",
+      "@one+0.1",
+      "@one+0.45"
+     ],
+     "gain": 0.5
+    }
    ]
   },
   {
@@ -998,6 +1171,41 @@
        "dur": 0.8,
        "face": "smile"
       }
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "under",
+     "gain": 1.1
+    },
+    {
+     "type": "drone",
+     "gain": 0.35
+    },
+    {
+     "type": "knocks",
+     "at": [
+      "@voice-0.45",
+      "end-0.8"
+     ],
+     "gain": 0.2
+    },
+    {
+     "type": "clink",
+     "at": [
+      "@lifts+0.05"
+     ],
+     "gain": 0.3
+    },
+    {
+     "type": "shimmer",
+     "from": "@lifts+0.25",
+     "to": "end",
+     "gain": 0.5,
+     "fade": [
+      0.6,
+      0.8
      ]
     }
    ]
@@ -1124,6 +1332,31 @@
       }
      ]
     }
+   ],
+   "sound": [
+    {
+     "type": "under",
+     "gain": 1
+    },
+    {
+     "type": "drone",
+     "gain": 1.1
+    },
+    {
+     "type": "heartbeat",
+     "gain": 1
+    },
+    {
+     "type": "swell",
+     "at": [
+      "@now+0.1"
+     ],
+     "gain": 0.45
+    },
+    {
+     "type": "drips",
+     "gain": 0.25
+    }
    ]
   },
   {
@@ -1190,7 +1423,54 @@
      "focus": "prop:cup"
     }
    ],
-   "actors": []
+   "actors": [],
+   "sound": [
+    {
+     "type": "under",
+     "gain": 0.8
+    },
+    {
+     "type": "drone",
+     "gain": 0.8
+    },
+    {
+     "type": "drip",
+     "at": [
+      0.3,
+      "@left:end+0.35",
+      "@it#2:end+0.4",
+      "@ribbon:end+0.15"
+     ],
+     "gain": 0.4
+    },
+    {
+     "type": "knocks",
+     "at": [
+      "@Would-0.35"
+     ],
+     "gain": 0.25
+    },
+    {
+     "type": "whoosh",
+     "at": [
+      "end-1.32"
+     ],
+     "gain": 0.55
+    },
+    {
+     "type": "boom",
+     "at": [
+      "end-0.74"
+     ],
+     "gain": 1.9
+    }
+   ]
   }
- ]
+ ],
+ "mix": {
+  "beds": -17,
+  "duck": -8,
+  "effects": -7,
+  "duck_effects": -5
+ }
 }
