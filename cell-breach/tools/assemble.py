@@ -2,7 +2,7 @@
 """Join the rendered scenes, burn in the captions, add the soundtrack."""
 import argparse, json, pathlib, subprocess
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-ap = argparse.ArgumentParser(); ap.add_argument("--episode", default=str(ROOT / "episode.json")); a = ap.parse_args(); ep = pathlib.Path(a.episode); b = ep.parent / "build"
+ap = argparse.ArgumentParser(); ap.add_argument("--episode", default=str(ROOT / "episode.json")); a = ap.parse_args(); ep = pathlib.Path(a.episode).resolve(); b = ep.parent / "build"
 e = json.loads(ep.read_text("utf-8")); v = e["video"]; files = [b / "scenes" / f"{i+1:02d}_{s['id']}.mp4" for i, s in enumerate(e["scenes"])]
 missing = [f.name for f in files if not f.exists()]
 if missing: raise SystemExit("Not rendered yet: " + ", ".join(missing))
