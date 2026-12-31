@@ -1,0 +1,2 @@
+{ "name": "cell-breach-episodes", "private": true, "type": "module", "dependencies": { "three": "0.188.0" }, "optionalDependencies": { "playwright": "1.63.0" },
+  "scripts": { "voice": "python3 tools/voice.py", "stills": "node tools/render.mjs --stills", "video": "bash make.sh" } }

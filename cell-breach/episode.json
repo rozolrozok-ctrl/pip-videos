@@ -1,0 +1,759 @@
+{
+ "channel": "CELL BREACH",
+ "title": "Vodník",
+ "output": "vodnik.mp4",
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "samples": 4,
+  "crf": 17
+ },
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_onyx",
+  "speed": 0.94,
+  "pitch": 0.93,
+  "sentence_pause": 0.38,
+  "clause_pause": 0.14,
+  "say": {
+   "Vodník": "/vˈɔdnjiːk/",
+   "Tomáš": "/tˈɔmɑːʃ/"
+  },
+  "say_elevenlabs": {
+   "Vodník": "Vodnyeek",
+   "Tomáš": "Tomahsh"
+  },
+  "elevenlabs_voice_id": "",
+  "elevenlabs_model": "eleven_multilingual_v2"
+ },
+ "captions": {
+  "font": "Montserrat ExtraBold",
+  "size": 104,
+  "outline": 11,
+  "y": 0.65,
+  "max_words": 3,
+  "max_chars": 15,
+  "margin": 90
+ },
+ "characters": {
+  "tomas": {
+   "name": "Tomáš",
+   "build": "child",
+   "skin": "#f2bd94",
+   "cheeks": "#e8806a",
+   "hair": {
+    "style": "short",
+    "color": "#6b3d1e"
+   },
+   "shirt": {
+    "color": "#ffc61a"
+   },
+   "trousers": "#2f63d1",
+   "shoes": "#b5432e",
+   "eyes": {
+    "iris": "#4a2c14"
+   }
+  },
+  "vodnik": {
+   "name": "Vodník",
+   "build": "adult",
+   "wet": true,
+   "webbed": true,
+   "skin": "#a6cf9b",
+   "lip": "#12301d",
+   "mouthScale": 1.0,
+   "teeth": true,
+   "hair": {
+    "style": "long-wet",
+    "color": "#0f3a26",
+    "length": 0.8
+   },
+   "coat": {
+    "color": "#1d7a42",
+    "drip": true
+   },
+   "trousers": "#16241c",
+   "shoes": "#20160f",
+   "sole": "#120c08",
+   "eyes": {
+    "glow": "#ffd91f",
+    "power": 1.9,
+    "size": 1.05
+   }
+  },
+  "striga": {
+   "name": "Striga",
+   "build": "adult",
+   "skin": "#cfd3d8",
+   "size": {
+    "torsoW": 0.42
+   },
+   "scale": 0.86,
+   "hair": {
+    "style": "long",
+    "color": "#17131c",
+    "length": 0.95
+   },
+   "coat": {
+    "color": "#4b1f35"
+   },
+   "eyes": {
+    "glow": "#ff3524",
+    "power": 2.4
+   },
+   "lip": "#3b0a12",
+   "extras": [
+    "wings"
+   ]
+  },
+  "vlkolak": {
+   "name": "Vlkolak",
+   "build": "adult",
+   "skin": "#6d6458",
+   "scale": 0.84,
+   "size": {
+    "torsoW": 0.6,
+    "torsoD": 0.36,
+    "armW": 0.17
+   },
+   "shirt": {
+    "color": "#5a5147",
+    "plain": true
+   },
+   "trousers": "#33383f",
+   "eyes": {
+    "glow": "#ffb020",
+    "power": 2.2
+   },
+   "snout": true,
+   "extras": [
+    "wolfEars",
+    "mane",
+    "fur"
+   ]
+  },
+  "bosorka": {
+   "name": "Bosorka",
+   "build": "adult",
+   "skin": "#8fae72",
+   "scale": 0.8,
+   "nose": "long",
+   "hair": {
+    "style": "long",
+    "color": "#9b97a6",
+    "length": 0.7
+   },
+   "coat": {
+    "color": "#3b2558"
+   },
+   "eyes": {
+    "glow": "#b6ff3a",
+    "power": 1.8
+   },
+   "extras": [
+    "hat"
+   ]
+  },
+  "cert": {
+   "name": "Čert",
+   "build": "adult",
+   "skin": "#b3261c",
+   "scale": 0.84,
+   "shirt": {
+    "color": "#2a1512",
+    "plain": true
+   },
+   "trousers": "#241310",
+   "hair": {
+    "style": "short",
+    "color": "#150b0a"
+   },
+   "eyes": {
+    "glow": "#ffd23a",
+    "power": 2.0
+   },
+   "extras": [
+    "horns",
+    "beard",
+    "tail",
+    "spade"
+   ]
+  },
+  "zmok": {
+   "name": "Zmok",
+   "build": "adult",
+   "skin": "#5f9e3c",
+   "scale": 0.82,
+   "shirt": {
+    "color": "#6fae44",
+    "plain": true
+   },
+   "trousers": "#4f8a34",
+   "shoes": "#3b6b28",
+   "eyes": {
+    "glow": "#ff8a1f",
+    "power": 2.2
+   },
+   "snout": true,
+   "extras": [
+    "spikes",
+    "batWings",
+    "tail"
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "id": "lab",
+   "set": "lab",
+   "lead": 0.55,
+   "tail": 0.75,
+   "still": "@Vodník+0.35",
+   "voice": "A monster just broke out of its cell. Tonight... it's the Vodník.",
+   "options": {
+    "cells": [
+     {
+      "name": "BOSORKA",
+      "monster": "bosorka",
+      "rot": 14
+     },
+     {
+      "name": "STRIGA",
+      "monster": "striga",
+      "rot": -10
+     },
+     {
+      "name": "ZMOK",
+      "monster": "zmok",
+      "rot": 16
+     },
+     {
+      "name": "VLKOLAK",
+      "monster": "vlkolak",
+      "rot": 12
+     },
+     {
+      "name": "VODNÍK",
+      "broken": true
+     },
+     {
+      "name": "ČERT",
+      "monster": "cert",
+      "rot": -14
+     }
+    ],
+    "selector": {
+     "from": 0,
+     "start": 0.15,
+     "stop": "@Vodník"
+    },
+    "consoles": [
+     [
+      6.15,
+      1.5,
+      0.35,
+      "alarm"
+     ],
+     [
+      2.7,
+      1.25,
+      0.2,
+      "wave"
+     ],
+     [
+      8.55,
+      1.35,
+      -0.4,
+      "data"
+     ]
+    ],
+    "barrels": [
+     [
+      4.45,
+      1.3,
+      "#6a3fb0"
+     ],
+     [
+      1.0,
+      1.2,
+      "#3d7a2f"
+     ]
+    ]
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      6.9,
+      1.75,
+      4.6
+     ],
+     "look": [
+      2.6,
+      1.55,
+      -0.3
+     ],
+     "fov": 50,
+     "focus": 5.2
+    },
+    {
+     "t": "@Vodník",
+     "pos": [
+      6.95,
+      1.62,
+      5.1
+     ],
+     "look": [
+      6.95,
+      1.58,
+      0
+     ],
+     "fov": 46,
+     "focus": 4.6
+    },
+    {
+     "t": "end",
+     "pos": [
+      7.08,
+      1.58,
+      4.35
+     ],
+     "look": [
+      7.1,
+      1.62,
+      0
+     ],
+     "fov": 44,
+     "focus": 3.9
+    }
+   ],
+   "actors": []
+  },
+  {
+   "id": "lake",
+   "set": "lake",
+   "lead": 0.35,
+   "tail": 0.55,
+   "still": "@coat",
+   "voice": "He lives in a Slovak lake, and looks almost human. But his coat never stops dripping.",
+   "options": {
+    "center": [
+     0,
+     0.9,
+     -1
+    ],
+    "ripples": [
+     [
+      -0.35,
+      0.75
+     ],
+     [
+      0.4,
+      0.95
+     ]
+    ],
+    "boat": [
+     2.6,
+     1.9,
+     0.5
+    ]
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      1.3,
+      1.35,
+      6.4
+     ],
+     "look": [
+      -0.1,
+      1.45,
+      -1
+     ],
+     "fov": 42,
+     "focus": "actor:vodnik"
+    },
+    {
+     "t": "@But",
+     "pos": [
+      0.3,
+      1.1,
+      4.6
+     ],
+     "look": [
+      0,
+      1.12,
+      -0.6
+     ],
+     "fov": 38,
+     "focus": "actor:vodnik"
+    },
+    {
+     "t": "end",
+     "pos": [
+      -0.2,
+      0.95,
+      3.7
+     ],
+     "look": [
+      0,
+      1.0,
+      -0.6
+     ],
+     "fov": 38,
+     "focus": "actor:vodnik"
+    }
+   ],
+   "actors": [
+    {
+     "character": "vodnik",
+     "pos": [
+      0,
+      -0.42
+     ],
+     "rot": 6,
+     "pose": "calm",
+     "face": "wide",
+     "look": "camera",
+     "keys": [
+      {
+       "t": "@almost",
+       "dur": 1.4,
+       "tilt": 14
+      },
+      {
+       "t": "@But",
+       "dur": 1.2,
+       "tilt": -4
+      },
+      {
+       "t": "@human",
+       "dur": 0.5,
+       "face": "grin"
+      },
+      {
+       "t": "@coat",
+       "dur": 0.9,
+       "pose": "welcome"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shore",
+   "set": "lake",
+   "lead": 0.35,
+   "tail": 0.7,
+   "still": "@reaches+0.75",
+   "voice": "Tomáš finds a red ribbon, floating by the shore. He reaches for it.",
+   "events": {
+    "eyes": "@reaches"
+   },
+   "options": {
+    "seed": 23,
+    "center": [
+     0,
+     0.6,
+     -0.4
+    ],
+    "shadowRadius": 7,
+    "ribbon": [
+     0.12,
+     0.95,
+     0.5,
+     1.0
+    ],
+    "eyes": [
+     0.2,
+     1.62
+    ],
+    "houses": [
+     [
+      -3.2,
+      -8.5,
+      0.4,
+      1.15,
+      2
+     ],
+     [
+      3.8,
+      -7.5,
+      -0.45,
+      1.1,
+      3
+     ],
+     [
+      0.4,
+      -12.5,
+      -0.05,
+      1.1,
+      0
+     ],
+     [
+      7.2,
+      -12.5,
+      -0.5,
+      1.2,
+      1
+     ],
+     [
+      -7.6,
+      -12.5,
+      0.5,
+      1.2,
+      5
+     ]
+    ]
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      1.7,
+      1.75,
+      4.3
+     ],
+     "look": [
+      -0.1,
+      0.75,
+      -0.6
+     ],
+     "fov": 42,
+     "focus": "actor:tomas"
+    },
+    {
+     "t": "@He",
+     "pos": [
+      1.25,
+      1.5,
+      3.5
+     ],
+     "look": [
+      0,
+      0.5,
+      0.1
+     ],
+     "fov": 40,
+     "focus": "prop:ribbon"
+    },
+    {
+     "t": "end",
+     "pos": [
+      0.95,
+      1.35,
+      3.05
+     ],
+     "look": [
+      0.04,
+      0.4,
+      0.35
+     ],
+     "fov": 40,
+     "focus": "prop:ribbon"
+    }
+   ],
+   "actors": [
+    {
+     "character": "tomas",
+     "pos": [
+      -0.95,
+      -3.2
+     ],
+     "rot": 18,
+     "pose": "stand",
+     "face": "calm",
+     "look": [
+      0,
+      0.6,
+      3
+     ],
+     "keys": [
+      {
+       "t": 0,
+       "dur": 2.9,
+       "ease": "linear",
+       "pos": [
+        -0.02,
+        0.1
+       ]
+      },
+      {
+       "t": "@finds",
+       "dur": 0.6,
+       "look": "prop:ribbon",
+       "face": "curious"
+      },
+      {
+       "t": "@floating",
+       "dur": 0.6,
+       "face": "smile"
+      },
+      {
+       "t": "@reaches-0.5",
+       "dur": 0.9,
+       "pose": "crouch"
+      },
+      {
+       "t": "@reaches",
+       "dur": 1.0,
+       "reachR": "prop:ribbon",
+       "curlR": 0.25
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grab",
+   "set": "lake",
+   "lead": 0.45,
+   "tail": 0.75,
+   "still": "@grabs+0.32",
+   "voice": "A cold hand grabs his wrist.",
+   "events": {
+    "grab": "@grabs-0.05"
+   },
+   "options": {
+    "seed": 23,
+    "center": [
+     0.05,
+     0.3,
+     0.6
+    ],
+    "shadowRadius": 2.6,
+    "ribbon": [
+     0.2,
+     1.05,
+     0.5,
+     0.9
+    ],
+    "splash": [
+     0.12,
+     1.02
+    ],
+    "point": {
+     "deep": [
+      0.3,
+      -0.5,
+      1.2
+     ],
+     "reach": [
+      0.16,
+      0.13,
+      0.86
+     ],
+     "pull": [
+      0.17,
+      0.05,
+      0.92
+     ]
+    }
+   },
+   "shake": [
+    {
+     "t": "@grabs",
+     "amount": 0.16,
+     "decay": 4.2
+    }
+   ],
+   "black": [
+    {
+     "t": "@wrist:end+0.3",
+     "dur": 0,
+     "v": 1
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      1.55,
+      0.75,
+      1.75
+     ],
+     "look": [
+      0.05,
+      0.28,
+      0.6
+     ],
+     "fov": 34,
+     "focus": "actor:tomas:wristR"
+    },
+    {
+     "t": "end",
+     "pos": [
+      1.2,
+      0.62,
+      1.6
+     ],
+     "look": [
+      0.08,
+      0.24,
+      0.7
+     ],
+     "fov": 32,
+     "focus": "actor:tomas:wristR"
+    }
+   ],
+   "actors": [
+    {
+     "character": "tomas",
+     "pos": [
+      -0.02,
+      0.1
+     ],
+     "rot": 14,
+     "pose": "crouch",
+     "face": "smile",
+     "look": "prop:ribbon",
+     "reachR": "prop:reach",
+     "curlR": 0.2,
+     "keys": [
+      {
+       "t": "@grabs",
+       "dur": 0.12,
+       "face": "gasp",
+       "eyes": 1.15,
+       "curlR": -0.1,
+       "tremble": 1
+      },
+      {
+       "t": "@grabs+0.12",
+       "dur": 0.35,
+       "reachR": "prop:pull"
+      }
+     ]
+    },
+    {
+     "character": "vodnik",
+     "pos": [
+      0.75,
+      -1.5,
+      1.75
+     ],
+     "rot": 215,
+     "pose": "calm",
+     "face": "wide",
+     "drip": 0,
+     "reachR": "prop:deep",
+     "curlR": 0,
+     "keys": [
+      {
+       "t": "@grabs-0.1",
+       "dur": 0.16,
+       "reachR": "actor:tomas:wristR"
+      },
+      {
+       "t": "@grabs",
+       "dur": 0.14,
+       "curlR": 0.85
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
