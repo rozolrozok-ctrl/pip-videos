@@ -7,7 +7,9 @@ import { Character } from './characters.js';
 import { lab } from './set_lab.js';
 import { lake } from './set_lake.js';
 import { house } from './set_house.js';
-const SETS = { lab, lake, house };
+import { roulette } from './set_roulette.js';
+import { mine } from './set_mine.js';
+const SETS = { lab, lake, house, roulette, mine };
 let ep, timing, engine, shot, fps;
 
 window.boot = async ({ w, h, samples }) => {

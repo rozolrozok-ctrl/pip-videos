@@ -225,6 +225,14 @@ def whisper_layer(x):
     return y / (np.abs(y).max() + 1e-6) * np.abs(x).max() * .8
 
 
+def monster_voice(x, sp, slow=.74):
+    """Deep dragging version of a name: slower and lower, an octave-down growl underneath, and a falling pitch on the tail."""
+    n = int(len(x) / slow); u = np.linspace(0, 1, n); rate = slow * (1.08 - .24 * u ** 1.5); pos = np.cumsum(rate); pos *= (len(x) - 2) / pos[-1]
+    y = np.interp(pos, np.arange(len(x)), x); t = np.arange(n) / SR; low = np.interp(pos * .5 + len(x) * .12, np.arange(len(x)), x)
+    y = np.tanh((y * 1.0 + y * .5 * np.sign(np.sin(2 * np.pi * 34 * t)) * .6 + low * .55) * 5) / 5
+    return y.astype(np.float32), [[float(np.searchsorted(pos, a * SR)) / SR, float(np.searchsorted(pos, b * SR)) / SR] for a, b in sp]
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--episode", default=str(ROOT / "episode.json")); a = ap.parse_args()
     epath = pathlib.Path(a.episode); ep = json.loads(epath.read_text("utf-8")); cfg = ep["voice"]; fps = ep["video"]["fps"]
@@ -239,6 +247,7 @@ def main():
             lines = [eng.line(t, tx[i - 1] if i else "", tx[i + 1] if i + 1 < len(tx) else "") for i, t in enumerate(tx)]
         else:
             eng = KokoroVoice(cfg); lines = [eng.line(s["voice"]) for s in S]
+    lines = [monster_voice(x, sp) if s.get("monster") else (x, sp) for s, (x, sp) in zip(ep["scenes"], lines)]
     # same loudness for every line
     lines = [(x * (0.1 / (np.sqrt(np.mean(x[np.abs(x) > .01] ** 2)) + 1e-9)), sp) for x, sp in lines]
 

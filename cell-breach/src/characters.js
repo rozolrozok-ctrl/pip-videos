@@ -1,8 +1,9 @@
 // Blocky toy characters built from a short description in episode.json.
 import * as T from 'three';
-import { V, DEG, mat, glowMat, rbox, box, cyl, sph, tor, taper, mesh, rng, hash, clamp, lerp, smooth, wander, halo, blob } from './kit.js';
+import { V, DEG, mat, glowMat, rbox, box, cyl, sph, tor, taper, mesh, rng, hash, clamp, lerp, smooth, wander, halo, blob, tex, speckle } from './kit.js';
 import { track } from './timeline.js';
 
+let stoneC = {}; const stoneTex = b => stoneC[b] ||= tex(512, 512, (g, w, h) => { const R = rng(6); g.fillStyle = b ? '#909090' : '#e6e0d6'; g.fillRect(0, 0, w, h); speckle(g, w, h, 700, b ? ['#404040', '#d8d8d8'] : ['#6f675d', '#ffffff', '#8d8478'], 2, 26, R, .5); for (let i = 0; i < 26; i++) { let x = R() * w, y = R() * h; g.strokeStyle = b ? '#000' : '#2b2520'; g.globalAlpha = .85; g.lineWidth = 1 + R() * 3; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 5; k++) { x += (R() - .5) * 110; y += (R() - .5) * 110; g.lineTo(x, y); } g.stroke(); } g.globalAlpha = 1; }, { srgb: !b });
 const BUILD = {
   child: { thigh: .2, shin: .19, foot: .085, legW: .15, legD: .16, hipX: .092, torsoH: .4, torsoW: .4, torsoD: .25, armU: .185, armL: .17, armW: .115, headW: .5, headH: .47, headD: .44, neck: .035, hand: .1, finger: .055, eye: .066 },
   adult: { thigh: .4, shin: .38, foot: .1, legW: .17, legD: .19, hipX: .12, torsoH: .62, torsoW: .5, torsoD: .29, armU: .34, armL: .32, armW: .135, headW: .43, headH: .5, headD: .4, neck: .07, hand: .125, finger: .1, eye: .058 },
@@ -18,6 +19,9 @@ const POSES = {
   lie: { lie: 1, shR: [-20, 0, 38], shL: [10, 0, 52], elR: [-40, 0, 0], elL: [-20, 0, 0], hipR: [-12, 0, 8], hipL: [-4, 0, 14], knR: [22, 0, 0], knL: [10, 0, 0] },
   sit: { spine: [6, 0, 0], shR: [22, 0, 24], shL: [22, 0, 24], elR: [-12, 0, 0], elL: [-12, 0, 0], hipR: [-84, 0, 14], hipL: [-88, 0, 14], knR: [26, 0, 0], knL: [12, 0, 0] },
   scared: { spine: [-4, 0, 0], shR: [-38, 0, 6], shL: [-38, 0, 6], elR: [-98, 0, 0], elL: [-98, 0, 0], neck: [2, 0, 0] },
+  menace: { spine: [14, 0, 0], neck: [-10, 0, 0], shR: [-62, 0, 40], shL: [-62, 0, 40], elR: [-72, 0, 0], elL: [-72, 0, 0] },
+  offer: { shR: [-52, 0, 4], elR: [-34, 0, 0], shL: [2, 0, 9], elL: [-14, 0, 0] },
+  carry: { shR: [-30, 0, 12], elR: [-52, 0, 0], shL: [2, 0, 9], elL: [-14, 0, 0] },
   float: { shR: [6, 0, 34], shL: [-4, 0, 40], elR: [-30, 0, 0], elL: [-46, 0, 0], hipR: [-24, 0, 6], hipL: [-8, 0, 8], knR: [40, 0, 0], knL: [26, 0, 0], neck: [12, 0, 0] },
 };
 const JOINTS = ['hips', 'spine', 'neck', 'shR', 'shL', 'elR', 'elL', 'hipR', 'hipL', 'knR', 'knL'];
@@ -49,13 +53,13 @@ function buildHand(B, s, skin, { long = false, web = null, nails = null } = {}) 
 export class Character {
   constructor(spec, name) {
     const B = { ...BUILD[spec.build || 'adult'], ...(spec.size || {}) }; this.B = B; this.spec = spec; this.name = name; this.seed = [...name].reduce((a, c) => a + c.charCodeAt(0), 0) % 97; const R = rng(this.seed + 5);
-    const skin = this.skin = mat(spec.skin, { rough: spec.wet ? .34 : .55 });
+    const skin = this.skin = spec.stone ? mat(spec.skin, { map: stoneTex(false), bump: stoneTex(true), bumpScale: 4, rough: .7 }) : mat(spec.skin, { rough: spec.wet ? .34 : .55 });
     const root = this.root = new T.Group(), body = this.body = new T.Group(), hips = this.hips = new T.Group(), spine = this.spine = new T.Group(); root.add(body); body.add(hips); hips.add(spine);
     const top = spec.coat || spec.shirt || { color: '#888' }, topM = mat(top.color, { rough: spec.wet ? .3 : .78 }), topD = mat('#' + new T.Color(top.color).multiplyScalar(.5).getHexString(), { rough: spec.wet ? .34 : .8 });
     const legM = mat(spec.trousers || '#333', { rough: spec.wet ? .35 : .8 }), shoeM = mat(spec.shoes || '#442', { rough: .5 });
     // torso
-    const tw = B.torsoW, th = B.torsoH, td = B.torsoD; this.chest = new T.Group(); spine.add(this.chest);
-    mesh(rbox(tw, th, td, .055, 4), topM, [0, th / 2 + .01, 0], [0, 0, 0], 1, this.chest);
+    const q = spec.round ? 2.2 : 1, tw = B.torsoW, th = B.torsoH, td = B.torsoD; this.chest = new T.Group(); spine.add(this.chest);
+    mesh(rbox(tw, th, td, spec.round ? .11 : .055, spec.round ? 6 : 4), topM, [0, th / 2 + .01, 0], [0, 0, 0], 1, this.chest);
     mesh(rbox(tw * .95, .12, td * .96, .04), spec.coat ? topM : legM, [0, -.01, 0], [0, 0, 0], 1, hips);
     if (spec.shirt && !spec.shirt.plain) {
       for (const s of [-1, 1]) mesh(rbox(tw * .2, .035, td * .32, .012), mat(new T.Color(top.color).multiplyScalar(.82).getHex(), { rough: .8 }), [s * tw * .13, th - .002, td * .36], [.55, s * -.25, s * .5], 1, this.chest);
@@ -67,8 +71,8 @@ export class Character {
     if (spec.coat) this.coat(B, topM, topD, R);
     // legs
     const leg = s => {
-      const a = new T.Group(); a.position.set(s * B.hipX, 0, 0); hips.add(a); mesh(rbox(B.legW, B.thigh + .05, B.legD, .035), legM, [0, -B.thigh / 2, 0], [0, 0, 0], 1, a);
-      const k = new T.Group(); k.position.y = -B.thigh; a.add(k); mesh(rbox(B.legW * .94, B.shin + .04, B.legD * .94, .032), legM, [0, -B.shin / 2 + .005, 0], [0, 0, 0], 1, k);
+      const a = new T.Group(); a.position.set(s * B.hipX, 0, 0); hips.add(a); mesh(rbox(B.legW, B.thigh + .05, B.legD, .035 * q), legM, [0, -B.thigh / 2, 0], [0, 0, 0], 1, a);
+      const k = new T.Group(); k.position.y = -B.thigh; a.add(k); mesh(rbox(B.legW * .94, B.shin + .04, B.legD * .94, .032 * q), legM, [0, -B.shin / 2 + .005, 0], [0, 0, 0], 1, k);
       mesh(rbox(B.legW * 1.04, B.foot, B.legD * 1.55, .035), shoeM, [0, -B.shin - B.foot / 2 + .012, B.legD * .24], [0, 0, 0], 1, k); mesh(rbox(B.legW * 1.08, .022, B.legD * 1.6, .01), mat(spec.sole || '#efe9da', { rough: .6 }), [0, -B.shin - B.foot + .02, B.legD * .24], [0, 0, 0], 1, k);
       return [a, k];
     };
@@ -76,19 +80,19 @@ export class Character {
     // arms
     const arm = s => {
       const a = new T.Group(); a.position.set(s * (tw / 2 + B.armW * .34), th - B.armW * .55, 0); spine.add(a); const long = !!spec.coat, sl = mat(spec.shirt ? spec.shirt.color : top.color, { rough: spec.wet ? .3 : .78 });
-      if (long) mesh(rbox(B.armW * 1.12, B.armU + .07, B.armW * 1.15, .04), sl, [0, -B.armU / 2 + .02, 0], [0, 0, 0], 1, a);
-      else { mesh(rbox(B.armW * 1.14, B.armU * .82, B.armW * 1.18, .035), sl, [0, -B.armU * .3, 0], [0, 0, 0], 1, a); mesh(rbox(B.armW * .84, B.armU, B.armW * .86, .03), skin, [0, -B.armU * .55, 0], [0, 0, 0], 1, a); }
+      if (long) mesh(rbox(B.armW * 1.12, B.armU + .07, B.armW * 1.15, .04 * q), sl, [0, -B.armU / 2 + .02, 0], [0, 0, 0], 1, a);
+      else { mesh(rbox(B.armW * 1.14, B.armU * .82, B.armW * 1.18, .035 * q), sl, [0, -B.armU * .3, 0], [0, 0, 0], 1, a); mesh(rbox(B.armW * .84, B.armU, B.armW * .86, .03 * q), skin, [0, -B.armU * .55, 0], [0, 0, 0], 1, a); }
       const e = new T.Group(); e.position.y = -B.armU; a.add(e);
       if (long) { mesh(taper(B.armW * 1.5, B.armW * 1.55, B.armW * 1.06, B.armW * 1.1, B.armL * .92, .12), sl, [0, -B.armL * .42, 0], [0, 0, 0], 1, e); mesh(taper(B.armW * 1.62, B.armW * 1.66, B.armW * 1.5, B.armW * 1.56, .05, .2), topD, [0, -B.armL * .86, 0], [0, 0, 0], 1, e); mesh(rbox(B.armW * .8, B.armL * .3, B.armW * .82, .03), skin, [0, -B.armL * .9, 0], [0, 0, 0], 1, e); const d = new T.Object3D(); d.position.set(s * .06, -B.armL * .92, -.05); e.add(d); this.hem.push(d); }
-      else mesh(rbox(B.armW * .82, B.armL + .03, B.armW * .84, .03), skin, [0, -B.armL / 2, 0], [0, 0, 0], 1, e);
-      const h = buildHand(B, s, skin, spec.webbed ? { web: mat('#' + new T.Color(spec.skin).multiplyScalar(.6).getHexString(), { rough: .3 }), nails: mat('#1d2b1e', { rough: .25 }) } : {}); h.position.y = -B.armL; e.add(h);
+      else mesh(rbox(B.armW * .82, B.armL + .03, B.armW * .84, .03 * q), skin, [0, -B.armL / 2, 0], [0, 0, 0], 1, e);
+      const h = buildHand(B, s, skin, spec.webbed ? { web: mat('#' + new T.Color(spec.skin).multiplyScalar(.6).getHexString(), { rough: .3 }), nails: mat('#1d2b1e', { rough: .25 }) } : spec.claws ? { nails: mat('#1a1512', { rough: .25 }) } : {}); h.position.y = -B.armL; e.add(h);
       return [a, e, h];
     };
     [this.shR, this.elR, this.handR] = arm(-1);[this.shL, this.elL, this.handL] = arm(1);
     // head
     const neck = this.neck = new T.Group(); neck.position.set(0, th + .005, 0); spine.add(neck); mesh(rbox(B.headW * .36, B.neck + .1, B.headD * .4, .03), skin, [0, B.neck / 2 - .01, 0], [0, 0, 0], 1, neck);
     const head = this.head = new T.Group(); head.position.y = B.neck; neck.add(head); const hc = this.hc = new T.Group(); hc.position.y = B.headH / 2; head.add(hc);
-    mesh(rbox(B.headW, B.headH, B.headD, .1, 5), skin, [0, 0, 0], [0, 0, 0], 1, hc);
+    mesh(rbox(B.headW, B.headH, B.headD, spec.round ? .19 : .1, spec.round ? 8 : 5), skin, [0, 0, 0], [0, 0, 0], 1, hc);
     this.face(B, spec, skin); this.hair(B, spec, R); this.extras(B, spec, R, skin, topM);
     if (spec.scale) root.scale.setScalar(spec.scale);
     this.drip = spec.coat && spec.coat.drip ? this.makeDrips() : null;
@@ -123,7 +127,7 @@ export class Character {
       const sc = glow ? glowMat(glow, e.power || 2.2) : mat('#ffffff', { rough: .16 }); const scl = mesh(sph(1, 28, 18), sc, [0, 0, 0], [0, 0, 0], 1, g, false); scl.castShadow = false;
       const cap = (rad, ang, m) => mesh(new T.SphereGeometry(rad, 24, 10, 0, Math.PI * 2, 0, ang), m, [0, 0, 0], [Math.PI / 2, 0, 0], 1, ball, false);
       if (glow) { const c = cap(1.03, .3, new T.MeshBasicMaterial({ color: 0x050a02 })); c.scale.set(.62, 1, 1.5); }
-      else { cap(1.02, .74, mat(e.iris || '#3b2414', { rough: .12 })); cap(1.035, .42, new T.MeshBasicMaterial({ color: 0x050302 })); }
+      else { cap(1.02, .74 * (e.pupil || 1), mat(e.iris || '#3b2414', { rough: .12 })); cap(1.035, .42 * (e.pupil || 1), new T.MeshBasicMaterial({ color: 0x050302 })); }
       if (!glow) mesh(sph(.2, 10, 8), glowMat('#ffffff', 1.4), [-.3, .42, .93], [0, 0, 0], [1, 1, .4], g, false);
       const lidM = mat('#' + new T.Color(spec.skin).multiplyScalar(.86).getHexString(), { rough: .55, side: T.DoubleSide }); const lid = new T.Group(); g.add(lid); mesh(new T.SphereGeometry(1.09, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), lidM, [0, 0, 0], [0, 0, 0], 1, lid, false);
       const low = new T.Group(); g.add(low); mesh(new T.SphereGeometry(1.085, 24, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), lidM, [0, 0, 0], [0, 0, 0], 1, low, false);
@@ -150,7 +154,7 @@ export class Character {
       mesh(rbox(w * 1.07, h * .36, d * 1.08, .09, 4), m, [0, h * .39, -d * .02], [0, 0, 0], 1, hc); mesh(rbox(w * 1.06, h * .66, d * .36, .07, 4), m, [0, h * .13, -d * .37], [0, 0, 0], 1, hc);
       for (const s of [-1, 1]) { mesh(rbox(.05, h * .3, d * .3, .02), m, [s * w * .515, h * .16, d * .06], [0, 0, 0], 1, hc); }
       const n = 6; for (let i = 0; i < n; i++) { const u = i / (n - 1) * 2 - 1; mesh(taper(.02, .03, w / n * 1.3, .055, h * (.2 + .05 * hash(i + 3)), .2), i % 2 ? m : m2, [u * w * .43, h * (.245 + .03 * Math.abs(u)), d * .525], [-.16, 0, .22 - u * .12], 1, hc); }
-      for (let i = 0; i < 7; i++) mesh(taper(.05, .04, .17, .15, .13, .3), i % 2 ? m2 : m, [((i % 4) / 3 - .5) * w * .72, h * .575, (i < 4 ? .2 : -.18) * d + R() * .03], [Math.PI + (i < 4 ? -.45 : .25), 0, (.5 - (i % 4) / 3) * .8], 1, hc);
+      if (!(spec.extras || []).some(x => x === 'cap' || x === 'felt')) for (let i = 0; i < 7; i++) mesh(taper(.05, .04, .17, .15, .13, .3), i % 2 ? m2 : m, [((i % 4) / 3 - .5) * w * .72, h * .575, (i < 4 ? .2 : -.18) * d + R() * .03], [Math.PI + (i < 4 ? -.45 : .25), 0, (.5 - (i % 4) / 3) * .8], 1, hc);
     } else {
       const long = H.length || .85; mesh(rbox(w * 1.08, h * .26, d * 1.1, .1, 4), m, [0, h * .43, -.004], [0, 0, 0], 1, hc); mesh(rbox(w * 1.05, h * .95, d * .3, .07, 4), m, [0, 0, -d * .4], [0, 0, 0], 1, hc);
       const add = (ang, len, wd, rad = 1, y = h * .4, tilt = 0) => { const p = new T.Group(), x = clamp(Math.sin(ang) * 1.35, -1, 1) * w * .54 * rad, z = clamp(Math.cos(ang) * 1.35, -1, 1) * d * .54 * rad; p.position.set(x, y, z); p.rotation.set(0, ang, 0); hc.add(p); const q = new T.Group(); p.add(q); mesh(taper(.014, .012, wd, .042, len, .2), this.strands.length % 3 ? m : m2, [0, -len / 2 + .03, 0], [0, 0, 0], 1, q); const tip = new T.Object3D(); tip.position.y = -len + .03; q.add(tip); this.strands.push({ q, tilt, ph: R() * 6, tip }); if (this.strands.length % 5 === 0) this.hem.push(tip); };
@@ -172,6 +176,12 @@ export class Character {
     if (has('spikes')) for (let i = 0; i < 6; i++) mesh(taper(.09, .05, .008, .008, .17 - i * .012, .12), mat('#c8532a', { rough: .4 }), [0, h * (.62 - i * .2), -d * (i < 1 ? 0 : .52)], [i < 1 ? 0 : -1.2 - i * .1, 0, 0], 1, hc);
     if (has('beard')) mesh(taper(.012, .012, .13, .07, .22, .15), mat('#1c1210', { rough: .8 }), [0, -h * .58, d * .32], [-.12, 0, 0], 1, hc);
     if (has('hat')) { const hm = mat('#231631', { rough: .75 }); mesh(cyl(.42, .44, .03, 28), hm, [0, h * .5, 0], [-.06, 0, 0], 1, hc); mesh(cyl(.13, .25, .24, 20), hm, [0, h * .74, 0], [-.05, 0, 0], 1, hc); mesh(cyl(.03, .135, .24, 16), hm, [.04, h * 1.16, -.05], [-.35, 0, -.35], 1, hc); mesh(cyl(.254, .258, .05, 24), mat('#7fe04a', { rough: .4, emissive: '#3a8a1c', ei: .6 }), [0, h * .56, 0], [-.05, 0, 0], 1, hc); }
+    if (has('bigBeard')) { const c1 = mat(spec.beard || '#b9b4aa', { rough: .85 }), c2 = mat('#' + new T.Color(spec.beard || '#b9b4aa').multiplyScalar(.72).getHexString(), { rough: .85 }), L = spec.beardLen || .26; for (let i = 0; i < 34; i++) { const u = R() * 2 - 1, r = Math.floor(i / 12), l = L * (1.1 - Math.abs(u) * .45) * (.75 + R() * .45); mesh(taper(.008, .008, .085, .045, l, .2), i % 3 ? c1 : c2, [u * w * .47, -h * (.36 + r * .035) - l * .4, d * (.5 + r * .035) - Math.abs(u) * .05], [.1, 0, u * -.22 + (R() - .5) * .14], 1, hc); } for (const s of [-1, 1]) mesh(taper(.012, .02, .06, .045, .19, .2), c1, [s * .085, -h * .19, d * .55], [0, 0, s * 1.15], 1, hc); }
+    if (has('felt')) { const m = mat(spec.hat || '#3a3128', { rough: .92 }); mesh(cyl(w * .78, w * .82, .03, 28), m, [0, h * .43, 0], [-.05, 0, .03], 1, hc); mesh(taper(w * 1.08, d * 1.1, w * .82, d * .82, h * .42, .16), m, [0, h * .62, -.01], [-.05, 0, .03], 1, hc); mesh(taper(w * 1.11, d * 1.13, w * 1.06, d * 1.08, .05, .1), mat('#1c1611', { rough: .7 }), [0, h * .47, -.004], [-.05, 0, .03], 1, hc); }
+    if (has('cap')) { const m = mat(spec.hat || '#5a4632', { rough: .9 }); mesh(rbox(w * 1.14, h * .24, d * 1.16, .07, 4), m, [0, h * .5, -.01], [-.08, 0, 0], 1, hc); mesh(rbox(w * .84, .03, d * .36, .014), m, [0, h * .42, d * .66], [.16, 0, 0], 1, hc); }
+    if (has('hood')) { const m = mat(spec.hoodColor || '#2b2320', { rough: .95 }), m2 = mat('#4a2f22', { rough: .9 }); mesh(rbox(w * 1.26, h * .32, d * 1.2, .09, 4), m, [0, h * .5, -d * .06], [-.1, 0, 0], 1, hc); mesh(rbox(w * 1.24, h * 1.12, d * .4, .08, 4), m, [0, -.02, -d * .46], [0, 0, 0], 1, hc); for (const s of [-1, 1]) mesh(rbox(.07, h * 1.0, d * 1.0, .03), m, [s * w * .6, -.01, -d * .06], [0, 0, s * .06], 1, hc); let y = h * .66; [[1.0, .2, -.02, 0], [.74, .2, -.05, .1], [.48, .2, -.11, .26], [.25, .22, -.2, .5]].forEach(([k, l, z, t]) => { mesh(taper(w * k, d * k, w * k * .7, d * k * .7, l, .14), m, [.03 * (1 - k), y + l * .3, z], [-t, 0, .12 * (1 - k)], 1, hc); y += l * .62; }); for (let i = 0; i < 9; i++) mesh(taper(.012, .02, .075, .04, .07 + R() * .06, .2), i % 2 ? m : m2, [(i / 8 - .5) * w * 1.18, h * .33, d * .56], [-.1, 0, 0], 1, hc); }
+    if (has('hammer')) { const g = new T.Group(); g.position.set(-.04, -B.hand * .75, 0); g.rotation.set(1.35, 0, 0); this.handR.add(g); mesh(cyl(.018, .022, .8, 10), mat('#5d4026', { rough: .8 }), [0, .08, 0], [0, 0, 0], 1, g); mesh(rbox(.09, .1, .27, .02), mat('#83858a', { rough: .3, metal: .9 }), [0, .46, 0], [0, 0, 0], 1, g); }
+    if (has('veins')) { const m = mat('#e4ecf6', { rough: .15, metal: 1, env: 5 }); for (let i = 0; i < 16; i++) mesh(new T.OctahedronGeometry(1, 0), m, [(R() - .5) * w * .9, (R() - .3) * h * .6, d * .5], [R() * 3, R() * 3, 0], .008 + R() * .014, hc); }
     if (has('tail')) { let g = this.hips; for (let i = 0; i < 6; i++) { const q = new T.Group(); q.position.set(0, i ? -.13 : 0, i ? 0 : -B.torsoD * .45); q.rotation.set(i ? -.22 : .85, 0, i ? .12 : 0); g.add(q); mesh(taper(.1 - i * .015, .1 - i * .015, .12 - i * .015, .12 - i * .015, .16, .2), skin, [0, -.07, 0], [0, 0, 0], 1, q); g = q; } if (has('spade')) mesh(taper(.01, .01, .12, .03, .13, .1), dark, [0, -.2, 0], [0, 0, 0], 1, g); }
   }
 

@@ -1,0 +1,3150 @@
+{
+ "channel": "CELL BREACH",
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "samples": 4,
+  "crf": 19,
+  "end_hold": 0.4,
+  "lufs": -14,
+  "maxrate": "9M"
+ },
+ "voice": {
+  "engine": "elevenlabs",
+  "voice": "am_onyx",
+  "speed": 1,
+  "pitch": 0.93,
+  "sentence_pause": 0.38,
+  "clause_pause": 0.14,
+  "say": {
+   "Vodník": "/vˈɔdnjiːk/",
+   "Tomáš": "/tˈɔmɑːʃ/"
+  },
+  "say_elevenlabs": {},
+  "elevenlabs_voice_id": "nPczCjzI2devNBz1zQrb",
+  "elevenlabs_model": "eleven_multilingual_v2",
+  "elevenlabs_voice_name": "Brian",
+  "elevenlabs_pitch": 0.95,
+  "elevenlabs_settings": {
+   "stability": 0.35,
+   "similarity_boost": 0.8,
+   "style": 0.45,
+   "speed": 1.02
+  }
+ },
+ "captions": {
+  "font": "Montserrat ExtraBold",
+  "size": 88,
+  "outline": 10,
+  "y": 0.7,
+  "max_words": 3,
+  "max_chars": 18,
+  "margin": 80
+ },
+ "mix": {
+  "beds": -17,
+  "duck": -8,
+  "effects": -7,
+  "duck_effects": -5
+ },
+ "title": "Permoník",
+ "output": "permonik.mp4",
+ "characters": {
+  "vodnik": {
+   "name": "Vodník",
+   "build": "adult",
+   "wet": true,
+   "webbed": true,
+   "skin": "#a6cf9b",
+   "lip": "#12301d",
+   "mouthScale": 1.0,
+   "teeth": true,
+   "hair": {
+    "style": "long-wet",
+    "color": "#0f3a26",
+    "length": 0.8
+   },
+   "coat": {
+    "color": "#1d7a42",
+    "drip": true
+   },
+   "trousers": "#16241c",
+   "shoes": "#20160f",
+   "sole": "#120c08",
+   "eyes": {
+    "glow": "#ffd91f",
+    "power": 1.9,
+    "size": 1.05
+   },
+   "round": true
+  },
+  "striga": {
+   "name": "Striga",
+   "build": "adult",
+   "skin": "#cfd3d8",
+   "size": {
+    "torsoW": 0.42
+   },
+   "scale": 0.86,
+   "hair": {
+    "style": "long",
+    "color": "#17131c",
+    "length": 0.95
+   },
+   "coat": {
+    "color": "#4b1f35"
+   },
+   "eyes": {
+    "glow": "#ff3524",
+    "power": 2.4
+   },
+   "lip": "#3b0a12",
+   "extras": [
+    "wings"
+   ],
+   "round": true
+  },
+  "vlkolak": {
+   "name": "Vlkolak",
+   "build": "adult",
+   "skin": "#6d6458",
+   "scale": 0.84,
+   "size": {
+    "torsoW": 0.6,
+    "torsoD": 0.36,
+    "armW": 0.17
+   },
+   "shirt": {
+    "color": "#5a5147",
+    "plain": true
+   },
+   "trousers": "#33383f",
+   "eyes": {
+    "glow": "#ffb020",
+    "power": 2.2
+   },
+   "snout": true,
+   "extras": [
+    "wolfEars",
+    "mane",
+    "fur"
+   ],
+   "round": true
+  },
+  "bosorka": {
+   "name": "Bosorka",
+   "build": "adult",
+   "skin": "#8fae72",
+   "scale": 0.8,
+   "nose": "long",
+   "hair": {
+    "style": "long",
+    "color": "#9b97a6",
+    "length": 0.7
+   },
+   "coat": {
+    "color": "#3b2558"
+   },
+   "eyes": {
+    "glow": "#b6ff3a",
+    "power": 1.8
+   },
+   "extras": [
+    "hat"
+   ],
+   "round": true
+  },
+  "cert": {
+   "name": "Čert",
+   "build": "adult",
+   "skin": "#b3261c",
+   "scale": 0.84,
+   "shirt": {
+    "color": "#2a1512",
+    "plain": true
+   },
+   "trousers": "#241310",
+   "hair": {
+    "style": "short",
+    "color": "#150b0a"
+   },
+   "eyes": {
+    "glow": "#ffd23a",
+    "power": 2.0
+   },
+   "extras": [
+    "horns",
+    "beard",
+    "tail",
+    "spade"
+   ],
+   "round": true
+  },
+  "zmok": {
+   "name": "Zmok",
+   "build": "adult",
+   "skin": "#5f9e3c",
+   "scale": 0.82,
+   "shirt": {
+    "color": "#6fae44",
+    "plain": true
+   },
+   "trousers": "#4f8a34",
+   "shoes": "#3b6b28",
+   "eyes": {
+    "glow": "#ff8a1f",
+    "power": 2.2
+   },
+   "snout": true,
+   "extras": [
+    "spikes",
+    "batWings",
+    "tail"
+   ],
+   "round": true
+  },
+  "you": {
+   "name": "You",
+   "build": "child",
+   "round": true,
+   "skin": "#f0bd98",
+   "cheeks": "#e8806a",
+   "hair": {
+    "style": "short",
+    "color": "#b98645"
+   },
+   "shirt": {
+    "color": "#d9cdb4"
+   },
+   "trousers": "#5a4632",
+   "shoes": "#33241a",
+   "eyes": {
+    "iris": "#1d130c",
+    "size": 1.32,
+    "pupil": 0.56
+   },
+   "extras": [
+    "cap"
+   ],
+   "hat": "#6a4a30",
+   "brow": "#8a6030"
+  },
+  "jano": {
+   "name": "Jano",
+   "build": "adult",
+   "round": true,
+   "skin": "#d9a07c",
+   "cheeks": "#c9705a",
+   "hair": {
+    "style": "short",
+    "color": "#b5b0a6"
+   },
+   "shirt": {
+    "color": "#5d6672"
+   },
+   "trousers": "#3d3428",
+   "shoes": "#221a14",
+   "eyes": {
+    "iris": "#33506a",
+    "size": 1.25,
+    "pupil": 0.6
+   },
+   "extras": [
+    "felt",
+    "bigBeard"
+   ],
+   "beard": "#c9c4ba",
+   "brow": "#a8a298",
+   "hat": "#4a3a2a"
+  },
+  "fake": {
+   "name": "It",
+   "build": "adult",
+   "round": true,
+   "skin": "#d9a07c",
+   "cheeks": "#c9705a",
+   "hair": {
+    "style": "short",
+    "color": "#b5b0a6"
+   },
+   "shirt": {
+    "color": "#5d6672"
+   },
+   "trousers": "#3d3428",
+   "shoes": "#221a14",
+   "eyes": {
+    "iris": "#33506a",
+    "size": 1.25,
+    "pupil": 0.6
+   },
+   "extras": [
+    "felt",
+    "bigBeard"
+   ],
+   "beard": "#c9c4ba",
+   "brow": "#a8a298",
+   "hat": "#4a3a2a",
+   "scale": 0.74
+  },
+  "permonik": {
+   "name": "Permoník",
+   "build": "adult",
+   "round": true,
+   "stone": true,
+   "claws": true,
+   "teeth": true,
+   "skin": "#9a8f82",
+   "lip": "#160d0a",
+   "mouthScale": 1.25,
+   "nose": "long",
+   "scale": 0.8,
+   "coat": {
+    "color": "#4a372b"
+   },
+   "trousers": "#241c17",
+   "shoes": "#171210",
+   "eyes": {
+    "glow": "#ffd21f",
+    "power": 2.4,
+    "size": 1.2
+   },
+   "extras": [
+    "hood",
+    "bigBeard",
+    "hammer",
+    "veins"
+   ],
+   "beard": "#a39c90",
+   "beardLen": 0.42,
+   "brow": "#6e675d",
+   "hoodColor": "#3a2a24"
+  }
+ },
+ "scenes": [
+  {
+   "id": "spin",
+   "set": "roulette",
+   "lead": 0.2,
+   "tail": 0.7,
+   "still": "55%",
+   "voice": "One of these monsters has escaped. Who is coming for you tonight?",
+   "options": {
+    "cells": [
+     {
+      "name": "STRIGA",
+      "monster": "striga"
+     },
+     {
+      "name": "VODNÍK",
+      "monster": "vodnik"
+     },
+     {
+      "name": "BOSORKA",
+      "monster": "bosorka"
+     },
+     {
+      "name": "VLKOLAK",
+      "monster": "vlkolak"
+     },
+     {
+      "name": "PERMONÍK",
+      "monster": "permonik"
+     },
+     {
+      "name": "ČERT",
+      "monster": "cert"
+     },
+     {
+      "name": "ZMOK",
+      "monster": "zmok"
+     }
+    ],
+    "target": 4,
+    "turns": 15,
+    "stop": "end-0.62"
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      1.85,
+      7.4
+     ],
+     "look": [
+      0,
+      1.75,
+      0
+     ],
+     "fov": 44
+    },
+    {
+     "t": "end",
+     "pos": [
+      0,
+      1.85,
+      7.1
+     ],
+     "look": [
+      0,
+      1.75,
+      0
+     ],
+     "fov": 44
+    }
+   ],
+   "actors": [],
+   "sound": [
+    {
+     "type": "drone",
+     "gain": 1
+    },
+    {
+     "type": "wheelbed",
+     "from": 0,
+     "to": "end-0.62",
+     "gain": 1.9,
+     "fade": [
+      0.03,
+      0.02
+     ]
+    },
+    {
+     "type": "wheel",
+     "gain": 1.7
+    },
+    {
+     "type": "powerdown",
+     "at": [
+      "end-0.6"
+     ],
+     "gain": 0.7
+    },
+    {
+     "type": "tick",
+     "at": [
+      "end-0.19"
+     ],
+     "gain": 0.6
+    }
+   ],
+   "red": [
+    "escaped",
+    "tonight"
+   ],
+   "brand": true,
+   "drift": 0.4
+  },
+  {
+   "id": "name",
+   "set": "roulette",
+   "lead": 0.35,
+   "tail": 1.5,
+   "still": 0.9,
+   "voice": "Permoník.",
+   "options": {
+    "cells": [
+     {
+      "name": "STRIGA",
+      "monster": "striga"
+     },
+     {
+      "name": "VODNÍK",
+      "monster": "vodnik"
+     },
+     {
+      "name": "BOSORKA",
+      "monster": "bosorka"
+     },
+     {
+      "name": "VLKOLAK",
+      "monster": "vlkolak"
+     },
+     {
+      "name": "PERMONÍK",
+      "monster": "permonik"
+     },
+     {
+      "name": "ČERT",
+      "monster": "cert"
+     },
+     {
+      "name": "ZMOK",
+      "monster": "zmok"
+     }
+    ],
+    "target": 4,
+    "turns": 15,
+    "reveal": true,
+    "grow": 1.38
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      1.75,
+      3.5
+     ],
+     "look": [
+      0,
+      1.75,
+      0
+     ],
+     "fov": 44
+    },
+    {
+     "t": 0.5,
+     "pos": [
+      0,
+      1.6,
+      4.7
+     ],
+     "look": [
+      0,
+      1.5,
+      0
+     ],
+     "fov": 44
+    },
+    {
+     "t": "end",
+     "pos": [
+      0,
+      1.6,
+      4.4
+     ],
+     "look": [
+      0,
+      1.52,
+      0
+     ],
+     "fov": 44
+    }
+   ],
+   "actors": [],
+   "sound": [
+    {
+     "type": "drone",
+     "gain": 1
+    },
+    {
+     "type": "slam",
+     "at": [
+      0
+     ],
+     "gain": 1.25
+    },
+    {
+     "type": "groan",
+     "at": [
+      "@Permoník:end-0.1"
+     ],
+     "gain": 1.25
+    }
+   ],
+   "brand": true,
+   "title": {
+    "white": "PERMO",
+    "red": "NÍK",
+    "sub": "NEVER WHISTLE"
+   },
+   "monster": true,
+   "shake": [
+    {
+     "t": 0,
+     "amount": 0.1,
+     "decay": 4
+    }
+   ]
+  },
+  {
+   "id": "place",
+   "set": "mine",
+   "lead": 0.45,
+   "tail": 0.3,
+   "still": "55%",
+   "voice": "Slovakia. 1764. A silver mine.",
+   "options": {
+    "outside": true
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      2.6,
+      1.8,
+      16
+     ],
+     "look": [
+      0,
+      3.4,
+      -3
+     ],
+     "fov": 44
+    },
+    {
+     "t": "end",
+     "pos": [
+      0.6,
+      1.3,
+      7.2
+     ],
+     "look": [
+      0,
+      2.0,
+      -3
+     ],
+     "fov": 44
+    }
+   ],
+   "actors": [],
+   "sound": [
+    {
+     "type": "wind",
+     "gain": 0.8,
+     "fade": [
+      0.05,
+      0.08
+     ]
+    },
+    {
+     "type": "drone",
+     "gain": 0.75,
+     "fade": [
+      0.03,
+      0.05
+     ]
+    },
+    {
+     "type": "whoosh",
+     "at": [
+      0
+     ],
+     "gain": 0.25
+    }
+   ]
+  },
+  {
+   "id": "day",
+   "set": "mine",
+   "lead": 0.12,
+   "tail": 0.3,
+   "still": "55%",
+   "voice": "It's your first day underground.",
+   "options": {
+    "lamp": {
+     "hold": "you:R"
+    },
+    "cart": [
+     -0.95,
+     -3.4
+    ],
+    "key": [
+     1,
+     2,
+     3,
+     0,
+     0.7,
+     0
+    ]
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      0.75,
+      1.25,
+      2.3
+     ],
+     "look": [
+      0,
+      0.75,
+      -1
+     ],
+     "fov": 46,
+     "focus": "actor:you"
+    },
+    {
+     "t": "end",
+     "pos": [
+      0.5,
+      1.0,
+      2.6
+     ],
+     "look": [
+      0,
+      0.72,
+      0.4
+     ],
+     "fov": 46,
+     "focus": "actor:you"
+    }
+   ],
+   "actors": [
+    {
+     "character": "you",
+     "name": "you",
+     "pos": [
+      0,
+      -2.4
+     ],
+     "rot": 0,
+     "pose": "carry",
+     "face": "smile",
+     "look": [
+      0,
+      0.9,
+      4
+     ],
+     "curlR": 0.9,
+     "keys": [
+      {
+       "t": 0,
+       "dur": 2.6,
+       "ease": "linear",
+       "pos": [
+        0,
+        0.6
+       ]
+      }
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "cave",
+     "gain": 0.8,
+     "fade": [
+      0.05,
+      0.08
+     ]
+    },
+    {
+     "type": "drone",
+     "gain": 0.75,
+     "fade": [
+      0.03,
+      0.05
+     ]
+    },
+    {
+     "type": "footsteps",
+     "gain": 0.7
+    }
+   ]
+  },
+  {
+   "id": "jano",
+   "set": "mine",
+   "lead": 0.12,
+   "tail": 0.3,
+   "still": "55%",
+   "voice": "Old Jano gives you a lamp... and one rule.",
+   "options": {
+    "lamp": {
+     "hold": "jano:R"
+    },
+    "key": [
+     0.8,
+     1.9,
+     2.4,
+     0,
+     0.9,
+     0
+    ]
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      1.0,
+      1.5,
+      3.7
+     ],
+     "look": [
+      0.02,
+      1.2,
+      0
+     ],
+     "fov": 44
+    },
+    {
+     "t": "end",
+     "pos": [
+      0.75,
+      1.45,
+      3.2
+     ],
+     "look": [
+      0.02,
+      1.22,
+      0
+     ],
+     "fov": 44
+    }
+   ],
+   "actors": [
+    {
+     "character": "jano",
+     "name": "jano",
+     "pos": [
+      -0.45,
+      -0.15
+     ],
+     "rot": 70,
+     "pose": "offer",
+     "face": "neutral",
+     "look": "actor:you",
+     "curlR": 0.9
+    },
+    {
+     "character": "you",
+     "name": "you",
+     "pos": [
+      0.55,
+      0.05
+     ],
+     "rot": -72,
+     "pose": "stand",
+     "face": "curious",
+     "look": "actor:jano",
+     "keys": [
+      {
+       "t": "@gives",
+       "dur": 0.4,
+       "reachR": [
+        0.12,
+        0.72,
+        0.12
+       ]
+      },
+      {
+       "t": "@rule",
+       "dur": 0.4,
+       "face": "gasp"
+      }
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "cave",
+     "gain": 0.8,
+     "fade": [
+      0.05,
+      0.08
+     ]
+    },
+    {
+     "type": "drone",
+     "gain": 0.75,
+     "fade": [
+      0.03,
+      0.05
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "set": "mine",
+   "lead": 0.12,
+   "tail": 0.4,
+   "still": "55%",
+   "voice": "Never whistle down here.",
+   "options": {
+    "key": [
+     0.6,
+     0.9,
+     1.7,
+     0,
+     1.7,
+     0
+    ],
+    "keyPower": 0.8
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      0.1,
+      1.72,
+      2.3
+     ],
+     "look": [
+      0,
+      1.66,
+      0
+     ],
+     "fov": 36,
+     "focus": "actor:jano"
+    },
+    {
+     "t": "end",
+     "pos": [
+      0.04,
+      1.74,
+      1.75
+     ],
+     "look": [
+      0,
+      1.7,
+      0
+     ],
+     "fov": 36,
+     "focus": "actor:jano"
+    }
+   ],
+   "actors": [
+    {
+     "character": "jano",
+     "name": "jano",
+     "pos": [
+      0,
+      0
+     ],
+     "rot": 0,
+     "pose": "stand",
+     "face": "angry",
+     "look": "camera",
+     "eyes": 1.15
+    }
+   ],
+   "sound": [
+    {
+     "type": "cave",
+     "gain": 0.8,
+     "fade": [
+      0.05,
+      0.08
+     ]
+    },
+    {
+     "type": "drone",
+     "gain": 0.75,
+     "fade": [
+      0.03,
+      0.05
+     ]
+    },
+    {
+     "type": "hit",
+     "at": [
+      "@Never-0.05"
+     ],
+     "gain": 0.35
+    }
+   ],
+   "red": [
+    "*"
+   ]
+  },
+  {
+   "id": "back1",
+   "set": "mine",
+   "lead": 0.12,
+   "tail": 0.45,
+   "still": "55%",
+   "voice": "Because something whistles back.",
+   "options": {
+    "eyes": [
+     0.12,
+     0.98,
+     -6.2
+    ],
+    "key": [
+     0,
+     1.9,
+     1,
+     0,
+     0.6,
+     -4
+    ],
+    "keyPower": 0.3,
+    "cold": 2.5,
+    "coldPos": [
+     0,
+     2,
+     -7.5
+    ]
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      1.2,
+      2.4
+     ],
+     "look": [
+      0,
+      1.1,
+      -6
+     ],
+     "fov": 50,
+     "focus": "prop:eyes"
+    },
+    {
+     "t": "end",
+     "pos": [
+      0,
+      1.1,
+      0.2
+     ],
+     "look": [
+      0,
+      1.05,
+      -6
+     ],
+     "fov": 46,
+     "focus": "prop:eyes"
+    }
+   ],
+   "actors": [],
+   "sound": [
+    {
+     "type": "cave",
+     "gain": 0.8,
+     "fade": [
+      0.05,
+      0.08
+     ]
+    },
+    {
+     "type": "drone",
+     "gain": 0.75,
+     "fade": [
+      0.03,
+      0.05
+     ]
+    }
+   ],
+   "events": {
+    "eyes": "@back-0.1"
+   },
+   "red": [
+    "whistles",
+    "back"
+   ]
+  },
+  {
+   "id": "laugh",
+   "set": "mine",
+   "lead": 0.12,
+   "tail": 0.3,
+   "still": "55%",
+   "voice": "You laugh.",
+   "options": {
+    "key": [
+     0.7,
+     1.2,
+     1.7,
+     0,
+     0.8,
+     0
+    ],
+    "keyPower": 0.8
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      0.2,
+      1.15,
+      2.1
+     ],
+     "look": [
+      0,
+      1.0,
+      0
+     ],
+     "fov": 38,
+     "focus": "actor:you"
+    },
+    {
+     "t": "end",
+     "pos": [
+      0.1,
+      1.15,
+      1.8
+     ],
+     "look": [
+      0,
+      1.03,
+      0
+     ],
+     "fov": 38,
+     "focus": "actor:you"
+    }
+   ],
+   "actors": [
+    {
+     "character": "you",
+     "name": "you",
+     "pos": [
+      0,
+      0
+     ],
+     "rot": 0,
+     "pose": "stand",
+     "face": "happy",
+     "look": "camera",
+     "tilt": 8
+    }
+   ],
+   "sound": [
+    {
+     "type": "cave",
+     "gain": 0.8,
+     "fade": [
+      0.05,
+      0.08
+     ]
+    },
+    {
+     "type": "drone",
+     "gain": 0.75,
+     "fade": [
+      0.03,
+      0.05
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stern",
+   "set": "mine",
+   "lead": 0.12,
+   "tail": 0.5,
+   "still": "55%",
+   "voice": "Jano doesn't.",
+   "options": {
+    "key": [
+     -0.9,
+     1.0,
+     1.7,
+     0,
+     1.7,
+     0
+    ],
+    "keyPower": 0.7
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      -0.4,
+      1.7,
+      2.2
+     ],
+     "look": [
+      0,
+      1.66,
+      0
+     ],
+     "fov": 38,
+     "focus": "actor:jano"
+    },
+    {
+     "t": "end",
+     "pos": [
+      -0.3,
+      1.72,
+      1.9
+     ],
+     "look": [
+      0,
+      1.68,
+      0
+     ],
+     "fov": 38,
+     "focus": "actor:jano"
+    }
+   ],
+   "actors": [
+    {
+     "character": "jano",
+     "name": "jano",
+     "pos": [
+      0,
+      0
+     ],
+     "rot": 0,
+     "pose": "stand",
+     "face": "sad",
+     "look": "camera"
+    }
+   ],
+   "sound": [
+    {
+     "type": "cave",
+     "gain": 0.8,
+     "fade": [
+      0.05,
+      0.08
+     ]
+    },
+    {
+     "type": "drone",
+     "gain": 0.75,
+     "fade": [
+      0.03,
+      0.05
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alone",
+   "set": "mine",
+   "lead": 0.12,
+   "tail": 0.3,
+   "still": "55%",
+   "voice": "Hours later, you are alone.",
+   "options": {
+    "lamp": {
+     "hold": "you:R"
+    },
+    "cart": [
+     -0.95,
+     -1.3
+    ],
+    "key": [
+     0.4,
+     1.6,
+     -1.8,
+     0,
+     0.4,
+     -3.5
+    ],
+    "keyPower": 0.5
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      -0.55,
+      1.75,
+      4.4
+     ],
+     "look": [
+      0,
+      0.8,
+      -3
+     ],
+     "fov": 46,
+     "focus": "actor:you"
+    },
+    {
+     "t": "end",
+     "pos": [
+      -0.4,
+      1.6,
+      3.6
+     ],
+     "look": [
+      0,
+      0.75,
+      -3
+     ],
+     "fov": 46,
+     "focus": "actor:you"
+    }
+   ],
+   "actors": [
+    {
+     "character": "you",
+     "name": "you",
+     "pos": [
+      0.15,
+      -2.9
+     ],
+     "rot": 160,
+     "pose": "carry",
+     "curlR": 0.9
+    }
+   ],
+   "sound": [
+    {
+     "type": "cave",
+     "gain": 0.8,
+     "fade": [
+      0.05,
+      0.08
+     ]
+    },
+    {
+     "type": "drone",
+     "gain": 0.75,
+     "fade": [
+      0.03,
+      0.05
+     ]
+    }
+   ],
+   "red": [
+    "alone"
+   ]
+  },
+  {
+   "id": "quiet",
+   "set": "mine",
+   "lead": 0.12,
+   "tail": 0.75,
+   "still": "55%",
+   "voice": "It's too quiet.",
+   "options": {
+    "drip": [
+     0.85,
+     0
+    ],
+    "key": [
+     -1,
+     1.6,
+     -1.6,
+     0,
+     0,
+     0
+    ],
+    "keyPower": 1.6,
+    "cold": 9,
+    "coldPos": [
+     0.7,
+     0.9,
+     -1.5
+    ]
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      0.35,
+      0.6,
+      1.35
+     ],
+     "look": [
+      0.85,
+      0.12,
+      0
+     ],
+     "fov": 40,
+     "focus": 1.3
+    },
+    {
+     "t": "end",
+     "pos": [
+      0.45,
+      0.45,
+      1.1
+     ],
+     "look": [
+      0.85,
+      0.1,
+      0
+     ],
+     "fov": 40,
+     "focus": 1.3
+    }
+   ],
+   "actors": [],
+   "sound": [
+    {
+     "type": "cave",
+     "gain": 0.8,
+     "fade": [
+      0.05,
+      0.08
+     ]
+    },
+    {
+     "type": "drone",
+     "gain": 0.75,
+     "fade": [
+      0.03,
+      0.05
+     ]
+    },
+    {
+     "type": "drip",
+     "at": [
+      "@quiet:end+0.1"
+     ],
+     "gain": 1.1
+    }
+   ],
+   "events": {
+    "drip": "@quiet:end+0.1"
+   }
+  },
+  {
+   "id": "tune",
+   "set": "mine",
+   "lead": 0.12,
+   "tail": 1.75,
+   "still": "55%",
+   "voice": "So you whistle. Just one little tune.",
+   "options": {
+    "lamp": {
+     "hold": "you:R"
+    },
+    "key": [
+     0.8,
+     0.5,
+     1.4,
+     0,
+     0.8,
+     0
+    ],
+    "keyPower": 0.6
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      0.6,
+      1.1,
+      2.1
+     ],
+     "look": [
+      0,
+      1.0,
+      0
+     ],
+     "fov": 38,
+     "focus": "actor:you"
+    },
+    {
+     "t": "end",
+     "pos": [
+      0.25,
+      1.08,
+      1.5
+     ],
+     "look": [
+      0,
+      1.0,
+      0
+     ],
+     "fov": 36,
+     "focus": "actor:you"
+    }
+   ],
+   "actors": [
+    {
+     "character": "you",
+     "name": "you",
+     "pos": [
+      0,
+      0
+     ],
+     "rot": 0,
+     "pose": "carry",
+     "curlR": 0.9,
+     "face": "neutral",
+     "look": [
+      0.4,
+      1.1,
+      2
+     ],
+     "keys": [
+      {
+       "t": "@whistle",
+       "dur": 0.4,
+       "face": {
+        "m": [
+         0.02,
+         0,
+         0.022,
+         0.009
+        ],
+        "b": [
+         0.02,
+         -4
+        ]
+       }
+      },
+      {
+       "t": "@tune:end",
+       "dur": 0.15,
+       "face": {
+        "m": [
+         0.018,
+         0,
+         0.026,
+         0.009
+        ],
+        "b": [
+         0.03,
+         -6
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "cave",
+     "gain": 0.8,
+     "fade": [
+      0.05,
+      0.08
+     ]
+    },
+    {
+     "type": "drone",
+     "gain": 0.75,
+     "fade": [
+      0.03,
+      0.05
+     ]
+    },
+    {
+     "type": "tune",
+     "at": [
+      "@tune:end+0.12"
+     ],
+     "gain": 1.0
+    }
+   ],
+   "red": [
+    "whistle"
+   ]
+  },
+  {
+   "id": "silence",
+   "set": "mine",
+   "lead": 0.12,
+   "tail": 0.8,
+   "still": "55%",
+   "voice": "Silence.",
+   "options": {
+    "lamp": {
+     "hold": "you:R"
+    },
+    "key": [
+     0.3,
+     1.8,
+     1,
+     0,
+     0.6,
+     -3
+    ],
+    "keyPower": 0.4
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      0.25,
+      1.35,
+      3.2
+     ],
+     "look": [
+      0,
+      1.0,
+      -5
+     ],
+     "fov": 46
+    },
+    {
+     "t": "end",
+     "pos": [
+      0.2,
+      1.35,
+      2.6
+     ],
+     "look": [
+      0,
+      1.0,
+      -5
+     ],
+     "fov": 46
+    }
+   ],
+   "actors": [
+    {
+     "character": "you",
+     "name": "you",
+     "pos": [
+      -0.25,
+      0.1
+     ],
+     "rot": 180,
+     "pose": "carry",
+     "curlR": 0.9
+    }
+   ],
+   "sound": [
+    {
+     "type": "cave",
+     "gain": 0.8,
+     "fade": [
+      0.05,
+      0.08
+     ]
+    },
+    {
+     "type": "drone",
+     "gain": 0.75,
+     "fade": [
+      0.03,
+      0.05
+     ]
+    }
+   ]
+  },
+  {
+   "id": "answer",
+   "set": "mine",
+   "lead": 0.12,
+   "tail": 2.3,
+   "still": "55%",
+   "voice": "Then, from deep in the dark... the same tune.",
+   "options": {
+    "eyes": [
+     0.1,
+     0.98,
+     -6.4
+    ],
+    "key": [
+     0,
+     1.9,
+     0,
+     0,
+     0.4,
+     -5
+    ],
+    "keyPower": 0.22,
+    "cold": 2,
+    "coldPos": [
+     0,
+     2,
+     -9
+    ]
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      1.15,
+      1.5
+     ],
+     "look": [
+      0,
+      1.05,
+      -7
+     ],
+     "fov": 48,
+     "focus": "prop:eyes"
+    },
+    {
+     "t": "end",
+     "pos": [
+      0,
+      1.05,
+      -1.2
+     ],
+     "look": [
+      0.05,
+      0.95,
+      -6.4
+     ],
+     "fov": 38,
+     "focus": "prop:eyes"
+    }
+   ],
+   "actors": [],
+   "sound": [
+    {
+     "type": "cave",
+     "gain": 0.8,
+     "fade": [
+      0.05,
+      0.08
+     ]
+    },
+    {
+     "type": "drone",
+     "gain": 0.75,
+     "fade": [
+      0.03,
+      0.05
+     ]
+    },
+    {
+     "type": "tuneback",
+     "at": [
+      "@tune:end+0.1"
+     ],
+     "gain": 1.3
+    }
+   ],
+   "events": {
+    "eyes": "end-0.75"
+   },
+   "red": [
+    "same",
+    "tune"
+   ]
+  },
+  {
+   "id": "call",
+   "set": "mine",
+   "lead": 0.12,
+   "tail": 0.3,
+   "still": "55%",
+   "voice": "“Jano?” you call.",
+   "options": {
+    "lamp": {
+     "hold": "you:R"
+    },
+    "key": [
+     -0.7,
+     0.5,
+     1.4,
+     0,
+     0.8,
+     0
+    ],
+    "keyPower": 0.6
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      -0.3,
+      1.12,
+      2.0
+     ],
+     "look": [
+      0,
+      1.0,
+      0
+     ],
+     "fov": 38,
+     "focus": "actor:you"
+    },
+    {
+     "t": "end",
+     "pos": [
+      -0.15,
+      1.12,
+      1.55
+     ],
+     "look": [
+      0,
+      1.03,
+      0
+     ],
+     "fov": 38,
+     "focus": "actor:you"
+    }
+   ],
+   "actors": [
+    {
+     "character": "you",
+     "name": "you",
+     "pos": [
+      0,
+      0
+     ],
+     "rot": 0,
+     "pose": "carry",
+     "curlR": 0.9,
+     "face": "scared",
+     "look": [
+      0,
+      1.1,
+      3
+     ],
+     "eyes": 1.15,
+     "tremble": 0.3
+    }
+   ],
+   "sound": [
+    {
+     "type": "cave",
+     "gain": 0.8,
+     "fade": [
+      0.05,
+      0.08
+     ]
+    },
+    {
+     "type": "drone",
+     "gain": 0.75,
+     "fade": [
+      0.03,
+      0.05
+     ]
+    }
+   ]
+  },
+  {
+   "id": "knock",
+   "set": "mine",
+   "lead": 0.12,
+   "tail": 0.3,
+   "still": "55%",
+   "voice": "Three knocks. Inside the wall.",
+   "options": {
+    "knock": [
+     -1.32,
+     1.15,
+     0
+    ],
+    "key": [
+     0.7,
+     1.5,
+     1.5,
+     -1.4,
+     1.1,
+     0
+    ],
+    "keyPower": 3.2
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      0.8,
+      1.2,
+      1.2
+     ],
+     "look": [
+      -1.3,
+      1.1,
+      0
+     ],
+     "fov": 46,
+     "focus": 2.2
+    },
+    {
+     "t": "end",
+     "pos": [
+      0.4,
+      1.2,
+      0.8
+     ],
+     "look": [
+      -1.35,
+      1.12,
+      0
+     ],
+     "fov": 44,
+     "focus": 2.2
+    }
+   ],
+   "actors": [],
+   "sound": [
+    {
+     "type": "cave",
+     "gain": 0.8,
+     "fade": [
+      0.05,
+      0.08
+     ]
+    },
+    {
+     "type": "drone",
+     "gain": 0.75,
+     "fade": [
+      0.03,
+      0.05
+     ]
+    },
+    {
+     "type": "thud",
+     "at": [
+      "@Three-0.02",
+      "@Three+0.4",
+      "@Three+0.82"
+     ],
+     "gain": 1.15
+    }
+   ],
+   "knocks": [
+    "@Three-0.02",
+    "@Three+0.4",
+    "@Three+0.82"
+   ],
+   "shake": [
+    {
+     "t": "@Three-0.02",
+     "amount": 0.03
+    },
+    {
+     "t": "@Three+0.4",
+     "amount": 0.035
+    },
+    {
+     "t": "@Three+0.82",
+     "amount": 0.05
+    }
+   ],
+   "red": [
+    "inside"
+   ]
+  },
+  {
+   "id": "out",
+   "set": "mine",
+   "lead": 0.12,
+   "tail": 0.55,
+   "still": "55%",
+   "voice": "Your lamp goes out.",
+   "options": {
+    "lamp": {
+     "pos": [
+      0,
+      0.88,
+      0
+     ],
+     "scale": 1.5
+    },
+    "key": [
+     0.6,
+     1.3,
+     1.2,
+     0,
+     0.5,
+     0
+    ],
+    "keyPower": 0.35
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      0.35,
+      0.72,
+      1.0
+     ],
+     "look": [
+      0,
+      0.6,
+      0
+     ],
+     "fov": 36,
+     "focus": "prop:lamp"
+    },
+    {
+     "t": "end",
+     "pos": [
+      0.25,
+      0.68,
+      0.85
+     ],
+     "look": [
+      0,
+      0.6,
+      0
+     ],
+     "fov": 36,
+     "focus": "prop:lamp"
+    }
+   ],
+   "actors": [],
+   "sound": [
+    {
+     "type": "cave",
+     "gain": 0.8,
+     "fade": [
+      0.05,
+      0.08
+     ]
+    },
+    {
+     "type": "drone",
+     "gain": 0.75,
+     "fade": [
+      0.03,
+      0.05
+     ]
+    },
+    {
+     "type": "snuff",
+     "at": [
+      "@goes+0.1"
+     ],
+     "gain": 0.9
+    }
+   ],
+   "events": {
+    "lampOff": "@goes"
+   },
+   "red": [
+    "out"
+   ]
+  },
+  {
+   "id": "light",
+   "set": "mine",
+   "lead": 0.12,
+   "tail": 0.3,
+   "still": "55%",
+   "voice": "You light it again.",
+   "options": {
+    "lamp": {
+     "hold": "you:R",
+     "lit": false
+    },
+    "key": [
+     0.3,
+     0.35,
+     1.2,
+     0,
+     0.8,
+     0
+    ],
+    "keyPower": 0.6
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      0.35,
+      1.05,
+      2.0
+     ],
+     "look": [
+      0,
+      0.95,
+      0
+     ],
+     "fov": 38,
+     "focus": "actor:you"
+    },
+    {
+     "t": "end",
+     "pos": [
+      0.2,
+      1.05,
+      1.7
+     ],
+     "look": [
+      0,
+      0.97,
+      0
+     ],
+     "fov": 38,
+     "focus": "actor:you"
+    }
+   ],
+   "actors": [
+    {
+     "character": "you",
+     "name": "you",
+     "pos": [
+      0,
+      0
+     ],
+     "rot": 0,
+     "pose": "carry",
+     "curlR": 0.9,
+     "face": "scared",
+     "look": "prop:lamp",
+     "eyes": 1.15,
+     "tremble": 0.4
+    }
+   ],
+   "sound": [
+    {
+     "type": "cave",
+     "gain": 0.8,
+     "fade": [
+      0.05,
+      0.08
+     ]
+    },
+    {
+     "type": "drone",
+     "gain": 0.75,
+     "fade": [
+      0.03,
+      0.05
+     ]
+    },
+    {
+     "type": "strike",
+     "at": [
+      "@light-0.12"
+     ],
+     "gain": 0.8
+    }
+   ],
+   "events": {
+    "lampOn": "@light+0.1"
+   }
+  },
+  {
+   "id": "prints",
+   "set": "mine",
+   "lead": 0.12,
+   "tail": 0.3,
+   "still": "55%",
+   "voice": "Small footprints. All around you.",
+   "options": {
+    "lamp": {
+     "hold": "you:R"
+    },
+    "prints": [
+     0,
+     0.1
+    ],
+    "key": [
+     0.6,
+     2.2,
+     0.8,
+     0,
+     0,
+     0
+    ],
+    "keyPower": 1.3,
+    "cold": 3,
+    "coldPos": [
+     -0.7,
+     2,
+     -0.8
+    ]
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      0.3,
+      2.15,
+      2.7
+     ],
+     "look": [
+      0,
+      0.1,
+      0.1
+     ],
+     "fov": 52,
+     "focus": 2.9
+    },
+    {
+     "t": "end",
+     "pos": [
+      -0.3,
+      2.2,
+      2.3
+     ],
+     "look": [
+      0,
+      0.1,
+      0.1
+     ],
+     "fov": 54,
+     "focus": 2.9
+    }
+   ],
+   "actors": [
+    {
+     "character": "you",
+     "name": "you",
+     "pos": [
+      0,
+      0
+     ],
+     "rot": 10,
+     "pose": "carry",
+     "curlR": 0.9,
+     "face": "gasp",
+     "look": [
+      0.6,
+      0,
+      1
+     ],
+     "keys": [
+      {
+       "t": "@around",
+       "dur": 0.4,
+       "look": [
+        -0.8,
+        0,
+        0.4
+       ],
+       "rot": -30
+      }
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "cave",
+     "gain": 0.8,
+     "fade": [
+      0.05,
+      0.08
+     ]
+    },
+    {
+     "type": "drone",
+     "gain": 0.75,
+     "fade": [
+      0.03,
+      0.05
+     ]
+    }
+   ],
+   "events": {
+    "prints": 0.1
+   },
+   "red": [
+    "all",
+    "around"
+   ]
+  },
+  {
+   "id": "run",
+   "set": "mine",
+   "lead": 0.12,
+   "tail": 0.6,
+   "still": "55%",
+   "voice": "You run.",
+   "options": {
+    "lamp": {
+     "hold": "you:R"
+    },
+    "key": [
+     0.8,
+     2,
+     3.5,
+     0,
+     0.6,
+     0
+    ]
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      0.3,
+      0.85,
+      2.6
+     ],
+     "look": [
+      0,
+      0.7,
+      -1
+     ],
+     "fov": 50
+    },
+    {
+     "t": "end",
+     "pos": [
+      0.2,
+      0.8,
+      3.6
+     ],
+     "look": [
+      0,
+      0.7,
+      1
+     ],
+     "fov": 50
+    }
+   ],
+   "actors": [
+    {
+     "character": "you",
+     "name": "you",
+     "pos": [
+      0,
+      -2.6
+     ],
+     "rot": 0,
+     "pose": "carry",
+     "curlR": 0.9,
+     "face": "scared",
+     "look": [
+      0,
+      0.9,
+      5
+     ],
+     "eyes": 1.15,
+     "keys": [
+      {
+       "t": 0,
+       "dur": 1.5,
+       "ease": "linear",
+       "pos": [
+        0,
+        1.7
+       ]
+      }
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "cave",
+     "gain": 0.8,
+     "fade": [
+      0.05,
+      0.08
+     ]
+    },
+    {
+     "type": "drone",
+     "gain": 0.75,
+     "fade": [
+      0.03,
+      0.05
+     ]
+    },
+    {
+     "type": "running",
+     "gain": 1
+    }
+   ],
+   "shake": [
+    {
+     "t": 0,
+     "amount": 0.03,
+     "decay": 0.4
+    }
+   ]
+  },
+  {
+   "id": "ladder",
+   "set": "mine",
+   "lead": 0.12,
+   "tail": 0.45,
+   "still": "55%",
+   "voice": "But the ladder is gone.",
+   "options": {
+    "ladder": "gone",
+    "ladderZ": -2.05,
+    "shaft": 0.7,
+    "key": [
+     0.9,
+     1.6,
+     0.6,
+     0,
+     0.5,
+     -2
+    ],
+    "keyPower": 1.6
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      0.75,
+      1.2,
+      1.5
+     ],
+     "look": [
+      0,
+      0.55,
+      -2.05
+     ],
+     "fov": 46,
+     "focus": 2.9
+    },
+    {
+     "t": "end",
+     "pos": [
+      0.4,
+      0.95,
+      0.5
+     ],
+     "look": [
+      0,
+      0.75,
+      -2.05
+     ],
+     "fov": 50,
+     "focus": 2.9
+    }
+   ],
+   "actors": [],
+   "sound": [
+    {
+     "type": "cave",
+     "gain": 0.8,
+     "fade": [
+      0.05,
+      0.08
+     ]
+    },
+    {
+     "type": "drone",
+     "gain": 0.75,
+     "fade": [
+      0.03,
+      0.05
+     ]
+    },
+    {
+     "type": "hit",
+     "at": [
+      "@gone"
+     ],
+     "gain": 0.5
+    }
+   ],
+   "red": [
+    "gone"
+   ]
+  },
+  {
+   "id": "hand",
+   "set": "mine",
+   "lead": 0.12,
+   "tail": 0.3,
+   "still": "55%",
+   "voice": "Then a hand takes yours.",
+   "options": {
+    "key": [
+     0.6,
+     1,
+     1.8,
+     0,
+     0.4,
+     0
+    ],
+    "keyPower": 0.7
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      0.15,
+      0.8,
+      1.35
+     ],
+     "look": [
+      -0.02,
+      0.5,
+      0
+     ],
+     "fov": 36,
+     "focus": 1.0
+    },
+    {
+     "t": "end",
+     "pos": [
+      0.08,
+      0.74,
+      1.1
+     ],
+     "look": [
+      -0.02,
+      0.52,
+      0
+     ],
+     "fov": 36,
+     "focus": 1.0
+    }
+   ],
+   "actors": [
+    {
+     "character": "fake",
+     "name": "fake",
+     "pos": [
+      -0.36,
+      0
+     ],
+     "rot": 180,
+     "pose": "stand",
+     "reachR": [
+      -0.03,
+      0.57,
+      0.02
+     ],
+     "curlR": 0.75
+    },
+    {
+     "character": "you",
+     "name": "you",
+     "pos": [
+      0.36,
+      0.02
+     ],
+     "rot": 180,
+     "pose": "stand",
+     "keys": [
+      {
+       "t": 0,
+       "dur": 0,
+       "reachL": [
+        0.15,
+        0.42,
+        0.06
+       ]
+      },
+      {
+       "t": "@takes-0.1",
+       "dur": 0.3,
+       "reachL": [
+        0.0,
+        0.55,
+        0.04
+       ]
+      }
+     ],
+     "curlL": 0.6
+    }
+   ],
+   "sound": [
+    {
+     "type": "cave",
+     "gain": 0.8,
+     "fade": [
+      0.05,
+      0.08
+     ]
+    },
+    {
+     "type": "drone",
+     "gain": 0.75,
+     "fade": [
+      0.03,
+      0.05
+     ]
+    },
+    {
+     "type": "hit",
+     "at": [
+      "@takes"
+     ],
+     "gain": 0.2
+    }
+   ]
+  },
+  {
+   "id": "jano2",
+   "set": "mine",
+   "lead": 0.12,
+   "tail": 0.3,
+   "still": "55%",
+   "voice": "Jano! “This way,” he says.",
+   "options": {
+    "key": [
+     0.7,
+     1.5,
+     2.4,
+     0,
+     0.7,
+     -0.3
+    ],
+    "keyPower": 0.6
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      0.5,
+      1.25,
+      2.8
+     ],
+     "look": [
+      -0.05,
+      0.95,
+      -0.4
+     ],
+     "fov": 42
+    },
+    {
+     "t": "end",
+     "pos": [
+      0.4,
+      1.2,
+      2.4
+     ],
+     "look": [
+      -0.05,
+      0.95,
+      -0.8
+     ],
+     "fov": 42
+    }
+   ],
+   "actors": [
+    {
+     "character": "fake",
+     "name": "fake",
+     "pos": [
+      -0.36,
+      -0.3
+     ],
+     "rot": 180,
+     "pose": "stand",
+     "look": [
+      -0.3,
+      1,
+      -6
+     ],
+     "keys": [
+      {
+       "t": "@This",
+       "dur": 0.4,
+       "reachL": [
+        -0.7,
+        0.95,
+        -1.3
+       ]
+      }
+     ]
+    },
+    {
+     "character": "you",
+     "name": "you",
+     "pos": [
+      0.33,
+      -0.25
+     ],
+     "rot": 180,
+     "pose": "stand",
+     "look": "actor:fake",
+     "reachL": "actor:fake:wristR"
+    }
+   ],
+   "sound": [
+    {
+     "type": "cave",
+     "gain": 0.8,
+     "fade": [
+      0.05,
+      0.08
+     ]
+    },
+    {
+     "type": "drone",
+     "gain": 0.75,
+     "fade": [
+      0.03,
+      0.05
+     ]
+    }
+   ]
+  },
+  {
+   "id": "down",
+   "set": "mine",
+   "lead": 0.12,
+   "tail": 0.3,
+   "still": "55%",
+   "voice": "You follow him down. And down. And down.",
+   "options": {
+    "key": [
+     0.5,
+     2,
+     1,
+     0,
+     0.3,
+     -3
+    ],
+    "keyPower": 0.7,
+    "cold": 3,
+    "coldPos": [
+     0,
+     2,
+     -8
+    ]
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      0.1,
+      1.35,
+      1.8
+     ],
+     "look": [
+      0,
+      0.6,
+      -2
+     ],
+     "fov": 46
+    },
+    {
+     "t": "end",
+     "pos": [
+      0,
+      1.55,
+      -0.4
+     ],
+     "look": [
+      0,
+      0.4,
+      -6
+     ],
+     "fov": 46
+    }
+   ],
+   "actors": [
+    {
+     "character": "fake",
+     "name": "fake",
+     "pos": [
+      -0.34,
+      -0.6
+     ],
+     "rot": 180,
+     "pose": "stand",
+     "keys": [
+      {
+       "t": 0,
+       "dur": 4.2,
+       "ease": "linear",
+       "pos": [
+        -0.34,
+        -5.2
+       ]
+      }
+     ]
+    },
+    {
+     "character": "you",
+     "name": "you",
+     "pos": [
+      0.3,
+      -0.6
+     ],
+     "rot": 180,
+     "pose": "stand",
+     "reachL": "actor:fake:wristR",
+     "keys": [
+      {
+       "t": 0,
+       "dur": 4.2,
+       "ease": "linear",
+       "pos": [
+        0.32,
+        -5.2
+       ]
+      }
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "cave",
+     "gain": 0.8,
+     "fade": [
+      0.05,
+      0.08
+     ]
+    },
+    {
+     "type": "drone",
+     "gain": 0.75,
+     "fade": [
+      0.03,
+      0.05
+     ]
+    },
+    {
+     "type": "footsteps",
+     "gain": 0.7
+    }
+   ],
+   "red": [
+    "down"
+   ]
+  },
+  {
+   "id": "above",
+   "set": "mine",
+   "lead": 0.12,
+   "tail": 0.55,
+   "still": "55%",
+   "voice": "Then, far above you... someone shouts your name.",
+   "options": {
+    "key": [
+     0.3,
+     2.3,
+     1.2,
+     0,
+     0.8,
+     0
+    ],
+    "keyPower": 0.6,
+    "keyColor": "#9fb8ff"
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      0.35,
+      1.35,
+      2.2
+     ],
+     "look": [
+      0,
+      1.0,
+      0
+     ],
+     "fov": 40,
+     "focus": "actor:you"
+    },
+    {
+     "t": "end",
+     "pos": [
+      0.15,
+      1.6,
+      1.7
+     ],
+     "look": [
+      0,
+      1.05,
+      0
+     ],
+     "fov": 40,
+     "focus": "actor:you"
+    }
+   ],
+   "actors": [
+    {
+     "character": "you",
+     "name": "you",
+     "pos": [
+      0,
+      0
+     ],
+     "rot": 0,
+     "pose": "stand",
+     "face": "curious",
+     "look": "camera",
+     "keys": [
+      {
+       "t": "@above",
+       "dur": 0.4,
+       "look": [
+        0.1,
+        3.2,
+        1.2
+       ]
+      },
+      {
+       "t": "@shouts",
+       "dur": 0.4,
+       "face": "gasp",
+       "eyes": 1.15
+      }
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "cave",
+     "gain": 0.8,
+     "fade": [
+      0.05,
+      0.08
+     ]
+    },
+    {
+     "type": "drone",
+     "gain": 0.75,
+     "fade": [
+      0.03,
+      0.05
+     ]
+    },
+    {
+     "type": "shout",
+     "at": [
+      "@shouts-0.1"
+     ],
+     "gain": 0.9
+    }
+   ],
+   "red": [
+    "shouts"
+   ]
+  },
+  {
+   "id": "its",
+   "set": "mine",
+   "lead": 0.12,
+   "tail": 0.7,
+   "still": "55%",
+   "voice": "It's Jano.",
+   "options": {
+    "ladder": "gone",
+    "ladderZ": -2.05,
+    "shaft": 0.8,
+    "lamp": {
+     "hold": "jano:R",
+     "power": 3
+    },
+    "key": [
+     0.2,
+     3.6,
+     -1.6,
+     0,
+     6.4,
+     -2.3
+    ],
+    "keyPower": 1.1
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      0.6,
+      -1.75
+     ],
+     "look": [
+      0,
+      6,
+      -2.3
+     ],
+     "fov": 34,
+     "focus": "actor:jano"
+    },
+    {
+     "t": "end",
+     "pos": [
+      0.05,
+      0.9,
+      -1.8
+     ],
+     "look": [
+      0,
+      6,
+      -2.3
+     ],
+     "fov": 30,
+     "focus": "actor:jano"
+    }
+   ],
+   "actors": [
+    {
+     "character": "jano",
+     "name": "jano",
+     "pos": [
+      0,
+      5.55,
+      -2.55
+     ],
+     "rot": 0,
+     "pose": "bend",
+     "face": "gasp",
+     "look": "camera",
+     "maxNod": 1.2,
+     "curlR": 0.9
+    }
+   ],
+   "sound": [
+    {
+     "type": "cave",
+     "gain": 0.8,
+     "fade": [
+      0.05,
+      0.08
+     ]
+    },
+    {
+     "type": "drone",
+     "gain": 0.75,
+     "fade": [
+      0.03,
+      0.05
+     ]
+    }
+   ],
+   "red": [
+    "jano"
+   ]
+  },
+  {
+   "id": "who",
+   "set": "mine",
+   "lead": 0.12,
+   "tail": 1.7,
+   "still": "@hand",
+   "voice": "So who... is holding your hand?",
+   "options": {
+    "key": [
+     0.5,
+     0.6,
+     1.9,
+     -0.2,
+     1.2,
+     0
+    ],
+    "keyPower": 0.95,
+    "keyColor": "#ff7a4a"
+   },
+   "camera": [
+    {
+     "t": 0,
+     "pos": [
+      0.3,
+      0.75,
+      1.5
+     ],
+     "look": [
+      0.02,
+      0.6,
+      0
+     ],
+     "fov": 36,
+     "focus": "actor:permonik"
+    },
+    {
+     "t": "@who:end",
+     "pos": [
+      0.28,
+      0.78,
+      1.45
+     ],
+     "look": [
+      0.0,
+      0.62,
+      0
+     ],
+     "fov": 36,
+     "focus": "actor:permonik"
+    },
+    {
+     "t": "@holding:end",
+     "pos": [
+      0.25,
+      1.15,
+      1.9
+     ],
+     "look": [
+      -0.25,
+      1.1,
+      0
+     ],
+     "fov": 40,
+     "focus": "actor:permonik"
+    },
+    {
+     "t": "end",
+     "pos": [
+      -0.25,
+      1.38,
+      1.35
+     ],
+     "look": [
+      -0.4,
+      1.38,
+      0
+     ],
+     "fov": 38,
+     "focus": "actor:permonik"
+    }
+   ],
+   "actors": [
+    {
+     "character": "permonik",
+     "name": "permonik",
+     "pos": [
+      -0.42,
+      -0.05
+     ],
+     "rot": 25,
+     "pose": "stand",
+     "face": "wide",
+     "reachL": [
+      0.0,
+      0.63,
+      0.12
+     ],
+     "curlL": 0.7,
+     "look": "camera",
+     "eyes": 1.1,
+     "keys": [
+      {
+       "t": "@your",
+       "dur": 0.5,
+       "face": "grin"
+      },
+      {
+       "t": "@hand:end",
+       "dur": 0.3,
+       "glow": 1.15
+      }
+     ]
+    },
+    {
+     "character": "you",
+     "name": "you",
+     "pos": [
+      0.44,
+      0
+     ],
+     "rot": -10,
+     "pose": "stand",
+     "reachR": [
+      0.03,
+      0.61,
+      0.13
+     ],
+     "curlR": 0.6,
+     "face": "scared",
+     "look": "actor:permonik",
+     "eyes": 1.15,
+     "tremble": 0.5
+    }
+   ],
+   "sound": [
+    {
+     "type": "cave",
+     "gain": 0.8,
+     "fade": [
+      0.05,
+      0.08
+     ]
+    },
+    {
+     "type": "drone",
+     "gain": 0.75,
+     "fade": [
+      0.03,
+      0.05
+     ]
+    },
+    {
+     "type": "riser",
+     "at": [
+      "@holding-0.3"
+     ],
+     "gain": 0.4
+    },
+    {
+     "type": "slam",
+     "at": [
+      "@hand:end+0.45"
+     ],
+     "gain": 1.6
+    },
+    {
+     "type": "groan",
+     "at": [
+      "@hand:end+0.1"
+     ],
+     "gain": 1.1
+    }
+   ],
+   "red": [
+    "holding",
+    "your",
+    "hand"
+   ],
+   "black": [
+    {
+     "t": "end-0.45",
+     "dur": 0.12,
+     "v": 1
+    }
+   ],
+   "caption_end": -0.7
+  }
+ ]
+}

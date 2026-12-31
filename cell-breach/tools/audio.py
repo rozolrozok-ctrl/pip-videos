@@ -128,6 +128,46 @@ def swell():
     t = T(2.6); k = t / 2.6; x = sum(np.sin(2 * np.pi * f * (1 + .01 * k) * t) for f in (110, 116.5, 155.6, 164.8, 233)); return norm(verb(np.tanh(x * .5) * np.sin(np.pi * k ** .8) ** 1.6 + filt(noise(len(t)), 200, 900) * .12 * k, 1.4, .4))
 
 
+def wtick(k=0):
+    t = T(.06); c = filt(noise(len(t)), 1800, 9000) * np.exp(-t * 190) + np.sin(2 * np.pi * (1750 - 250 * k) * t) * np.exp(-t * 120) * .7 + np.sin(2 * np.pi * 240 * t) * np.exp(-t * 90) * .9; return norm(verb(c, .35, .18))
+def wheelbed(d):
+    """whirring machine that runs down with the wheel"""
+    t = T(d); u = t / d; v = (1 - u) ** .7; x = np.tanh(sweep(45 + 85 * v) * 3) * .5 + sweep(1150 + 850 * v) * .07 + sweep(1500 + 420 * v) * .05 + filt(noise(len(t)), 300, 2200) * .12 * v; return norm(verb(x, .8, .25)[:len(t)])
+def powerdown():
+    t = T(.55); return norm(verb(np.tanh(sweep(60 + 520 * np.exp(-t * 7)) * 2.4) * np.exp(-t * 4) + filt(noise(len(t)), 1500, 8000) * np.exp(-t * 50), .7, .3))
+def slam():
+    b = boom(); h = hit(); n = max(len(b), len(h)) + SR; x = np.zeros((n, 2)); add(x, b, 0); add(x, h * .8, 0); t = T(1.8); add(x, pan(np.tanh(sweep(62 * np.exp(-t * .5)) * 3) * np.exp(-t * 1.5), 0), 0); return norm(np.tanh(x * 1.5))
+def groan(d=2.1, f0=185, f1=82):
+    """long falling monster moan: rough vocal cords through a throat that slowly closes"""
+    t = T(d); u = t / d; f = f1 + (f0 - f1) * (1 - u) ** 1.3 * np.minimum(1, .72 + u * 3) + 5 * np.sin(2 * np.pi * 5.1 * t) * u + 6 * (slow(len(t), 9) - .5); ph = np.cumsum(f) / SR; src = (ph % 1 * 2 - 1) + .8 * ((ph * .5) % 1 * 2 - 1) + .25 * noise(len(t)); src *= 1 - .45 * (.5 + .5 * np.sin(2 * np.pi * 27 * t + 3 * slow(len(t), 5)))
+    bp = lambda x, c, w: sosfilt(butter(2, [c - w, c + w], "band", fs=SR, output="sos"), x); o = bp(src, 520, 130) * 1.5 + bp(src, 900, 160) * .9 + bp(src, 2350, 300) * .16; c = bp(src, 300, 90) * 2 + bp(src, 680, 120) * .7; y = (o * (1 - u) + c * u + filt(src, 40, 170) * .5) * np.minimum(1, t / .16) * np.minimum(1, (d - t) / .7) ** 1.2
+    return norm(verb(np.tanh(norm(y) * 2.2), 2.4, .42, 3200))
+TUNE = [(659.3, .2), (587.3, .2), (523.3, .34), (0, .05), (659.3, .2), (493.9, .62)]
+def whistle(k=1.0, dirty=0.0):
+    x = [];
+    for f, L in TUNE:
+        t = T(L / (1 if k == 1 else .8)); e = np.minimum(1, t / .03) * np.minimum(1, (t[-1] - t) / .05 + .001); x.append((np.sin(2 * np.pi * np.cumsum(2 * f * k * (1 + .006 * np.sin(2 * np.pi * 5.5 * t) - .03 * np.exp(-t * 40))) / SR) + .07 * filt(noise(len(t)), 1500, 6000)) * e * (f > 0))
+    x = np.concatenate(x); return x if not dirty else np.tanh(x * 2) * (1 - dirty * .5 * slow(len(x), 14))
+def tune(): return norm(verb(whistle(), 1.4, .28))
+def tuneback(): return norm(verb(whistle(.944, .6), 4.0, .9, 2600))
+def cave(d):
+    n = int(d * SR); x = np.stack([filt(noise(n), 50, 300, 3) * (.4 + .6 * slow(n, .5)) * 3 + filt(noise(n), 500, 900) * .16 * slow(n, .4) ** 2 for _ in range(2)], 1)
+    for _ in range(max(1, int(d * .7))): add(x, norm(verb(plip(rng.uniform(900, 1700), .04), 2.4, .6)) * rng.uniform(.3, .8), rng.uniform(0, d))
+    return norm(x)
+def wind(d):
+    n = int(d * SR); return norm(np.stack([filt(noise(n), 250, 700 ) * (.2 + .8 * slow(n, .9) ** 2) for _ in range(2)], 1))
+def running(d): return footsteps(d, .2)
+def snuff():
+    t = T(.5); return norm(verb(filt(noise(len(t)), 900, 6000) * np.exp(-t * 9) * np.minimum(1, t * 60), .5, .2))
+def strike():
+    t = T(.7); return norm(verb(filt(noise(len(t)), 2200, 9000) * (np.exp(-((t - .06) * 40) ** 2) + np.exp(-((t - .24) * 28) ** 2)) + filt(noise(len(t)), 200, 1500) * np.maximum(0, t - .25) * np.exp(-t * 5) * 4, .5, .15))
+def thud():
+    t = T(.5); x = np.tanh(sweep(52 + 75 * np.exp(-t * 32)) * 3) * np.exp(-t * 9) + filt(noise(len(t)), 250, 1600) * np.exp(-t * 48) * .8; return norm(verb(x, 2.4, .4, 2200))
+def shout():
+    """a far voice calling two syllables down the shaft"""
+    x = np.concatenate([groan(.4, 260, 235)[:int(.42 * SR), 0], groan(.75, 235, 150)[:int(.8 * SR), 0]]); return norm(verb(filt(x, 350, 2200), 3.6, .92, 2400))
+
+
 def add(buf, x, t):
     a = int(t * SR); s = max(0, -a); a = max(0, a); n = min(len(x) - s, len(buf) - a)
     if n > 0: buf[a:a + n] += x[s:s + n]
@@ -149,14 +189,17 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--episode", default=str(ROOT / "episode.json")); a = ap.parse_args(); ep = pathlib.Path(a.episode); build = ep.parent / "build"
     e = json.loads(ep.read_text("utf-8")); tm = json.loads((build / "timing.json").read_text("utf-8")); total = tm["duration"] + e["video"].get("end_hold", 0); N = int(round(total * SR))
     voice, sr = sf.read(build / "voice.wav"); assert sr == SR; voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
-    beds, fx = np.zeros((N, 2)), np.zeros((N, 2)); BED = {"drone": drone, "alarm": alarm, "hum": hum, "birds": birds, "water": water, "under": under, "heartbeat": heartbeat, "drips": drips, "shimmer": shimmer, "footsteps": footsteps}
-    ONE = {"hit": hit, "boom": boom, "splash": splash, "knocks": knock, "clink": clink, "whoosh": whoosh, "riser": riser, "drip": drip, "tick": tick, "lock": lock, "swell": swell}
+    beds, fx = np.zeros((N, 2)), np.zeros((N, 2)); BED = {"drone": drone, "alarm": alarm, "hum": hum, "birds": birds, "water": water, "under": under, "heartbeat": heartbeat, "drips": drips, "shimmer": shimmer, "footsteps": footsteps, "cave": cave, "wind": wind, "running": running, "wheelbed": wheelbed}
+    ONE = {"hit": hit, "boom": boom, "splash": splash, "knocks": knock, "clink": clink, "whoosh": whoosh, "riser": riser, "drip": drip, "tick": tick, "lock": lock, "swell": swell, "powerdown": powerdown, "slam": slam, "groan": groan, "tune": tune, "tuneback": tuneback, "snuff": snuff, "strike": strike, "thud": thud, "shout": shout}
     for sc, s in zip(tm["scenes"], e["scenes"]):
         at = clock(sc)
         for q in s.get("sound", []):
             k, g = q["type"], q.get("gain", 1)
             if k in BED:
                 a0, b0 = at(q.get("from", 0)), at(q.get("to", "end")); last = sc is tm["scenes"][-1] and q.get("to", "end") == "end"; d = b0 - a0 + (e["video"].get("end_hold", 0) if last else 0); fi, fo = q.get("fade", [.12, .18]); y = BED[k](d + (0 if last else fo * .6)); y = np.stack([fade(y[:, c], fi, fo) for c in (0, 1)], 1); add(beds, y * g, sc["start"] + a0)
+            elif k == "wheel":  # clicks of the roulette, same formula as src/set_roulette.js, two per cell
+                stop, n = at(s["options"]["stop"]), s["options"].get("turns", 14); tt = np.linspace(0, stop, 6000); pos = (n + .43) * (1 - (1 - tt / stop) ** 1.7) * 2
+                for i in range(1, int(pos[-1]) + 1): add(fx, wtick(i / pos[-1]) * g * (.8 + .4 * i / pos[-1]), sc["start"] + float(np.interp(i, pos, tt)))
             elif k == "selector":
                 o = s["options"]["selector"]; n = next(i for i, c in enumerate(s["options"]["cells"]) if c.get("broken")) - o.get("from", 0); t0, t1 = at(o["start"]), at(o["stop"])
                 for i in range(1, n + 1): add(fx, (lock() if i == n else tick() * .5) * g, sc["start"] + t0 + (t1 - t0) * i / n - (0 if i == n else .03))
