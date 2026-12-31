@@ -9,13 +9,14 @@ const req = createRequire(import.meta.url); let pw; for (const p of ['playwright
 const three = path.dirname(req.resolve('three')).replace(/build$/, ''), EP = path.resolve(opt('episode', path.join(ROOT, 'episode.json'))), BUILD = path.join(path.dirname(EP), 'build'), ep = JSON.parse(fs.readFileSync(EP, 'utf8')), timing = JSON.parse(fs.readFileSync(path.join(BUILD, 'timing.json'), 'utf8'));
 const W = ep.video.width, H = ep.video.height, FPS = ep.video.fps, scale = +opt('scale', 1), w = Math.round(W * scale / 2) * 2, h = Math.round(H * scale / 2) * 2, samples = +opt('samples', ep.video.samples || 4);
 for (const d of ['stills', 'scenes']) fs.mkdirSync(path.join(BUILD, d), { recursive: true });
+const DIR = ep.style === 'drawn' ? 'src/drawn' : 'src', MAIN = `/${DIR}/main.js`; // flat drawings or three.js
 const sinks = new Map(); let nsink = 0;
 const srv = http.createServer((q, r) => {
   const u = decodeURIComponent(q.url.split('?')[0]);
   if (q.method === 'POST') { const parts = []; q.on('data', d => parts.push(d)); q.on('end', () => { const s = sinks.get(u), b = Buffer.concat(parts); if (!s.write(b)) s.once('drain', () => r.end('ok')); else r.end('ok'); }); return; }
-  if (u === '/') { r.setHeader('content-type', 'text/html'); return r.end('<!doctype html><meta charset=utf-8><script type=importmap>{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script><body><script type=module src=/src/main.js></script>'); }
+  if (u === '/') { r.setHeader('content-type', 'text/html'); return r.end('<!doctype html><meta charset=utf-8><script type=importmap>{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script><body><script type=module src=' + MAIN + '></script>'); }
   const f = u === '/episode.json' ? EP : u === '/timing.json' ? path.join(BUILD, 'timing.json') : u.startsWith('/three/') ? path.join(three, u.slice(7)) : path.join(ROOT, u);
-  fs.readFile(f, (e, d) => { if (e) { r.statusCode = 404; return r.end(); } r.setHeader('content-type', { '.js': 'text/javascript', '.json': 'application/json', '.ttf': 'font/ttf' }[path.extname(f)] || 'application/octet-stream'); r.end(d); });
+  fs.readFile(f, (e, d) => { if (e) { r.statusCode = 404; return r.end(); } r.setHeader('content-type', { '.js': 'text/javascript', '.json': 'application/json', '.ttf': 'font/ttf', '.woff2': 'font/woff2' }[path.extname(f)] || 'application/octet-stream'); r.end(d); });
 }); await new Promise(r => srv.listen(0, '127.0.0.1', r)); const URL0 = `http://127.0.0.1:${srv.address().port}`;
 async function open() {
   const b = await pw.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-gpu-watchdog', '--js-flags=--max-old-space-size=4096'] }), p = await b.newPage({ viewport: { width: 400, height: 400 } }); p.setDefaultTimeout(0);
@@ -37,7 +38,7 @@ if (has('stills') || has('still')) {
   // long scenes are cut into chunks so several browsers can share the work and an interrupted run can resume
   for (const id of ids) { const tm = timing.scenes.find(s => s.id === id); for (let a = 0; a < tm.frames; a += CH) jobs.push({ id, a, b: Math.min(tm.frames, a + CH) }); }
   // a finished chunk is only reused while everything that shaped it is unchanged: scene settings, characters, timing, size, code
-  const code = fs.readdirSync(path.join(ROOT, 'src')).sort().map(f => fs.readFileSync(path.join(ROOT, 'src', f), 'utf8')).join('\n'), { voice, captions, mix, output, scenes, video, ...look } = ep;
+  const code = fs.readdirSync(path.join(ROOT, DIR)).filter(f => f.endsWith('.js')).sort().map(f => fs.readFileSync(path.join(ROOT, DIR, f), 'utf8')).join('\n'), { voice, captions, mix, output, scenes, video, ...look } = ep;
   for (const id of ids) {
     const { sound, caption_end, still, ...sc } = scenes.find(s => s.id === id), key = crypto.createHash('sha1').update(JSON.stringify([w, h, FPS, samples, CH, look, sc, timing.scenes.find(s => s.id === id), code])).digest('hex'), kf = path.join(BUILD, 'scenes', id + '.key');
     if (!fs.existsSync(kf) || fs.readFileSync(kf, 'utf8') !== key) { for (const f of fs.readdirSync(path.join(BUILD, 'scenes'))) if (f.startsWith(id + '_') && /^\d{5}\.mkv/.test(f.slice(id.length + 1))) fs.unlinkSync(path.join(BUILD, 'scenes', f)); fs.writeFileSync(kf, key); }

@@ -1,0 +1,1833 @@
+{
+ "channel": "CELL BREACH",
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "samples": 4,
+  "crf": 19,
+  "end_hold": 0.35,
+  "lufs": -14,
+  "maxrate": "9M"
+ },
+ "voice": {
+  "engine": "elevenlabs",
+  "voice": "am_onyx",
+  "speed": 1,
+  "pitch": 0.93,
+  "sentence_pause": 0.38,
+  "clause_pause": 0.14,
+  "say": {
+   "Vodník": "/vˈɔdnjiːk/",
+   "Tomáš": "/tˈɔmɑːʃ/"
+  },
+  "say_elevenlabs": {},
+  "elevenlabs_voice_id": "nPczCjzI2devNBz1zQrb",
+  "elevenlabs_model": "eleven_multilingual_v2",
+  "elevenlabs_voice_name": "Brian",
+  "elevenlabs_pitch": 0.95,
+  "elevenlabs_settings": {
+   "stability": 0.35,
+   "similarity_boost": 0.8,
+   "style": 0.45,
+   "speed": 1.02
+  }
+ },
+ "captions": {
+  "font": "Montserrat ExtraBold",
+  "size": 88,
+  "outline": 10,
+  "y": 0.7,
+  "max_words": 3,
+  "max_chars": 18,
+  "margin": 80
+ },
+ "mix": {
+  "beds": -17,
+  "duck": -8,
+  "effects": -7,
+  "duck_effects": -5
+ },
+ "title": "Nale Ba",
+ "output": "naleba.mp4",
+ "style": "drawn",
+ "scenes": [
+  {
+   "id": "spin",
+   "voice": "One of these monsters has escaped. Who is coming for you tonight?",
+   "set": "hall",
+   "options": {
+    "cells": [
+     "BANSHEE",
+     "GOLEM",
+     "ONI",
+     "NALE BA",
+     "GHOUL",
+     "BASILISK",
+     "WITCH"
+    ],
+    "target": 3,
+    "turns": 15,
+    "stop": "end-0.62"
+   },
+   "camera": [],
+   "actors": [],
+   "sound": [
+    {
+     "type": "drone",
+     "gain": 1
+    },
+    {
+     "type": "wheelbed",
+     "to": "end-0.62",
+     "gain": 1.9,
+     "fade": [
+      0.03,
+      0.02
+     ],
+     "from": 0
+    },
+    {
+     "type": "wheel",
+     "gain": 1.7
+    },
+    {
+     "type": "powerdown",
+     "at": [
+      "end-0.6"
+     ],
+     "gain": 0.7
+    },
+    {
+     "type": "tick",
+     "at": [
+      "end-0.19"
+     ],
+     "gain": 0.6
+    }
+   ],
+   "light": null,
+   "lead": 0.2,
+   "tail": 0.7,
+   "red": [
+    "escaped",
+    "tonight"
+   ],
+   "brand": true,
+   "caption_end": -0.5
+  },
+  {
+   "id": "name",
+   "voice": "Naalay Baa.",
+   "set": "hall",
+   "options": {
+    "cells": [
+     "BANSHEE",
+     "GOLEM",
+     "ONI",
+     "NALE BA",
+     "GHOUL",
+     "BASILISK",
+     "WITCH"
+    ],
+    "target": 3,
+    "turns": 15,
+    "reveal": true
+   },
+   "camera": [],
+   "actors": [],
+   "sound": [
+    {
+     "type": "drone",
+     "gain": 1
+    },
+    {
+     "type": "slam",
+     "at": [
+      0
+     ],
+     "gain": 1.25
+    },
+    {
+     "type": "groan",
+     "at": [
+      "@Baa:end-0.1"
+     ],
+     "gain": 1.25
+    }
+   ],
+   "light": null,
+   "lead": 0.35,
+   "tail": 1.5,
+   "brand": true,
+   "title": {
+    "white": "NALE",
+    "red": " BA",
+    "sub": "DON'T OPEN THE DOOR"
+   },
+   "monster": true
+  },
+  {
+   "id": "place",
+   "voice": "India. A small village.",
+   "set": "street",
+   "options": {},
+   "camera": [
+    {
+     "t": 0,
+     "x": 620,
+     "y": 800,
+     "z": 1.3
+    },
+    {
+     "t": "end",
+     "x": 540,
+     "y": 900,
+     "z": 1.05
+    }
+   ],
+   "actors": [],
+   "sound": [
+    {
+     "type": "whoosh",
+     "at": [
+      0
+     ],
+     "gain": 0.25
+    },
+    {
+     "type": "crickets",
+     "gain": 1
+    }
+   ],
+   "light": {
+    "amb": "#c6d3ff",
+    "pts": [
+     [
+      540,
+      900,
+      800,
+      "255,170,100",
+      0.35
+     ]
+    ]
+   },
+   "lead": 0.4,
+   "tail": 0.28
+  },
+  {
+   "id": "doors",
+   "voice": "Every door has the same two words.",
+   "set": "door",
+   "options": {},
+   "camera": [
+    {
+     "t": 0,
+     "x": 540,
+     "y": 1180,
+     "z": 1.12
+    },
+    {
+     "t": "end",
+     "x": 540,
+     "y": 1060,
+     "z": 1.35
+    }
+   ],
+   "actors": [],
+   "sound": [
+    {
+     "type": "crickets",
+     "gain": 1
+    }
+   ],
+   "light": {
+    "amb": "#98acff",
+    "pts": [
+     [
+      1000,
+      960,
+      900,
+      "255,170,80",
+      0.75,
+      1.5
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.28,
+   "red": [
+    "two",
+    "words"
+   ]
+  },
+  {
+   "id": "mean",
+   "voice": "They mean... “come tomorrow.”",
+   "set": "door",
+   "options": {},
+   "camera": [
+    {
+     "t": 0,
+     "x": 540,
+     "y": 1000,
+     "z": 1.75
+    },
+    {
+     "t": "end",
+     "x": 540,
+     "y": 960,
+     "z": 2.05
+    }
+   ],
+   "actors": [],
+   "sound": [
+    {
+     "type": "crickets",
+     "gain": 0.7
+    },
+    {
+     "type": "hit",
+     "at": [
+      "@come-0.05"
+     ],
+     "gain": 0.3
+    }
+   ],
+   "light": {
+    "amb": "#98acff",
+    "pts": [
+     [
+      1000,
+      960,
+      900,
+      "255,170,80",
+      0.75,
+      1.5
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.4,
+   "red": [
+    "come",
+    "tomorrow"
+   ]
+  },
+  {
+   "id": "gran",
+   "voice": "Your grandmother tells you why.",
+   "set": "room",
+   "options": {},
+   "camera": [
+    {
+     "t": 0,
+     "x": 470,
+     "y": 960,
+     "z": 1.18
+    },
+    {
+     "t": "end",
+     "x": 480,
+     "y": 940,
+     "z": 1.3
+    }
+   ],
+   "actors": [
+    {
+     "who": "gran",
+     "x": 330,
+     "y": 1490,
+     "s": 1.12,
+     "face": 0,
+     "mouth": "flat",
+     "look": [
+      0.8,
+      0.3
+     ],
+     "L": [
+      10,
+      6
+     ],
+     "R": [
+      30,
+      60
+     ],
+     "keys": [
+      {
+       "t": "@tells",
+       "mouth": "talk",
+       "R": [
+        36,
+        88
+       ]
+      },
+      {
+       "t": "@why",
+       "mouth": "sad"
+      }
+     ]
+    },
+    {
+     "who": "you",
+     "x": 750,
+     "y": 1500,
+     "s": 0.95,
+     "flip": true,
+     "mouth": "flat",
+     "look": [
+      0.8,
+      -0.5
+     ],
+     "brow": -6
+    }
+   ],
+   "sound": [],
+   "light": {
+    "amb": "#6872af",
+    "pts": [
+     [
+      860,
+      490,
+      1150,
+      "255,190,110",
+      1
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.28
+  },
+  {
+   "id": "walks",
+   "voice": "Every night, a woman walks from house to house.",
+   "set": "street",
+   "options": {
+    "walk": {
+     "z0": 7.4,
+     "z1": 3.1,
+     "x0": -0.5,
+     "x1": 0.25
+    }
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 560,
+     "y": 900,
+     "z": 1.12
+    },
+    {
+     "t": "end",
+     "x": 560,
+     "y": 900,
+     "z": 1.42
+    }
+   ],
+   "actors": [],
+   "sound": [
+    {
+     "type": "drone",
+     "gain": 0.8
+    },
+    {
+     "type": "crickets",
+     "gain": 0.5
+    }
+   ],
+   "light": {
+    "amb": "#b1c1ff",
+    "pts": []
+   },
+   "lead": 0.1,
+   "tail": 0.45,
+   "red": [
+    "woman"
+   ]
+  },
+  {
+   "id": "knocks",
+   "voice": "She knocks...",
+   "set": "door",
+   "options": {
+    "hand": true,
+    "knocks": [
+     "@knocks",
+     "@knocks+0.36",
+     "@knocks+0.72"
+    ]
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 660,
+     "y": 1040,
+     "z": 1.5
+    },
+    {
+     "t": "end",
+     "x": 640,
+     "y": 1030,
+     "z": 1.65
+    }
+   ],
+   "actors": [],
+   "sound": [
+    {
+     "type": "drone",
+     "gain": 0.7
+    },
+    {
+     "type": "doorknock",
+     "at": [
+      "@knocks",
+      "@knocks+0.36",
+      "@knocks+0.72"
+     ],
+     "gain": 1.1
+    }
+   ],
+   "light": {
+    "amb": "#98acff",
+    "pts": [
+     [
+      1000,
+      960,
+      900,
+      "255,170,80",
+      0.75,
+      1.5
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.75,
+   "shake": [
+    {
+     "t": "@knocks",
+     "amount": 6
+    },
+    {
+     "t": "@knocks+0.36",
+     "amount": 6
+    },
+    {
+     "t": "@knocks+0.72",
+     "amount": 8
+    }
+   ],
+   "red": [
+    "knocks"
+   ]
+  },
+  {
+   "id": "voice",
+   "voice": "with the voice of someone you love.",
+   "set": "room",
+   "options": {},
+   "camera": [
+    {
+     "t": 0,
+     "x": 420,
+     "y": 860,
+     "z": 1.9
+    },
+    {
+     "t": "end",
+     "x": 430,
+     "y": 830,
+     "z": 2.15
+    }
+   ],
+   "actors": [
+    {
+     "who": "you",
+     "x": 430,
+     "y": 1560,
+     "s": 1.15,
+     "mouth": "o",
+     "eyes": 1.1,
+     "look": [
+      0.9,
+      -0.1
+     ],
+     "brow": -10,
+     "tilt": -5
+    }
+   ],
+   "sound": [
+    {
+     "type": "drone",
+     "gain": 0.7
+    }
+   ],
+   "light": {
+    "amb": "#4d5792",
+    "pts": [
+     [
+      860,
+      490,
+      900,
+      "255,180,100",
+      0.8
+     ],
+     [
+      420,
+      880,
+      760,
+      "255,205,165",
+      0.62,
+      0
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.28,
+   "red": [
+    "love"
+   ]
+  },
+  {
+   "id": "die",
+   "voice": "If you open... you die.",
+   "set": "room",
+   "options": {},
+   "camera": [
+    {
+     "t": 0,
+     "x": 400,
+     "y": 850,
+     "z": 1.75
+    },
+    {
+     "t": "end",
+     "x": 400,
+     "y": 820,
+     "z": 2.35
+    }
+   ],
+   "actors": [
+    {
+     "who": "gran",
+     "x": 400,
+     "y": 1560,
+     "s": 1.2,
+     "mouth": "flat",
+     "look": [
+      0,
+      0.1
+     ],
+     "brow": 9,
+     "noblink": true,
+     "keys": [
+      {
+       "t": "@you#2",
+       "eyes": 1.12
+      }
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "drone",
+     "gain": 1
+    },
+    {
+     "type": "hit",
+     "at": [
+      "@die-0.05"
+     ],
+     "gain": 0.55
+    }
+   ],
+   "light": {
+    "amb": "#524572",
+    "pts": [
+     [
+      640,
+      1250,
+      900,
+      "255,130,70",
+      1
+     ],
+     [
+      400,
+      800,
+      700,
+      "255,170,130",
+      0.45
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.5,
+   "red": [
+    "die"
+   ]
+  },
+  {
+   "id": "trick",
+   "voice": "But if she reads the words... she goes away.",
+   "set": "door",
+   "options": {
+    "nale": {
+     "x": 770,
+     "y": 1770,
+     "s": 1.02,
+     "eyes": 1,
+     "part": 0.45,
+     "tilt": -4,
+     "tiltTo": -20
+    }
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 600,
+     "y": 1060,
+     "z": 1.08
+    },
+    {
+     "t": "end",
+     "x": 580,
+     "y": 1010,
+     "z": 1.25
+    }
+   ],
+   "actors": [],
+   "sound": [
+    {
+     "type": "drone",
+     "gain": 0.8
+    },
+    {
+     "type": "crickets",
+     "gain": 0.4
+    }
+   ],
+   "light": {
+    "amb": "#98acff",
+    "pts": [
+     [
+      1000,
+      960,
+      900,
+      "255,170,80",
+      0.75,
+      1.5
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.28,
+   "red": [
+    "reads"
+   ]
+  },
+  {
+   "id": "until",
+   "voice": "Until tomorrow.",
+   "set": "door",
+   "options": {
+    "nale": {
+     "x": 770,
+     "y": 1770,
+     "s": 1.02,
+     "eyes": 1.15,
+     "part": 0.75,
+     "tilt": -14,
+     "tiltTo": 8
+    }
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 770,
+     "y": 690,
+     "z": 1.9
+    },
+    {
+     "t": "end",
+     "x": 770,
+     "y": 670,
+     "z": 2.5
+    }
+   ],
+   "actors": [],
+   "sound": [
+    {
+     "type": "drone",
+     "gain": 1
+    },
+    {
+     "type": "swell",
+     "at": [
+      0
+     ],
+     "gain": 0.5
+    }
+   ],
+   "light": {
+    "amb": "#98acff",
+    "pts": [
+     [
+      1000,
+      960,
+      900,
+      "255,170,80",
+      0.7,
+      1.5
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.55,
+   "red": [
+    "tomorrow"
+   ]
+  },
+  {
+   "id": "rain",
+   "voice": "But tonight, it rains.",
+   "set": "street",
+   "options": {
+    "rain": true
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 540,
+     "y": 930,
+     "z": 1.25
+    },
+    {
+     "t": "end",
+     "x": 540,
+     "y": 880,
+     "z": 1.08
+    }
+   ],
+   "actors": [],
+   "sound": [
+    {
+     "type": "rain",
+     "gain": 1
+    },
+    {
+     "type": "thunder",
+     "at": [
+      "@rains-0.1"
+     ],
+     "gain": 1
+    }
+   ],
+   "light": {
+    "amb": "#98b2ef",
+    "pts": []
+   },
+   "lead": 0.1,
+   "tail": 0.6,
+   "flash": [
+    "@rains"
+   ],
+   "red": [
+    "rains"
+   ]
+  },
+  {
+   "id": "wash",
+   "voice": "And the words wash away.",
+   "set": "door",
+   "options": {
+    "rain": true,
+    "wash": "@words"
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 540,
+     "y": 960,
+     "z": 1.5
+    },
+    {
+     "t": "end",
+     "x": 540,
+     "y": 1040,
+     "z": 1.75
+    }
+   ],
+   "actors": [],
+   "sound": [
+    {
+     "type": "rain",
+     "gain": 1
+    }
+   ],
+   "light": {
+    "amb": "#98b2ef",
+    "pts": []
+   },
+   "lead": 0.1,
+   "tail": 0.7,
+   "red": [
+    "wash",
+    "away"
+   ]
+  },
+  {
+   "id": "three",
+   "voice": "Three knocks.",
+   "set": "room",
+   "options": {
+    "rain": true,
+    "knocks": [
+     "@knocks:end+0.1",
+     "@knocks:end+0.5",
+     "@knocks:end+0.9"
+    ],
+    "under": true
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 560,
+     "y": 980,
+     "z": 1.05
+    },
+    {
+     "t": "end",
+     "x": 540,
+     "y": 1000,
+     "z": 1.25
+    }
+   ],
+   "actors": [],
+   "sound": [
+    {
+     "type": "rainin",
+     "gain": 1
+    },
+    {
+     "type": "doorknock",
+     "at": [
+      "@knocks:end+0.1",
+      "@knocks:end+0.5",
+      "@knocks:end+0.9"
+     ],
+     "gain": 1.6
+    }
+   ],
+   "light": {
+    "amb": "#4d5792",
+    "pts": [
+     [
+      860,
+      490,
+      900,
+      "255,180,100",
+      0.5
+     ],
+     [
+      420,
+      880,
+      760,
+      "255,205,165",
+      0.62,
+      0
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 1.45,
+   "shake": [
+    {
+     "t": "@knocks:end+0.1",
+     "amount": 9
+    },
+    {
+     "t": "@knocks:end+0.5",
+     "amount": 10
+    },
+    {
+     "t": "@knocks:end+0.9",
+     "amount": 14
+    }
+   ],
+   "red": [
+    "*"
+   ]
+  },
+  {
+   "id": "me",
+   "voice": "“It's me,” says your grandmother. “Let me in.”",
+   "set": "room",
+   "options": {
+    "rain": true,
+    "under": true
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 560,
+     "y": 950,
+     "z": 1.12
+    },
+    {
+     "t": "end",
+     "x": 560,
+     "y": 940,
+     "z": 1.3
+    }
+   ],
+   "actors": [
+    {
+     "who": "you",
+     "x": 330,
+     "y": 1500,
+     "back": true,
+     "L": [
+      14,
+      8
+     ],
+     "R": [
+      14,
+      8
+     ],
+     "tilt": 6
+    }
+   ],
+   "sound": [
+    {
+     "type": "rainin",
+     "gain": 1
+    }
+   ],
+   "light": {
+    "amb": "#4d5792",
+    "pts": [
+     [
+      860,
+      490,
+      900,
+      "255,180,100",
+      0.6
+     ],
+     [
+      420,
+      880,
+      760,
+      "255,205,165",
+      0.62,
+      0
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.35,
+   "red": [
+    "me",
+    "in"
+   ]
+  },
+  {
+   "id": "reach",
+   "voice": "You reach for the lock.",
+   "set": "bolt",
+   "options": {
+    "reach": "@reach",
+    "pull": "@lock:end"
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 520,
+     "y": 1000,
+     "z": 1.05
+    },
+    {
+     "t": "end",
+     "x": 500,
+     "y": 980,
+     "z": 1.25
+    }
+   ],
+   "actors": [],
+   "sound": [
+    {
+     "type": "rainin",
+     "gain": 1
+    },
+    {
+     "type": "boltslide",
+     "at": [
+      "@lock:end+0.05"
+     ],
+     "gain": 0.9
+    }
+   ],
+   "light": {
+    "amb": "#8a8ac9",
+    "pts": [
+     [
+      800,
+      500,
+      1100,
+      "255,175,95",
+      0.8
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.6,
+   "red": [
+    "lock"
+   ]
+  },
+  {
+   "id": "rule",
+   "voice": "Then you remember.",
+   "set": "room",
+   "options": {
+    "rain": true
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 430,
+     "y": 850,
+     "z": 1.9
+    },
+    {
+     "t": "end",
+     "x": 430,
+     "y": 820,
+     "z": 2.5
+    }
+   ],
+   "actors": [
+    {
+     "who": "you",
+     "x": 430,
+     "y": 1560,
+     "s": 1.15,
+     "mouth": "flat",
+     "look": [
+      0.7,
+      0.3
+     ],
+     "keys": [
+      {
+       "t": "@remember",
+       "dur": 0.12,
+       "mouth": "gasp",
+       "eyes": 1.25,
+       "look": [
+        0,
+        0
+       ],
+       "brow": -14
+      }
+     ],
+     "sweat": 1,
+     "tremble": 0.6
+    }
+   ],
+   "sound": [
+    {
+     "type": "rainin",
+     "gain": 1
+    },
+    {
+     "type": "hit",
+     "at": [
+      "@remember"
+     ],
+     "gain": 0.45
+    }
+   ],
+   "light": {
+    "amb": "#4d5792",
+    "pts": [
+     [
+      860,
+      490,
+      900,
+      "255,180,100",
+      0.8
+     ],
+     [
+      420,
+      880,
+      760,
+      "255,205,165",
+      0.62,
+      0
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.45
+  },
+  {
+   "id": "please",
+   "voice": "“Please! She is right behind me!”",
+   "set": "room",
+   "options": {
+    "rain": true,
+    "knocks": [
+     "@Please:end",
+     "@Please:end+0.2",
+     "@right-0.1",
+     "@behind",
+     "@me",
+     "@me:end+0.12",
+     "@me:end+0.3",
+     "@me:end+0.48"
+    ],
+    "under": true
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 540,
+     "y": 1000,
+     "z": 1.2
+    },
+    {
+     "t": "end",
+     "x": 540,
+     "y": 1010,
+     "z": 1.42
+    }
+   ],
+   "actors": [
+    {
+     "who": "you",
+     "x": 300,
+     "y": 1590,
+     "s": 1.1,
+     "back": true,
+     "tremble": 1.2,
+     "L": [
+      12,
+      30
+     ],
+     "R": [
+      12,
+      30
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "rainin",
+     "gain": 1
+    },
+    {
+     "type": "doorknock",
+     "at": [
+      "@Please:end",
+      "@Please:end+0.2",
+      "@right-0.1",
+      "@behind",
+      "@me",
+      "@me:end+0.12",
+      "@me:end+0.3",
+      "@me:end+0.48"
+     ],
+     "gain": 1.3
+    }
+   ],
+   "light": {
+    "amb": "#4d5792",
+    "pts": [
+     [
+      860,
+      490,
+      900,
+      "255,180,100",
+      0.55
+     ],
+     [
+      420,
+      880,
+      760,
+      "255,205,165",
+      0.62,
+      0
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.75,
+   "shake": [
+    {
+     "t": "@Please:end",
+     "amount": 11
+    },
+    {
+     "t": "@right-0.1",
+     "amount": 11
+    },
+    {
+     "t": "@behind",
+     "amount": 11
+    },
+    {
+     "t": "@me",
+     "amount": 11
+    },
+    {
+     "t": "@me:end+0.12",
+     "amount": 11
+    },
+    {
+     "t": "@me:end+0.3",
+     "amount": 11
+    },
+    {
+     "t": "@me:end+0.48",
+     "amount": 11
+    }
+   ],
+   "red": [
+    "behind",
+    "me"
+   ]
+  },
+  {
+   "id": "dont",
+   "voice": "You don't open.",
+   "set": "room",
+   "options": {
+    "rain": true
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 400,
+     "y": 900,
+     "z": 1.45
+    },
+    {
+     "t": "end",
+     "x": 400,
+     "y": 880,
+     "z": 1.6
+    }
+   ],
+   "actors": [
+    {
+     "who": "you",
+     "x": 400,
+     "y": 1540,
+     "s": 1.1,
+     "mouth": "sad",
+     "eyes": 0.01,
+     "brow": -16,
+     "L": [
+      150,
+      196
+     ],
+     "R": [
+      150,
+      196
+     ],
+     "tremble": 1.2,
+     "tilt": 0
+    }
+   ],
+   "sound": [
+    {
+     "type": "rainin",
+     "gain": 1
+    },
+    {
+     "type": "scream",
+     "at": [
+      "@open:end+0.05"
+     ],
+     "gain": 0.8
+    }
+   ],
+   "light": {
+    "amb": "#4d5792",
+    "pts": [
+     [
+      860,
+      490,
+      900,
+      "255,180,100",
+      0.6
+     ],
+     [
+      420,
+      880,
+      760,
+      "255,205,165",
+      0.62,
+      0
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.95,
+   "red": [
+    "don't"
+   ]
+  },
+  {
+   "id": "stop",
+   "voice": "The knocking stops.",
+   "set": "room",
+   "options": {
+    "rain": true,
+    "under": true,
+    "underEnd": "@stops"
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 540,
+     "y": 1130,
+     "z": 1.3
+    },
+    {
+     "t": "end",
+     "x": 540,
+     "y": 1180,
+     "z": 1.65
+    }
+   ],
+   "actors": [],
+   "sound": [
+    {
+     "type": "rainin",
+     "gain": 0.6
+    }
+   ],
+   "light": {
+    "amb": "#4d5792",
+    "pts": [
+     [
+      860,
+      490,
+      900,
+      "255,180,100",
+      0.4
+     ],
+     [
+      420,
+      880,
+      760,
+      "255,205,165",
+      0.62,
+      0
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.9
+  },
+  {
+   "id": "safe",
+   "voice": "You did it. You're safe.",
+   "set": "room",
+   "options": {
+    "rain": true
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 420,
+     "y": 880,
+     "z": 1.6
+    },
+    {
+     "t": "end",
+     "x": 420,
+     "y": 860,
+     "z": 1.8
+    }
+   ],
+   "actors": [
+    {
+     "who": "you",
+     "x": 420,
+     "y": 1545,
+     "s": 1.12,
+     "mouth": "flat",
+     "eyes": 1.1,
+     "sweat": 1,
+     "look": [
+      0.6,
+      0
+     ],
+     "keys": [
+      {
+       "t": "@did",
+       "mouth": "smile",
+       "eyes": 1,
+       "look": [
+        0,
+        0
+       ],
+       "brow": -6
+      },
+      {
+       "t": "@safe",
+       "mouth": "happy",
+       "tilt": 6
+      }
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "rainin",
+     "gain": 0.5
+    }
+   ],
+   "light": {
+    "amb": "#8184c4",
+    "pts": [
+     [
+      860,
+      490,
+      1200,
+      "255,195,120",
+      1
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.35
+  },
+  {
+   "id": "see",
+   "voice": "Then you see your grandmother's bed.",
+   "set": "room",
+   "options": {
+    "rain": true
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 260,
+     "y": 900,
+     "z": 1.25
+    },
+    {
+     "t": "end",
+     "x": 170,
+     "y": 960,
+     "z": 1.15
+    }
+   ],
+   "actors": [
+    {
+     "who": "you",
+     "x": 480,
+     "y": 1500,
+     "flip": true,
+     "mouth": "happy",
+     "look": [
+      0.7,
+      0.2
+     ],
+     "keys": [
+      {
+       "t": "@see",
+       "mouth": "flat",
+       "look": [
+        0.9,
+        0.5
+       ]
+      },
+      {
+       "t": "@grandmother's",
+       "mouth": "o",
+       "eyes": 1.15,
+       "brow": -12
+      }
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "rainin",
+     "gain": 0.4
+    },
+    {
+     "type": "drone",
+     "gain": 0.6
+    }
+   ],
+   "light": {
+    "amb": "#616dac",
+    "pts": [
+     [
+      860,
+      490,
+      1000,
+      "255,185,105",
+      0.8
+     ],
+     [
+      80,
+      1150,
+      620,
+      "150,175,240",
+      0.5
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.28
+  },
+  {
+   "id": "empty",
+   "voice": "It's empty.",
+   "set": "room",
+   "options": {
+    "rain": true
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 90,
+     "y": 1230,
+     "z": 1.55
+    },
+    {
+     "t": "end",
+     "x": 80,
+     "y": 1230,
+     "z": 2.0
+    }
+   ],
+   "actors": [],
+   "sound": [
+    {
+     "type": "hit",
+     "at": [
+      "@empty"
+     ],
+     "gain": 0.7
+    },
+    {
+     "type": "drone",
+     "gain": 1
+    }
+   ],
+   "light": {
+    "amb": "#5a67ac",
+    "pts": [
+     [
+      80,
+      1100,
+      900,
+      "190,205,255",
+      0.75
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.9,
+   "red": [
+    "*"
+   ]
+  },
+  {
+   "id": "again",
+   "voice": "And then... one more knock.",
+   "set": "room",
+   "options": {
+    "rain": true,
+    "under": "@one",
+    "knocks": [
+     "@knock:end+0.15"
+    ]
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 560,
+     "y": 960,
+     "z": 1.1
+    },
+    {
+     "t": "end",
+     "x": 560,
+     "y": 980,
+     "z": 1.35
+    }
+   ],
+   "actors": [
+    {
+     "who": "you",
+     "x": 300,
+     "y": 1560,
+     "s": 1.05,
+     "mouth": "gasp",
+     "eyes": 1.2,
+     "look": [
+      0.9,
+      0
+     ],
+     "brow": -14,
+     "tremble": 1,
+     "R": [
+      20,
+      30
+     ]
+    }
+   ],
+   "sound": [
+    {
+     "type": "drone",
+     "gain": 1
+    },
+    {
+     "type": "doorknock",
+     "at": [
+      "@knock:end+0.15"
+     ],
+     "gain": 2
+    }
+   ],
+   "light": {
+    "amb": "#4d5792",
+    "pts": [
+     [
+      860,
+      490,
+      900,
+      "255,180,100",
+      0.4
+     ],
+     [
+      420,
+      880,
+      760,
+      "255,205,165",
+      0.62,
+      0
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 0.8,
+   "shake": [
+    {
+     "t": "@knock:end+0.15",
+     "amount": 18
+    }
+   ]
+  },
+  {
+   "id": "would",
+   "voice": "Would you open the door?",
+   "set": "room",
+   "options": {
+    "rain": true,
+    "lamp": [
+     1300,
+     300
+    ],
+    "open": "@Would",
+    "openTo": 0.86,
+    "nale": {
+     "eyes": 1.2,
+     "mouth": 0,
+     "part": 0.85,
+     "tilt": -10,
+     "L": [
+      14,
+      4
+     ],
+     "R": [
+      14,
+      4
+     ],
+     "grip": true,
+     "grin": "@door:end"
+    }
+   },
+   "camera": [
+    {
+     "t": 0,
+     "x": 540,
+     "y": 960,
+     "z": 1.25
+    },
+    {
+     "t": "@open",
+     "x": 540,
+     "y": 880,
+     "z": 1.6
+    },
+    {
+     "t": "@door:end",
+     "x": 540,
+     "y": 790,
+     "z": 2.2
+    },
+    {
+     "t": "end",
+     "x": 540,
+     "y": 770,
+     "z": 3.1
+    }
+   ],
+   "actors": [],
+   "sound": [
+    {
+     "type": "drone",
+     "gain": 1
+    },
+    {
+     "type": "creak",
+     "at": [
+      "@Would-0.05"
+     ],
+     "gain": 1
+    },
+    {
+     "type": "groan",
+     "at": [
+      "@door:end-0.05"
+     ],
+     "gain": 0.9
+    },
+    {
+     "type": "slam",
+     "at": [
+      "end-0.12"
+     ],
+     "gain": 0.55
+    }
+   ],
+   "light": {
+    "amb": "#cfdbff",
+    "pts": [
+     [
+      540,
+      900,
+      700,
+      "190,205,255",
+      0.5
+     ]
+    ]
+   },
+   "lead": 0.1,
+   "tail": 1.5,
+   "flash": [
+    "@door:end"
+   ],
+   "red": [
+    "open"
+   ]
+  }
+ ]
+}

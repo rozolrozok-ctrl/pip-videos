@@ -167,6 +167,30 @@ def shout():
     """a far voice calling two syllables down the shaft"""
     x = np.concatenate([groan(.4, 260, 235)[:int(.42 * SR), 0], groan(.75, 235, 150)[:int(.8 * SR), 0]]); return norm(verb(filt(x, 350, 2200), 3.6, .92, 2400))
 
+def rain(d, inside=False):
+    n = int(d * SR); L = []
+    for _ in range(2): x = filt(noise(n), 350, 6500) * (.8 + .2 * slow(n, 1.5)) + filt(noise(n), 90, 420) * .9; L.append(filt(x, 60, 900, 3) * 1.6 if inside else x)
+    x = np.stack(L, 1) * .5
+    for _ in range(int(d * (9 if inside else 34))): add(x, pan(plip(rng.uniform(500, 1500), rng.uniform(.012, .035)) * rng.uniform(.1, .7), rng.uniform(-.9, .9)), rng.uniform(0, d))
+    return norm(x)
+def rainin(d): return rain(d, True)
+def crickets(d):
+    t = T(d); x = np.zeros((len(t), 2))
+    for f, r, p, o in ((4150, 2.1, -.6, 0), (4520, 1.7, .5, .3), (3820, 2.6, .1, .7)): ph = (t * r + o) % 1; x += pan(np.sin(2 * np.pi * f * t) * (.5 + .5 * np.sin(2 * np.pi * 31 * t)) * (ph < .42) * np.sin(np.pi * np.minimum(1, ph / .42)) * (.4 + .6 * slow(len(t), .5)), p)
+    return norm(x) * .38
+def doorknock():
+    """knuckles on a heavy wooden door"""
+    t = T(.45); x = np.tanh(sweep(88 + 90 * np.exp(-t * 60)) * 2.5) * np.exp(-t * 17) + .6 * np.sin(2 * np.pi * 214 * t) * np.exp(-t * 28) + .35 * np.sin(2 * np.pi * 497 * t) * np.exp(-t * 45) + filt(noise(len(t)), 500, 3500) * np.exp(-t * 130) * .9; return norm(verb(x, .9, .22, 2600))
+def thunder():
+    t = T(3.6); x = filt(noise(len(t)), 28, 190, 3) * 3 * np.exp(-t * 1.1) * (.35 + .65 * slow(len(t), 5)) + filt(noise(len(t)), 300, 5000) * np.exp(-t * 11) * (.3 + .7 * slow(len(t), 40)) * .8; return norm(verb(np.tanh(x * 1.5), 3, .4, 2500))
+def boltslide():
+    t = T(.42); x = filt(noise(len(t)), 700, 4200) * (.35 + .65 * (np.sin(2 * np.pi * 46 * t) > .2)) * np.minimum(1, t * 30) * (t < .3) * .35; y = np.zeros((int(1.1 * SR), 2)); add(y, pan(x, 0), 0); add(y, clink() * .5, .29); add(y, doorknock() * .5, .29); return norm(y)
+def scream():
+    """long far-away cry behind the door that breaks off"""
+    d = 1.25; t = T(d); u = t / d; f = 430 + 210 * np.sin(np.pi * np.minimum(1, u * 1.3)) + 14 * np.sin(2 * np.pi * 7 * t) + 40 * (slow(len(t), 16) - .5); ph = np.cumsum(f) / SR; src = (ph % 1 * 2 - 1) + .5 * noise(len(t)) * slow(len(t), 20); bp = lambda c, w: sosfilt(butter(2, [c - w, c + w], "band", fs=SR, output="sos"), src); y = (bp(950, 220) * 1.4 + bp(1500, 250) + bp(2900, 400) * .5) * np.minimum(1, t / .12) * np.minimum(1, (d - t) / .12); return norm(verb(filt(np.tanh(norm(y) * 2), 250, 2300), 2.6, .6, 2400))
+def creak():
+    d = 1.5; t = T(d); u = t / d; r = 26 + 60 * slow(len(t), 5) + 25 * u; ph = np.cumsum(r) / SR; p = np.exp(-(ph % 1) * 9); src = p * (np.sin(2 * np.pi * (520 + 260 * slow(len(t), 4)) * t) + .6 * np.sin(2 * np.pi * (1130 + 300 * u) * t) + .3 * noise(len(t))); return norm(verb(filt(src, 250, 4200) * np.sin(np.pi * np.minimum(1, u * 1.02)) ** .5, 1.3, .3))
+
 
 def add(buf, x, t):
     a = int(t * SR); s = max(0, -a); a = max(0, a); n = min(len(x) - s, len(buf) - a)
@@ -189,8 +213,8 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--episode", default=str(ROOT / "episode.json")); a = ap.parse_args(); ep = pathlib.Path(a.episode); build = ep.parent / "build"
     e = json.loads(ep.read_text("utf-8")); tm = json.loads((build / "timing.json").read_text("utf-8")); total = tm["duration"] + e["video"].get("end_hold", 0); N = int(round(total * SR))
     voice, sr = sf.read(build / "voice.wav"); assert sr == SR; voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
-    beds, fx = np.zeros((N, 2)), np.zeros((N, 2)); BED = {"drone": drone, "alarm": alarm, "hum": hum, "birds": birds, "water": water, "under": under, "heartbeat": heartbeat, "drips": drips, "shimmer": shimmer, "footsteps": footsteps, "cave": cave, "wind": wind, "running": running, "wheelbed": wheelbed}
-    ONE = {"hit": hit, "boom": boom, "splash": splash, "knocks": knock, "clink": clink, "whoosh": whoosh, "riser": riser, "drip": drip, "tick": tick, "lock": lock, "swell": swell, "powerdown": powerdown, "slam": slam, "groan": groan, "tune": tune, "tuneback": tuneback, "snuff": snuff, "strike": strike, "thud": thud, "shout": shout}
+    beds, fx = np.zeros((N, 2)), np.zeros((N, 2)); BED = {"drone": drone, "alarm": alarm, "hum": hum, "birds": birds, "water": water, "under": under, "heartbeat": heartbeat, "drips": drips, "shimmer": shimmer, "footsteps": footsteps, "cave": cave, "wind": wind, "running": running, "wheelbed": wheelbed, "rain": rain, "rainin": rainin, "crickets": crickets}
+    ONE = {"hit": hit, "boom": boom, "splash": splash, "knocks": knock, "clink": clink, "whoosh": whoosh, "riser": riser, "drip": drip, "tick": tick, "lock": lock, "swell": swell, "powerdown": powerdown, "slam": slam, "groan": groan, "tune": tune, "tuneback": tuneback, "snuff": snuff, "strike": strike, "thud": thud, "shout": shout, "doorknock": doorknock, "thunder": thunder, "boltslide": boltslide, "scream": scream, "creak": creak}
     for sc, s in zip(tm["scenes"], e["scenes"]):
         at = clock(sc)
         for q in s.get("sound", []):
