@@ -72,30 +72,22 @@ He put his hand in his pocket, and I heard the leash jingle.
 
 ## 3. One Minute Without Gravity
 
-(The best fit for Pip: the physics is real.)
+(Made: `in-this-town-ep01-gravity.mp4`. This is the exact narration.)
 
 In this town, gravity turns off for one minute, every night at nine.
 
-Nothing gets thrown into the sky. You just come loose. So if you're standing still, you're mostly fine. But if you're moving up when it happens, you keep moving up.
+You don't shoot into the sky. You just come loose.
 
-That's why everyone wears a rope.
+So if you're standing still, you're mostly fine. But if you're moving up when it happens, you keep moving up. That's why everyone wears a rope.
 
-Last night, at eight fifty-nine, my little sister was skipping home. No rope. And at nine o'clock exactly, she was in the middle of a skip.
-
-She didn't come down.
+Last night, at eight fifty-nine, my little sister was skipping home. No rope. And at nine o'clock exactly, she was in the middle of a skip. She didn't come down.
 
 By the time I saw her, half the minute was gone, and she was higher than our house. When gravity came back, she'd fall the whole way.
 
-So I jumped. I flew up after her until my rope went tight. Three meters short.
+So I jumped. I flew up after her, until my rope went tight. Three meters short. She tried to swim, but there was nothing to push against. Then I saw her backpack.
 
-She couldn't swim down. There's nothing to push against. Then I saw her backpack.
-
-"Throw it!" I yelled. "Throw it at the sky!"
-
-She threw it up as hard as she could. And because she pushed the bag up, the bag pushed her down. Slowly, right into my arms.
+"Throw it!" I yelled. "Throw it at the sky!" She threw it up as hard as she could. And because she pushed the bag up, the bag pushed her down. Slowly. Right into my arms.
 
 I pulled us down the rope, hand over hand. Ten seconds. Five. Our feet touched the grass.
 
-Nine oh one. Gravity came back.
-
-And so did the backpack. Straight through the mayor's roof.
+Nine oh one. Gravity came back. And so did the backpack. Straight through the mayor's roof.

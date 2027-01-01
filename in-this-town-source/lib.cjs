@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),p=require('path');
+exports.open=async(k,port)=>{const srv=http.createServer((q,s)=>{const f=p.join(__dirname,decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(e,d)=>{if(e){s.writeHead(404);return s.end()}s.writeHead(200,{'content-type':/\.js$/.test(f)?'text/javascript':/\.html$/.test(f)?'text/html':'application/octet-stream'});s.end(d)})}).listen(port);
+const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const pg=await b.newPage();pg.on('console',m=>{const s=m.text();if(!/GPU stall|GL Driver/.test(s))console.log('LOG',s.slice(0,400))});pg.on('pageerror',e=>console.log('ERR',e.message,(e.stack||'').slice(0,400)));
+await pg.goto(`http://localhost:${port}/index.html?k=${k}`);await pg.waitForFunction('window.ready',null,{timeout:60000});return{pg,close:async()=>{await b.close();srv.close()}}};
