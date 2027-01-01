@@ -1,6 +1,6 @@
 # "In this town" stories
 
-Three original stories. One rule each, a real problem, and an ending that changes how you see the rule.
+Four original stories. One rule each, a real problem, and an ending that changes how you see the rule.
 
 Voice: Adam (ElevenLabs), then sped up about 1.3x with the pitch going up.
 
@@ -91,3 +91,31 @@ So I jumped. I flew up after her, until my rope went tight. Three meters short. 
 I pulled us down the rope, hand over hand. Ten seconds. Five. Our feet touched the grass.
 
 Nine oh one. Gravity came back. And so did the backpack. Straight through the mayor's roof.
+
+---
+
+## 4. The Walkie-Talkie
+
+*Video file: `in-this-town-ep02-walkie-talkie.mp4`*
+
+In this town, on your tenth birthday, you get a walkie-talkie. And nobody tells you who's on the other end.
+
+My cousin got an astronaut. He calls every night, at three a.m. My sister got a pirate. Now she owes him forty gold coins. My teacher got the pizza guy. He cried.
+
+Then I turned ten. I pressed the button, and I said, "Hello?" Nothing. Just static.
+
+I tried it on the roof. I tried it in the rain. I tried it in the bathtub. Nothing. Kids started calling me Static. So I stopped bringing it to school.
+
+But every night before bed, I still pressed the button. I told it about my day. And I said, "Good night, nobody."
+
+Then a new girl moved in next door. I asked her who she got. She said, "I don't know. Mine's broken. I can hear him, but he can't hear me."
+
+She said, "It's just some kid. But last year, I was in the hospital. And every single night, he said good night to me. He's kind of weird, though. He calls me Nobody."
+
+I couldn't move.
+
+So I took out my walkie-talkie. I pressed the button. And I said, "Good night, nobody."
+
+And it came out of her backpack.
+
+We fixed hers. Now she never stops talking.

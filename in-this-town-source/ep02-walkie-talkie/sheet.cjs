@@ -1,0 +1,5 @@
+// node sheet.cjs out.jpg k cols t1 t2 ...
+const {open}=require('./lib.cjs');const {execFileSync}=require('child_process');const fs=require('fs');
+(async()=>{const[,,out,k,cols,...ts]=process.argv;const port=8200+Math.floor(Math.random()*700);const{pg,close}=await open(+k,port);const t0=Date.now();const d=fs.mkdtempSync('frames/s');let L=ts.map(Number);if(ts[0]==='shots'){const s=await pg.evaluate('shotList');const[a,b]=[+ts[1],+ts[2]];L=s.slice(a,b).flatMap(([x,y])=>[x+(y-x)*.12,x+(y-x)*.55,y-.04])}
+for(let i=0;i<L.length;i++){const u=await pg.evaluate(t=>frame(t),L[i]);fs.writeFileSync(`${d}/${String(i).padStart(3,'0')}.jpg`,Buffer.from(u.split(',')[1],'base64'))}
+console.log(L.length,'frames',((Date.now()-t0)/L.length).toFixed(0),'ms each; END',await pg.evaluate('END'));await close();execFileSync('ffmpeg',['-v','error','-y','-i',`${d}/%03d.jpg`,'-vf',`tile=${cols}x${Math.ceil(L.length/cols)}:padding=4`,'-frames:v','1',out]);fs.rmSync(d,{recursive:true})})().catch(e=>{console.log(e.message);process.exit(1)})
